@@ -503,6 +503,7 @@ bool COMMAND_PROCESSOR::ExecutePacketType3(uint32_t packet) XE_RESTRICT {
         result = COMMAND_PROCESSOR::ExecutePacketType3_NOP(packet, count);
         break;
       case PM4_INTERRUPT:
+        ++guest_sync_count_;
         result = COMMAND_PROCESSOR::ExecutePacketType3_INTERRUPT(packet, count);
         break;
       case PM4_XE_SWAP:
@@ -514,6 +515,7 @@ bool COMMAND_PROCESSOR::ExecutePacketType3(uint32_t packet) XE_RESTRICT {
                                                                        count);
         break;
       case PM4_WAIT_REG_MEM:
+        ++guest_sync_count_;
         result =
             COMMAND_PROCESSOR::ExecutePacketType3_WAIT_REG_MEM(packet, count);
         break;
@@ -532,18 +534,22 @@ bool COMMAND_PROCESSOR::ExecutePacketType3(uint32_t packet) XE_RESTRICT {
             COMMAND_PROCESSOR::ExecutePacketType3_COND_WRITE(packet, count);
         break;
       case PM4_EVENT_WRITE:
+        ++guest_sync_count_;
         result =
             COMMAND_PROCESSOR::ExecutePacketType3_EVENT_WRITE(packet, count);
         break;
       case PM4_EVENT_WRITE_SHD:
+        ++guest_sync_count_;
         result = COMMAND_PROCESSOR::ExecutePacketType3_EVENT_WRITE_SHD(packet,
                                                                        count);
         break;
       case PM4_EVENT_WRITE_EXT:
+        ++guest_sync_count_;
         result = COMMAND_PROCESSOR::ExecutePacketType3_EVENT_WRITE_EXT(packet,
                                                                        count);
         break;
       case PM4_EVENT_WRITE_ZPD:
+        ++guest_sync_count_;
         result = COMMAND_PROCESSOR::ExecutePacketType3_EVENT_WRITE_ZPD(packet,
                                                                        count);
         break;
@@ -667,6 +673,7 @@ bool COMMAND_PROCESSOR::ExecutePacketType3(uint32_t packet) XE_RESTRICT {
         break;
       }
       case PM4_WAIT_FOR_IDLE: {
+        ++guest_sync_count_;
         // This opcode is used by 5454084E while going / being ingame.
         assert_true(count == 1);
         uint32_t value = reader_.ReadAndSwap<uint32_t>();
@@ -900,6 +907,8 @@ bool COMMAND_PROCESSOR::ExecutePacketType3_WAIT_REG_MEM(
   const volatile uint32_t& value_ref = *value_ptr;
 
   bool matched = false;
+  // Sleep before the next re-check with wait_reg_mem_backoff.
+  uint64_t backoff_us = 50;
   // Don't read what a held-back fence is yet to write there.
   if (is_memory) {
     COMMAND_PROCESSOR::AwaitHeldSignalsWriting(poll_reg_addr & ~uint32_t(0x3));
@@ -943,15 +952,25 @@ bool COMMAND_PROCESSOR::ExecutePacketType3_WAIT_REG_MEM(
         PrepareForWait();
         if (cvars::guest_display_refresh_cap) {
           // Fixed rate vblank mode - sleep since counter updates at 50/60Hz
+          const uint64_t guest_interval_us = uint64_t(wait / 0x100) * 1000;
+          if (cvars::wait_reg_mem_backoff && backoff_us < guest_interval_us) {
+            // wait_reg_mem_backoff (from Xendroid+): most of these waits are
+            // met by the guest CPU long before the guest's poll interval runs
+            // out - re-check early and often, then settle on the guest
+            // interval for genuinely long waits (vblank counters).
+            xe::threading::NanoSleep(backoff_us * 1000);
+            backoff_us = std::min(backoff_us * 2, uint64_t(200));
+          } else {
 #if XE_PLATFORM_WIN32
-          // Accurate timing: 90% sleep, 10% spin
-          const uint64_t wait_ms = wait / 0x100;
-          const uint64_t sleep_ns =
-              static_cast<uint64_t>(wait_ms * 1000000 * 0.90);
-          xe::threading::NanoSleep(sleep_ns);
+            // Accurate timing: 90% sleep, 10% spin
+            const uint64_t wait_ms = wait / 0x100;
+            const uint64_t sleep_ns =
+                static_cast<uint64_t>(wait_ms * 1000000 * 0.90);
+            xe::threading::NanoSleep(sleep_ns);
 #else
-          xe::threading::Sleep(std::chrono::milliseconds(wait / 0x100));
+            xe::threading::Sleep(std::chrono::milliseconds(wait / 0x100));
 #endif
+          }
         }
         // Unlimited vblank mode (guest_display_refresh_cap=false) - spin since
         // counter updates rapidly
@@ -1398,7 +1417,10 @@ bool COMMAND_PROCESSOR::ExecutePacketType3Draw(
     // A consumer draw whose survey is still outstanding runs under the
     // backend's predicate instead of blocking. Surveys themselves are
     // ordinary draws here.
-    if (COMMAND_PROCESSOR::PrepareVIZDraw(viz_query_condition)) {
+    if (!COMMAND_PROCESSOR::PrepareVIZDraw(viz_query_condition)) {
+      // Not issued, but a title could still wait for exports with it.
+      ++guest_sync_count_;
+    } else {
       // Push PM4 command marker as parent for IssueDraw/IssueCopy operations.
       if (COMMAND_PROCESSOR::debug_markers_enabled()) {
         COMMAND_PROCESSOR::PushDebugMarker("%s", opcode_name);

@@ -235,7 +235,7 @@ jobs:
           # own name: fail here rather than on a tester's phone.
           switches=$(strings -a dist/xenia_edge_xendroid_libretro_android.so | grep -c '^xenia_xd_' || true)
           echo "Xendroid+ switches in the core: $switches"
-          test "$switches" -ge 20
+          test "$switches" -ge 26
           strings -a dist/xenia_edge_xendroid_libretro_android.so | grep -q 'Xendroid+ Fixes'
           echo "short_sha=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_ENV"
 

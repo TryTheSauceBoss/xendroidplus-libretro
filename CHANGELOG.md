@@ -4,6 +4,7 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## Unreleased
 
+- Six more Xendroid+ speed-ups under Core Options > Xendroid+ Fixes, all off: Higher GPU Thread Priority (Android), Shorter GPU Waits, Align Guest Code (ARM64), Drop Dead Register Stores, Tight Render Area and Fewer Memory Export Barriers. That makes 26 switches.
 - The core info file names the core "Microsoft - Xbox 360 (Xendroid+)" in RetroArch's core list.
 - Every speed-up and fix ported from Xendroid+ that has a switch is now under Core Options > Xendroid+ Fixes and starts off (20 switches, three of them new: Collapse Guest Spin Loops, XMA Worker Skips Idle Streams, GPU Thread Sleeps Sooner). With them on, testers saw broken graphics that was not traced to one of them. Turn them on one at a time. Crash fixes with no switch stay in.
 - Fixed scrambled colours and missing images (Midnight Club: Los Angeles, Dante's Inferno): the gamma conversion branch ported from Xendroid+ is taken out again, texture sets are again reused within a submission only, and Dynamic Pipeline State and Sampler Cache start switched off.

@@ -29,7 +29,39 @@ DeferredCommandBuffer::DeferredCommandBuffer(
   command_stream_.reserve(initial_size / sizeof(uintmax_t));
 }
 
-void DeferredCommandBuffer::Reset() { command_stream_size_ = 0; }
+void DeferredCommandBuffer::Reset() {
+  command_stream_size_ = 0;
+  render_area_patch_offset_ = kNoRenderAreaPatch;
+  current_scissor_ = {};
+  has_current_scissor_ = false;
+}
+
+void DeferredCommandBuffer::ShrinkRenderAreaToDrawn(uint32_t granularity) {
+  if (render_area_patch_offset_ == kNoRenderAreaPatch) {
+    return;
+  }
+  const size_t patch_offset = render_area_patch_offset_;
+  render_area_patch_offset_ = kNoRenderAreaPatch;
+  if (!pass_recorded_draws_ || pass_has_unscissored_draw_ ||
+      !pass_drawn_width_ || !pass_drawn_height_) {
+    return;
+  }
+  assert_true(patch_offset < command_stream_size_);
+  VkRect2D& render_area = reinterpret_cast<ArgsVkBeginRenderPass*>(
+                              command_stream_.data() + patch_offset)
+                              ->render_area;
+  if (render_area.offset.x || render_area.offset.y) {
+    return;
+  }
+  uint32_t width = pass_drawn_width_;
+  uint32_t height = pass_drawn_height_;
+  if (granularity > 1) {
+    width = xe::round_up(width, granularity);
+    height = xe::round_up(height, granularity);
+  }
+  render_area.extent.width = std::min(width, render_area.extent.width);
+  render_area.extent.height = std::min(height, render_area.extent.height);
+}
 
 void DeferredCommandBuffer::Execute(VkCommandBuffer command_buffer) {
 #if XE_GPU_FINE_GRAINED_DRAW_SCOPES

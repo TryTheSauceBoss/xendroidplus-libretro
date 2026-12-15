@@ -1149,6 +1149,17 @@ class VulkanCommandProcessor final : public CommandProcessor {
 
   // Temporary storage for memexport stream constants used in the draw.
   std::vector<draw_util::MemExportRange> memexport_ranges_;
+  // vulkan_memexport_barriers_by_range: the ranges of the current draw, and
+  // the batch of exporting draws (see DrawExportTracker) it belongs to.
+  std::vector<std::pair<uint32_t, uint32_t>> memexport_barrier_reads_;
+  std::vector<std::pair<uint32_t, uint32_t>> memexport_barrier_exports_;
+  uint64_t guest_draw_count_ = 0;
+  uint64_t memexport_batch_ = 0;
+  uint64_t memexport_batch_vertex_shader_ = 0;
+  uint64_t memexport_batch_pixel_shader_ = 0;
+  uint64_t memexport_batch_next_draw_ = 0;
+  uint64_t memexport_batch_sync_count_ = 0;
+  bool memexport_barriers_by_range_last_ = false;
 
   // Backend-agnostic resolve-to-guest-RAM copy decisions and read-watch
   // consumption tracking, shared with the D3D12 backend.

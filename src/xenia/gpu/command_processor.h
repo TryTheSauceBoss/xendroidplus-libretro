@@ -251,6 +251,10 @@ class CommandProcessor {
   bool Restore(ByteStream* stream);
 
  protected:
+  // vulkan_memexport_barriers_by_range: PM4 packets a title could wait for
+  // memory exports with (fences, interrupts, waits, events, skipped draws).
+  uint64_t guest_sync_count_ = 0;
+
   struct IndexBufferInfo {
     xenos::IndexFormat format = xenos::IndexFormat::kInt16;
     xenos::Endian endianness = xenos::Endian::kNone;

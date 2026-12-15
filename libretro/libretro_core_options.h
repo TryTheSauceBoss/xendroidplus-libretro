@@ -1174,6 +1174,90 @@ struct retro_core_option_v2_definition option_defs_us[] = {
         },
         "disabled"
     },
+    {
+        "xenia_xd_gpu_thread_priority",
+        "Higher GPU Thread Priority (Restart)",
+        "Higher GPU Thread Priority (Restart)",
+        "Raises the priority of the thread that runs the game's GPU commands, so Android schedules it on a fast core sooner. If Android doesn't allow it, nothing changes and the log says so. From Xendroid+. Applies when the game is started again.",
+        NULL,
+        "xendroid",
+        {
+            { "enabled", NULL },
+            { "disabled", NULL },
+            { NULL, NULL }
+        },
+        "disabled"
+    },
+    {
+        "xenia_xd_wait_backoff",
+        "Shorter GPU Waits",
+        "Shorter GPU Waits",
+        "When the GPU waits on a value the game writes, it checks again after 50 microseconds, doubling up to 200, instead of sleeping a whole refresh interval. Only with the guest refresh cap on. From Xendroid+.",
+        NULL,
+        "xendroid",
+        {
+            { "enabled", NULL },
+            { "disabled", NULL },
+            { NULL, NULL }
+        },
+        "disabled"
+    },
+    {
+        "xenia_xd_align_hot_code",
+        "Align Guest Code (Restart)",
+        "Align Guest Code (Restart)",
+        "Starts each translated guest function of 64 bytes or more on a 64-byte boundary, which can help the CPU's instruction fetch. From Xendroid+. Applies when the game is started again.",
+        NULL,
+        "xendroid",
+        {
+            { "enabled", NULL },
+            { "disabled", NULL },
+            { NULL, NULL }
+        },
+        "disabled"
+    },
+    {
+        "xenia_xd_context_store_elimination",
+        "Drop Dead Register Stores (Restart)",
+        "Drop Dead Register Stores (Restart)",
+        "The CPU translator removes stores of guest registers that are overwritten in a later block before anything reads them. From Xendroid+. Applies when the game is started again.",
+        NULL,
+        "xendroid",
+        {
+            { "enabled", NULL },
+            { "disabled", NULL },
+            { NULL, NULL }
+        },
+        "disabled"
+    },
+    {
+        "xenia_xd_tight_render_area",
+        "Tight Render Area",
+        "Tight Render Area",
+        "Shrinks each render pass to the area its draws actually cover, so the phone's GPU loads and stores less. Not used on Mesa Turnip drivers. From Xendroid+.",
+        NULL,
+        "xendroid",
+        {
+            { "enabled", NULL },
+            { "disabled", NULL },
+            { NULL, NULL }
+        },
+        "disabled"
+    },
+    {
+        "xenia_xd_memexport_barriers",
+        "Fewer Memory Export Barriers",
+        "Fewer Memory Export Barriers",
+        "Draws that write memory from shaders get a barrier only where a later draw touches what they wrote, instead of after every such draw. Each barrier ends the render pass. From Xendroid+.",
+        NULL,
+        "xendroid",
+        {
+            { "enabled", NULL },
+            { "disabled", NULL },
+            { NULL, NULL }
+        },
+        "disabled"
+    },
     /* ================================================================ */
     /* --- Debug ---                                                     */
     /* ================================================================ */

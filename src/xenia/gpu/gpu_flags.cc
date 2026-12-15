@@ -42,6 +42,14 @@ DEFINE_bool(
     "launch.",
     "GPU");
 
+DEFINE_bool(
+    wait_reg_mem_backoff, false,
+    "Re-check an unmet PM4_WAIT_REG_MEM condition after short sleeps growing "
+    "from 50 us to 200 us, then the guest-requested poll interval, instead of "
+    "sleeping the whole interval (1 ms or more) before every re-check. From "
+    "Xendroid+.",
+    "GPU");
+
 DEFINE_bool(use_50Hz_mode, false, "Enables usage of PAL-50 mode.", "Console");
 
 DEFINE_path(trace_gpu_prefix, "scratch/gpu/",

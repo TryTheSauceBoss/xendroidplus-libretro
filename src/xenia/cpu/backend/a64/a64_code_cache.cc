@@ -16,10 +16,18 @@
 #include "xenia/base/platform_win.h"
 #endif
 
+#include "xenia/base/cvar.h"
+
+#include "xenia/cpu/cpu_flags.h"
+
 namespace xe {
 namespace cpu {
 namespace backend {
 namespace a64 {
+
+size_t A64CodeCache::PreferredEntryAlignment(size_t code_size) const {
+  return (cvars::a64_align_hot_code && code_size >= 64) ? 64 : 16;
+}
 
 void A64CodeCache::FillCode(void* write_address, size_t size) {
   // 4-byte aligned. Not brk #0: A64Backend claims that as a breakpoint.

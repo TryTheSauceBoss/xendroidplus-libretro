@@ -18,6 +18,7 @@ DECLARE_string(trace_gpu_frames);
 DECLARE_path(dump_shaders);
 
 DECLARE_bool(guest_display_refresh_cap);
+DECLARE_bool(wait_reg_mem_backoff);
 
 DECLARE_uint32(framerate_limit);
 

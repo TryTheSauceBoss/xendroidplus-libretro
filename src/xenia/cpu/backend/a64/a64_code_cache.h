@@ -30,6 +30,8 @@ class A64CodeCache : public CodeCacheBase<A64CodeCache> {
   // CRTP hooks for CodeCacheBase.
   void FillCode(void* write_address, size_t size);
   void FlushCodeRange(void* address, size_t size);
+  // a64_align_hot_code: 64 B for functions of 64 B or more.
+  size_t PreferredEntryAlignment(size_t code_size) const;
 
   // Virtual for platform-specific overrides (_win.cc / _posix.cc).
   virtual UnwindReservation RequestUnwindReservation(uint8_t* entry_address) {

@@ -80,3 +80,9 @@ DEFINE_bool(break_condition_truncate, true, "truncate value to 32-bits", "CPU");
 
 DEFINE_bool(break_on_debugbreak, true, "int3 on JITed __debugbreak requests.",
             "CPU");
+
+// Defined here, not in the a64 backend, so the core's option builds on x64 too.
+DEFINE_bool(a64_align_hot_code, false,
+            "Align the entries of guest functions of 64 bytes or more to 64 "
+            "bytes (a cache line) instead of 16. ARM64 only. From Xendroid+.",
+            "CPU");

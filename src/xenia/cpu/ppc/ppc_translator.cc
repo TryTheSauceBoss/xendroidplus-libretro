@@ -159,6 +159,9 @@ PPCTranslator::PPCTranslator(PPCFrontend* frontend) : frontend_(frontend) {
   // After context promotion, which turned same-block CR loads into SSA uses,
   // so only reads that cross blocks keep a CR store live.
   compiler_->AddPass(std::make_unique<passes::DeadCRStoreEliminationPass>());
+  // dse_cross_block_context: the other guest context registers too.
+  compiler_->AddPass(
+      std::make_unique<passes::DeadContextStoreEliminationPass>());
   compiler_->AddPass(std::make_unique<passes::DeadCodeEliminationPass>());
   if (validate) {
     compiler_->AddPass(std::make_unique<passes::ValidationPass>());

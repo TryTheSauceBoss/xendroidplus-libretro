@@ -209,6 +209,12 @@ DECLARE_bool(xma_worker_enabled_contexts_only);
 DECLARE_uint32(gpu_stall_spin_iterations);
 DECLARE_int32(vulkan_mid_frame_submission_draws);
 DECLARE_int32(vulkan_drained_submission_draws);
+DECLARE_int32(gpu_commands_thread_nice);
+DECLARE_bool(wait_reg_mem_backoff);
+DECLARE_bool(a64_align_hot_code);
+DECLARE_bool(dse_cross_block_context);
+DECLARE_bool(vulkan_tight_render_area);
+DECLARE_bool(vulkan_memexport_barriers_by_range);
 
 
 DEFINE_transient_bool(portable, false, "Portable mode.", "General");
@@ -857,6 +863,11 @@ static const XendroidToggle *xendroid_toggles(size_t *count) {
         {"xenia_xd_performance_hint", {&cvars::apu_performance_hint}},
         {"xenia_xd_spin_loops", {&cvars::collapse_ctr_spin_loops, &cvars::collapse_memory_delay_spins, &cvars::park_memory_poll_loops}},
         {"xenia_xd_xma_enabled_contexts", {&cvars::xma_worker_enabled_contexts_only}},
+        {"xenia_xd_wait_backoff", {&cvars::wait_reg_mem_backoff}},
+        {"xenia_xd_align_hot_code", {&cvars::a64_align_hot_code}},
+        {"xenia_xd_context_store_elimination", {&cvars::dse_cross_block_context}},
+        {"xenia_xd_tight_render_area", {&cvars::vulkan_tight_render_area}},
+        {"xenia_xd_memexport_barriers", {&cvars::vulkan_memexport_barriers_by_range}},
     };
     *count = sizeof(toggles) / sizeof(toggles[0]);
     return toggles;
@@ -890,6 +901,11 @@ static void apply_core_options(void) {
             const bool on = strcmp(v, "enabled") == 0;
             cvars::vulkan_mid_frame_submission_draws = on ? 1300 : 0;
             cvars::vulkan_drained_submission_draws = on ? 100 : 0;
+        }
+        if ((v = opt_get("xenia_xd_gpu_thread_priority"))) {
+            // -12 is Xendroid+'s; 0 leaves the thread's priority alone
+            cvars::gpu_commands_thread_nice =
+                strcmp(v, "enabled") == 0 ? -12 : 0;
         }
     }
 

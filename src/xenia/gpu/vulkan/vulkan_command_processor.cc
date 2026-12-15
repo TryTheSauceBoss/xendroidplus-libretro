@@ -107,6 +107,23 @@ DEFINE_bool(
     "Vulkan");
 
 DEFINE_bool(
+    vulkan_tight_render_area, false,
+    "Shrink each render pass's render area to the scissors of its draws, so "
+    "a mobile (tiled) GPU bins and loads and stores only the part drawn to. "
+    "Not on Mesa Turnip. From Xendroid+.",
+    "Vulkan");
+
+DEFINE_bool(
+    vulkan_memexport_barriers_by_range, false,
+    "Shared memory barriers between guest draws with memory export only where "
+    "a draw reads or writes what an earlier one has exported, or writes what "
+    "an earlier one has read, instead of after each exporting draw. Each of "
+    "them ended the render pass. Consecutive exporting draws with the same "
+    "shaders aren't ordered with each other. Not with the host buffer "
+    "(memexport routed to guest RAM). From Xendroid+.",
+    "Vulkan");
+
+DEFINE_bool(
     vulkan_float_constants_full_range, true,
     "Give the descriptors of the float constants the range of all 256 (4 KB) "
     "rather than the range of the constants the shader reads: the descriptor "
@@ -3283,6 +3300,16 @@ void VulkanCommandProcessor::EndRenderPass() {
   if (active_segment_.segment_active && !active_query_is_fsi_) {
     CloseQuerySegment();
   }
+  // vulkan_tight_render_area: a host render target spans the EDRAM rows for
+  // its pitch (thousands for a narrow one), and on a tiler the render area
+  // drives tile binning and the tile memory loads and stores, so the pass is
+  // shrunk to what its draws touched. Not on Turnip, where Xendroid+ measured
+  // no gain.
+  if (cvars::vulkan_tight_render_area &&
+      current_render_pass_ != VK_NULL_HANDLE &&
+      GetVulkanDevice()->properties().driverID != VK_DRIVER_ID_MESA_TURNIP) {
+    deferred_command_buffer_.ShrinkRenderAreaToDrawn(32);
+  }
   // Use current_render_pass_ to determine which end command to use.
   // VK_NULL_HANDLE means we used dynamic rendering, otherwise traditional.
   if (current_render_pass_ == VK_NULL_HANDLE) {
@@ -3692,6 +3719,7 @@ bool VulkanCommandProcessor::IssueDraw(xenos::PrimitiveType prim_type,
 #endif  // XE_GPU_FINE_GRAINED_DRAW_SCOPES
 
   const RegisterFile& regs = *register_file_;
+  ++guest_draw_count_;
 
   // VIZ survey geometry associated with a specific 0:63 ID.
   // draw_util keeps it normalized, so it only counts coverage here.
@@ -4470,10 +4498,11 @@ bool VulkanCommandProcessor::IssueDraw(xenos::PrimitiveType prim_type,
   // references, allowing us to check the current register values at draw time.
   const Shader::ConstantRegisterMap& constant_map_vertex =
       vertex_shader->constant_register_map();
+  // Outside the block: vulkan_memexport_barriers_by_range reads them too.
+  uint32_t vfetch_addresses[96];
+  uint32_t vfetch_sizes[96];
+  uint32_t vfetch_current_queued = 0;
   {
-    uint32_t vfetch_addresses[96];
-    uint32_t vfetch_sizes[96];
-    uint32_t vfetch_current_queued = 0;
     for (uint32_t i = 0;
          i < xe::countof(constant_map_vertex.vertex_fetch_bitmap); ++i) {
       uint32_t vfetch_bits_remaining =
@@ -4607,7 +4636,65 @@ bool VulkanCommandProcessor::IssueDraw(xenos::PrimitiveType prim_type,
   // TODO(Triang3l): Find some PM4 command that can be used for indication of
   // when memexports should be awaited instead of inserting the barrier in Use
   // every time if memory export was done in the previous draw?
-  if (memexport_extent_start < memexport_extent_end) {
+  // vulkan_memexport_barriers_by_range (from Xendroid+): only where a draw
+  // touches what an earlier one exported. Not when exports are routed to the
+  // host buffer, which Use keeps in step with the device buffer.
+  const bool memexport_barriers_by_range =
+      cvars::vulkan_memexport_barriers_by_range && !route_to_host &&
+      shared_memory_->host_buffer() == VK_NULL_HANDLE;
+  // Switched at runtime: the two keep different state about what's pending.
+  if (memexport_barriers_by_range_last_ != memexport_barriers_by_range) {
+    memexport_barriers_by_range_last_ = memexport_barriers_by_range;
+    shared_memory_->Use(VulkanSharedMemory::Usage::kRead);
+  }
+  if (memexport_barriers_by_range) {
+    memexport_barrier_reads_.clear();
+    memexport_barrier_exports_.clear();
+    if (!memexport_ranges_.empty() || shared_memory_->NeedsDrawRanges()) {
+      for (uint32_t i = 0; i < vfetch_current_queued; ++i) {
+        memexport_barrier_reads_.emplace_back(vfetch_addresses[i] << 2,
+                                              vfetch_sizes[i] << 2);
+      }
+      if (primitive_processing_result.index_buffer_type ==
+              PrimitiveProcessor::ProcessedIndexBufferType::kGuestDMA ||
+          primitive_processing_result.index_buffer_type ==
+              PrimitiveProcessor::ProcessedIndexBufferType::
+                  kHostBuiltinForDMA) {
+        memexport_barrier_reads_.emplace_back(
+            primitive_processing_result.guest_index_base,
+            primitive_processing_result.guest_draw_vertex_count
+                << (vgt_draw_initiator.index_size ==
+                            xenos::IndexFormat::kInt32
+                        ? 2
+                        : 1));
+      }
+      for (const draw_util::MemExportRange& memexport_range :
+           memexport_ranges_) {
+        memexport_barrier_exports_.emplace_back(
+            memexport_range.base_address_dwords << 2,
+            memexport_range.size_bytes);
+      }
+    }
+    // A batch of exporting draws ends at another shader, at any draw in
+    // between, and at anything a title could wait for exports with.
+    const uint64_t batch_vertex_shader = vertex_shader->ucode_data_hash();
+    const uint64_t batch_pixel_shader =
+        memexport_used_pixel ? pixel_shader->ucode_data_hash() : 0;
+    if (batch_vertex_shader != memexport_batch_vertex_shader_ ||
+        batch_pixel_shader != memexport_batch_pixel_shader_ ||
+        guest_draw_count_ != memexport_batch_next_draw_ ||
+        guest_sync_count_ != memexport_batch_sync_count_) {
+      memexport_batch_vertex_shader_ = batch_vertex_shader;
+      memexport_batch_pixel_shader_ = batch_pixel_shader;
+      memexport_batch_sync_count_ = guest_sync_count_;
+      ++memexport_batch_;
+    }
+    memexport_batch_next_draw_ = guest_draw_count_ + 1;
+    shared_memory_->UseForGuestDraw(
+        memexport_barrier_reads_.data(), memexport_barrier_reads_.size(),
+        memexport_barrier_exports_.data(), memexport_barrier_exports_.size(),
+        memexport_batch_);
+  } else if (memexport_extent_start < memexport_extent_end) {
     shared_memory_->Use(
         VulkanSharedMemory::Usage::kGuestDrawReadWrite,
         std::make_pair(memexport_extent_start,

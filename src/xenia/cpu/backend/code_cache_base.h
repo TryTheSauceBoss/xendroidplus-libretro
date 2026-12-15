@@ -86,6 +86,9 @@ struct EmitFunctionInfo {
 //                  UnwindReservation unwind_reservation)
 //     Register unwind info and perform platform-specific post-placement.
 //
+//   size_t PreferredEntryAlignment(size_t code_size) const
+//     Optional: the alignment of a new function's entry, 16 by default.
+//
 //   void OnCodePlaced(uint32_t guest_address, GuestFunction* function_info,
 //                     void* code_execute_address, size_t code_size)
 //     Optional hook called after code is placed outside the critical section
@@ -492,6 +495,15 @@ class CodeCacheBase : public CodeCache {
     {
       auto global_lock = global_critical_region_.Acquire();
 
+      // The derived cache may ask for a wider entry alignment (A64:
+      // a64_align_hot_code); the code between is left as filled.
+      const size_t entry_alignment =
+          self().PreferredEntryAlignment(func_info.code_size.total);
+      if (entry_alignment > 16) {
+        generated_code_offset_ =
+            xe::round_up(generated_code_offset_, entry_alignment);
+      }
+
       code_execute_address =
           generated_code_execute_base_ + generated_code_offset_;
       code_execute_address_out = code_execute_address;
@@ -635,6 +647,7 @@ class CodeCacheBase : public CodeCache {
   // Default no-op for the OnCodePlaced hook.
   void OnCodePlaced(uint32_t guest_address, GuestFunction* function_info,
                     void* code_execute_address, size_t code_size) {}
+  size_t PreferredEntryAlignment(size_t /*code_size*/) const { return 16; }
 
   std::filesystem::path file_name_;
   xe::memory::FileMappingHandle mapping_ =

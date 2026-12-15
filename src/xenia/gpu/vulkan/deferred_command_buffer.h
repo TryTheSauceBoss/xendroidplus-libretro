@@ -10,6 +10,7 @@
 #ifndef XENIA_GPU_VULKAN_DEFERRED_COMMAND_BUFFER_H_
 #define XENIA_GPU_VULKAN_DEFERRED_COMMAND_BUFFER_H_
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -59,6 +60,13 @@ class DeferredCommandBuffer {
     uint8_t* args_ptr = reinterpret_cast<uint8_t*>(
         WriteCommand(Command::kVkBeginRenderPass, arguments_size));
     auto& args = *reinterpret_cast<ArgsVkBeginRenderPass*>(args_ptr);
+    // ShrinkRenderAreaToDrawn: in stream elements, as the stream reallocates.
+    render_area_patch_offset_ =
+        size_t(reinterpret_cast<uintmax_t*>(args_ptr) - command_stream_.data());
+    pass_drawn_width_ = 0;
+    pass_drawn_height_ = 0;
+    pass_recorded_draws_ = 0;
+    pass_has_unscissored_draw_ = false;
     args.render_pass = render_pass_begin->renderPass;
     args.framebuffer = render_pass_begin->framebuffer;
     args.render_area = render_pass_begin->renderArea;
@@ -211,6 +219,9 @@ class DeferredCommandBuffer {
                                   VkClearAttachment*& attachments_out,
                                   uint32_t rect_count,
                                   VkClearRect*& rects_out) {
+    // Rectangles filled by the caller: ShrinkRenderAreaToDrawn can't see
+    // them, so the pass keeps its full area.
+    pass_has_unscissored_draw_ = true;
     size_t arguments_size =
         xe::align(sizeof(ArgsVkClearAttachments), alignof(VkClearAttachment));
     size_t attachments_offset = arguments_size;
@@ -233,11 +244,17 @@ class DeferredCommandBuffer {
                              uint32_t rect_count, const VkClearRect* rects) {
     VkClearAttachment* attachments_arg;
     VkClearRect* rects_arg;
+    // The rectangles are known here, unlike for a direct Emplace call.
+    const bool had_unscissored_draw = pass_has_unscissored_draw_;
     CmdClearAttachmentsEmplace(attachment_count, attachments_arg, rect_count,
                                rects_arg);
+    pass_has_unscissored_draw_ = had_unscissored_draw;
     std::memcpy(attachments_arg, attachments,
                 sizeof(VkClearAttachment) * attachment_count);
     std::memcpy(rects_arg, rects, sizeof(VkClearRect) * rect_count);
+    for (uint32_t i = 0; i < rect_count; ++i) {
+      AccumulateDrawnRect(rects[i].rect);
+    }
   }
 
   VkImageSubresourceRange* CmdClearColorImageEmplace(
@@ -383,6 +400,7 @@ class DeferredCommandBuffer {
 
   void CmdVkDraw(uint32_t vertex_count, uint32_t instance_count,
                  uint32_t first_vertex, uint32_t first_instance) {
+    AccumulateDrawnScissor();
     auto& args = *reinterpret_cast<ArgsVkDraw*>(
         WriteCommand(Command::kVkDraw, sizeof(ArgsVkDraw)));
     args.vertex_count = vertex_count;
@@ -394,6 +412,7 @@ class DeferredCommandBuffer {
   void CmdVkDrawIndexed(uint32_t index_count, uint32_t instance_count,
                         uint32_t first_index, int32_t vertex_offset,
                         uint32_t first_instance) {
+    AccumulateDrawnScissor();
     auto& args = *reinterpret_cast<ArgsVkDrawIndexed*>(
         WriteCommand(Command::kVkDrawIndexed, sizeof(ArgsVkDrawIndexed)));
     args.index_count = index_count;
@@ -404,6 +423,15 @@ class DeferredCommandBuffer {
   }
 
   void CmdVkEndRenderPass() { WriteCommand(Command::kVkEndRenderPass, 0); }
+
+  // vulkan_tight_render_area (from Xendroid+): shrinks the render area of the
+  // last recorded vkCmdBeginRenderPass to the union of the scissors of the
+  // pass's draws and its clear rectangles, from the origin, rounded up to
+  // `granularity`. Rasterization never leaves the scissor, and the
+  // attachments outside the render area are left as they were. A pass with no
+  // draws, or a draw before any scissor was set, keeps the full area. Called
+  // before the pass is ended, while its arguments can still be changed.
+  void ShrinkRenderAreaToDrawn(uint32_t granularity);
 
   // Dynamic rendering (VK_KHR_dynamic_rendering / Vulkan 1.3)
   // Simpler than CmdVkBeginRenderPass - doesn't need
@@ -474,6 +502,10 @@ class DeferredCommandBuffer {
         WriteCommand(Command::kVkSetScissor,
                      header_size + sizeof(VkRect2D) * scissor_count));
     auto& args = *reinterpret_cast<ArgsVkSetScissor*>(args_ptr);
+    if (first_scissor == 0 && scissor_count) {
+      current_scissor_ = scissors[0];
+      has_current_scissor_ = true;
+    }
     args.first_scissor = first_scissor;
     args.scissor_count = scissor_count;
     std::memcpy(args_ptr + header_size, scissors,
@@ -641,6 +673,40 @@ class DeferredCommandBuffer {
   };
   static constexpr size_t kCommandHeaderSizeElements =
       (sizeof(CommandHeader) + sizeof(uintmax_t) - 1) / sizeof(uintmax_t);
+
+  // ShrinkRenderAreaToDrawn tracking.
+  static constexpr size_t kNoRenderAreaPatch = SIZE_MAX;
+  size_t render_area_patch_offset_ = kNoRenderAreaPatch;
+  VkRect2D current_scissor_ = {};
+  bool has_current_scissor_ = false;
+  bool pass_has_unscissored_draw_ = false;
+  uint32_t pass_drawn_width_ = 0;
+  uint32_t pass_drawn_height_ = 0;
+  uint32_t pass_recorded_draws_ = 0;
+  void AccumulateDrawnRect(const VkRect2D& rect) {
+    if (render_area_patch_offset_ == kNoRenderAreaPatch) {
+      return;
+    }
+    pass_drawn_width_ =
+        std::max(pass_drawn_width_,
+                 uint32_t(std::max(int32_t(0), rect.offset.x)) +
+                     rect.extent.width);
+    pass_drawn_height_ =
+        std::max(pass_drawn_height_,
+                 uint32_t(std::max(int32_t(0), rect.offset.y)) +
+                     rect.extent.height);
+  }
+  void AccumulateDrawnScissor() {
+    if (render_area_patch_offset_ == kNoRenderAreaPatch) {
+      return;
+    }
+    ++pass_recorded_draws_;
+    if (!has_current_scissor_) {
+      pass_has_unscissored_draw_ = true;
+      return;
+    }
+    AccumulateDrawnRect(current_scissor_);
+  }
 
   struct ArgsVkBeginRenderPass {
     VkRenderPass render_pass;

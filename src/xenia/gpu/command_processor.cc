@@ -14,6 +14,13 @@
 #include <chrono>
 #include <fstream>
 
+#include "xenia/base/platform.h"
+#if XE_PLATFORM_ANDROID
+#include <sys/resource.h>
+#include <cerrno>
+#include <cstring>
+#endif
+
 #include "third_party/fmt/include/fmt/format.h"
 #include "third_party/stb/stb_image_write.h"
 #include "xenia/base/byte_stream.h"
@@ -52,6 +59,13 @@ DEFINE_uint32(
     "busy, which takes clock away from the guest's CPU threads on a phone. "
     "0 parks immediately; the event is signalled by UpdateWritePointer, so "
     "no wake-up is missed either way.",
+    "GPU");
+
+DEFINE_int32(
+    gpu_commands_thread_nice, 0,
+    "Android: nice value of the GPU Commands thread, in [-20, 19]. 0 leaves "
+    "its priority as it is; Xendroid+ uses -12, which breaks the tie with a "
+    "guest CPU thread on the phone's fastest core.",
     "GPU");
 
 DEFINE_bool(disassemble_pm4, false,
@@ -525,6 +539,18 @@ void CommandProcessor::SetTitleStateSuffix(std::string suffix) {
 }
 
 void CommandProcessor::WorkerThreadMain() {
+#if XE_PLATFORM_ANDROID
+  // gpu_commands_thread_nice, from Xendroid+.
+  if (cvars::gpu_commands_thread_nice != 0 &&
+      cvars::gpu_commands_thread_nice >= -20 &&
+      cvars::gpu_commands_thread_nice <= 19) {
+    errno = 0;
+    if (setpriority(PRIO_PROCESS, 0, cvars::gpu_commands_thread_nice) != 0) {
+      XELOGW("GPU Commands: setpriority({}) failed: errno {} ({})",
+             cvars::gpu_commands_thread_nice, errno, std::strerror(errno));
+    }
+  }
+#endif
   if (!SetupContext()) {
     xe::FatalError("Unable to setup command processor internal state");
     return;
