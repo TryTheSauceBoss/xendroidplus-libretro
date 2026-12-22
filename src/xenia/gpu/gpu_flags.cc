@@ -42,6 +42,12 @@ DEFINE_bool(
     "launch.",
     "GPU");
 
+DEFINE_bool(shm_coalesce_writewatch_pages, false,
+            "A guest write to memory the GPU uses invalidates the aligned "
+            "64 KB around it instead of up to 256 KB, so less is uploaded "
+            "again (more write faults, though). From Xendroid+.",
+            "GPU");
+
 DEFINE_bool(
     wait_reg_mem_backoff, false,
     "Re-check an unmet PM4_WAIT_REG_MEM condition after short sleeps growing "

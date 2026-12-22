@@ -1258,6 +1258,34 @@ struct retro_core_option_v2_definition option_defs_us[] = {
         },
         "disabled"
     },
+    {
+        "xenia_xd_float_constants",
+        "Skip Repeated Shader Constants",
+        "Skip Repeated Shader Constants",
+        "When the game writes a shader constant with the value it already has, the constant buffer isn't uploaded to the GPU again. From Xendroid+.",
+        NULL,
+        "xendroid",
+        {
+            { "enabled", NULL },
+            { "disabled", NULL },
+            { NULL, NULL }
+        },
+        "disabled"
+    },
+    {
+        "xenia_xd_writewatch_blocks",
+        "Smaller Memory Watch Blocks",
+        "Smaller Memory Watch Blocks",
+        "When the game writes to memory the GPU uses, the 64 KB around the write is uploaded again instead of up to 256 KB. Less copying, but more write faults: it depends on the game. From Xendroid+.",
+        NULL,
+        "xendroid",
+        {
+            { "enabled", NULL },
+            { "disabled", NULL },
+            { NULL, NULL }
+        },
+        "disabled"
+    },
     /* ================================================================ */
     /* --- Debug ---                                                     */
     /* ================================================================ */

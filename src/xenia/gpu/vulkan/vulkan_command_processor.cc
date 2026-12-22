@@ -114,6 +114,12 @@ DEFINE_bool(
     "Vulkan");
 
 DEFINE_bool(
+    vulkan_skip_redundant_float_constant_writes, false,
+    "Writes of float shader constants with the value already there don't "
+    "make the float constant buffers be uploaded again. From Xendroid+.",
+    "Vulkan");
+
+DEFINE_bool(
     vulkan_memexport_barriers_by_range, false,
     "Shared memory barriers between guest draws with memory export only where "
     "a draw reads or writes what an earlier one has exported, or writes what "
@@ -1756,12 +1762,20 @@ void VulkanCommandProcessor::WriteRegister(uint32_t index, uint32_t value) {
       cvars::vulkan_skip_redundant_fetch_constant_writes) {
     constant_value_unchanged = register_file_->values[index] == value;
   }
+  // vulkan_skip_redundant_float_constant_writes, the same for the float
+  // constants (from Xendroid+).
+  bool float_value_unchanged = false;
+  if (index >= XE_GPU_REG_SHADER_CONSTANT_000_X &&
+      index <= XE_GPU_REG_SHADER_CONSTANT_511_W &&
+      cvars::vulkan_skip_redundant_float_constant_writes) {
+    float_value_unchanged = register_file_->values[index] == value;
+  }
 
   CommandProcessor::WriteRegister(index, value);
 
   if (index >= XE_GPU_REG_SHADER_CONSTANT_000_X &&
       index <= XE_GPU_REG_SHADER_CONSTANT_511_W) {
-    if (frame_open_) {
+    if (frame_open_ && !float_value_unchanged) {
       uint32_t float_constant_index =
           (index - XE_GPU_REG_SHADER_CONSTANT_000_X) >> 2;
       if (float_constant_index >= 256) {
@@ -1876,6 +1890,46 @@ void VulkanCommandProcessor::WriteRegistersFromMem(uint32_t start_index,
   // shaders read, one map scan for the range.
   if (span(XE_GPU_REG_SHADER_CONSTANT_FETCH_00_0,
            [this](uint32_t first, uint32_t* src, uint32_t count) {
+             if (cvars::vulkan_skip_redundant_float_constant_writes) {
+               // Only a constant a shader reads and whose value changes
+               // dirties its buffer (from Xendroid+).
+               constexpr uint32_t kFloatVertexBit =
+                   UINT32_C(1)
+                   << SpirvShaderTranslator::kConstantBufferFloatVertex;
+               constexpr uint32_t kFloatPixelBit =
+                   UINT32_C(1)
+                   << SpirvShaderTranslator::kConstantBufferFloatPixel;
+               for (uint32_t i = 0; i < count; ++i) {
+                 const uint32_t value = xe::load_and_swap<uint32_t>(src + i);
+                 uint32_t& reg = register_file_->values[first + i];
+                 if (reg == value) {
+                   continue;
+                 }
+                 reg = value;
+                 if (!frame_open_) {
+                   continue;
+                 }
+                 uint32_t constant =
+                     (first + i - XE_GPU_REG_SHADER_CONSTANT_000_X) >> 2;
+                 if (constant < 256) {
+                   if ((current_constant_buffers_up_to_date_ &
+                        kFloatVertexBit) &&
+                       (current_float_constant_map_vertex_[constant >> 6] &
+                        (UINT64_C(1) << (constant & 63)))) {
+                     current_constant_buffers_up_to_date_ &= ~kFloatVertexBit;
+                   }
+                 } else {
+                   constant -= 256;
+                   if ((current_constant_buffers_up_to_date_ &
+                        kFloatPixelBit) &&
+                       (current_float_constant_map_pixel_[constant >> 6] &
+                        (UINT64_C(1) << (constant & 63)))) {
+                     current_constant_buffers_up_to_date_ &= ~kFloatPixelBit;
+                   }
+                 }
+               }
+               return;
+             }
              if (frame_open_) {
                constexpr uint32_t kFloatVertexBit =
                    UINT32_C(1)

@@ -367,6 +367,9 @@ void UserTracker::UpdateSpaInfo(SpaInfo* spa_info) {
 }
 
 void UserTracker::UpdateTitleGpdFile() {
+  if (!spa_data_) {
+    return;
+  }
   for (auto& user_xuid : tracked_xuids_) {
     auto user = kernel_state()->xam_state()->GetUserProfile(user_xuid);
     if (!user) {
@@ -787,7 +790,7 @@ void UserTracker::UpdateSettingValue(uint64_t xuid, uint32_t title_id,
 
 void UserTracker::UpsertSetting(uint64_t xuid, uint32_t title_id,
                                 const UserSetting* setting) {
-  if (!IsUserTracked(xuid)) {
+  if (!setting || !IsUserTracked(xuid)) {
     return;
   }
 
@@ -796,10 +799,25 @@ void UserTracker::UpsertSetting(uint64_t xuid, uint32_t title_id,
     return;
   }
 
-  // Sometimes games like to ignore providing expicitly title_id, so we need to
-  // check it.
-  if (!title_id) {
+  // From Xendroid+ (#231): profile-wide settings belong to the dashboard's
+  // GPD whatever title the game passes, and a title's GPD that isn't there
+  // yet is made rather than the setting dropped.
+  if (!setting->is_title_specific()) {
+    title_id = kDashboardID;
+  } else if (!title_id) {
+    // Sometimes games ignore providing title_id explicitly.
     title_id = spa_data_ ? spa_data_->title_id() : kernel_state()->title_id();
+  }
+
+  if (!title_id) {
+    return;
+  }
+
+  if (title_id != kDashboardID && !user->games_gpd_.contains(title_id)) {
+    user->games_gpd_.emplace(title_id, GpdInfoTitle(title_id));
+    if (spa_data_ && spa_data_->title_id() == title_id) {
+      UpdateTitleGpdFile();
+    }
   }
 
   GpdInfo* info = user->GetGpd(title_id);

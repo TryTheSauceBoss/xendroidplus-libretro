@@ -4,6 +4,10 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## Unreleased
 
+- Two more Xendroid+ speed-ups under Core Options > Xendroid+ Fixes, both off: Skip Repeated Shader Constants and Smaller Memory Watch Blocks (28 switches).
+- Fixed settings a game saves to the profile being lost, from Xendroid+ (#231): profile-wide settings go to the profile itself whatever title the game names, and a game's own settings are kept even before its entry in the profile exists.
+- A game that asks to start its own default executable again (an empty launch path, as Red Dead Redemption does) now restarts instead of quitting to the dashboard, from Xendroid+.
+- On ARM64, the core no longer crashes inside its own fault handler on a jump to a bad address (null, tagged or unaligned), and a fault there that repeats goes to the system instead of looping, from Xendroid+.
 - Six more Xendroid+ speed-ups under Core Options > Xendroid+ Fixes, all off: Higher GPU Thread Priority (Android), Shorter GPU Waits, Align Guest Code (ARM64), Drop Dead Register Stores, Tight Render Area and Fewer Memory Export Barriers. That makes 26 switches.
 - The core info file names the core "Microsoft - Xbox 360 (Xendroid+)" in RetroArch's core list.
 - Every speed-up and fix ported from Xendroid+ that has a switch is now under Core Options > Xendroid+ Fixes and starts off (20 switches, three of them new: Collapse Guest Spin Loops, XMA Worker Skips Idle Streams, GPU Thread Sleeps Sooner). With them on, testers saw broken graphics that was not traced to one of them. Turn them on one at a time. Crash fixes with no switch stay in.

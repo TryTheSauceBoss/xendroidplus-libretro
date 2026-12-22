@@ -215,6 +215,8 @@ DECLARE_bool(a64_align_hot_code);
 DECLARE_bool(dse_cross_block_context);
 DECLARE_bool(vulkan_tight_render_area);
 DECLARE_bool(vulkan_memexport_barriers_by_range);
+DECLARE_bool(vulkan_skip_redundant_float_constant_writes);
+DECLARE_bool(shm_coalesce_writewatch_pages);
 
 
 DEFINE_transient_bool(portable, false, "Portable mode.", "General");
@@ -868,6 +870,8 @@ static const XendroidToggle *xendroid_toggles(size_t *count) {
         {"xenia_xd_context_store_elimination", {&cvars::dse_cross_block_context}},
         {"xenia_xd_tight_render_area", {&cvars::vulkan_tight_render_area}},
         {"xenia_xd_memexport_barriers", {&cvars::vulkan_memexport_barriers_by_range}},
+        {"xenia_xd_float_constants", {&cvars::vulkan_skip_redundant_float_constant_writes}},
+        {"xenia_xd_writewatch_blocks", {&cvars::shm_coalesce_writewatch_pages}},
     };
     *count = sizeof(toggles) / sizeof(toggles[0]);
     return toggles;

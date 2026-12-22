@@ -9,10 +9,13 @@
 
 #include "xenia/gpu/shared_memory.h"
 
+#include <algorithm>
+
 #include "xenia/base/assert.h"
 #include "xenia/base/bit_range.h"
 #include "xenia/base/logging.h"
 #include "xenia/base/profiling.h"
+#include "xenia/gpu/gpu_flags.h"
 
 namespace xe {
 namespace gpu {
@@ -700,19 +703,48 @@ std::pair<uint32_t, uint32_t> SharedMemory::MemoryInvalidationCallback(
     // software-rendered game) runs at 4 FPS on Intel Core i7-3770, with 64 KB,
     // the CPU game code takes 3 ms to run per frame, but with 256 KB, it's
     // 0.7 ms.
-    if (page_first & 63) {
-      uint64_t gpu_written_start =
-          system_page_flags_valid_and_gpu_written_[block_first];
-      gpu_written_start &= (uint64_t(1) << (page_first & 63)) - 1;
-      page_first =
-          (page_first & ~uint32_t(63)) + (64 - xe::lzcnt(gpu_written_start));
-    }
-    if ((page_last & 63) != 63) {
-      uint64_t gpu_written_end =
-          system_page_flags_valid_and_gpu_written_[block_last];
-      gpu_written_end &= ~((uint64_t(1) << ((page_last & 63) + 1)) - 1);
-      page_last = (page_last & ~uint32_t(63)) +
-                  (std::max(xe::tzcnt(gpu_written_end), uint8_t(1)) - 1);
+    // shm_coalesce_writewatch_pages (from Xendroid+): an aligned 64 KB block
+    // instead, so a guest write to a watched page makes less excess data be
+    // uploaded again.
+    if (cvars::shm_coalesce_writewatch_pages) {
+      const uint32_t subblock_pages = std::clamp<uint32_t>(
+          uint32_t(64 * 1024) >> page_size_log2_, 1u, 64u);
+      const uint32_t subblock_mask = subblock_pages - 1;
+      const uint32_t offset_in_subblock = page_first & subblock_mask;
+      if (offset_in_subblock != 0) {
+        const uint32_t subblock_base_in_word =
+            (page_first & 63) & ~subblock_mask;
+        const uint64_t gpu_written_before =
+            (system_page_flags_valid_and_gpu_written_[block_first] >>
+             subblock_base_in_word) &
+            ((uint64_t(1) << offset_in_subblock) - 1);
+        page_first = (page_first & ~uint32_t(63)) + subblock_base_in_word +
+                     (64 - xe::lzcnt(gpu_written_before));
+      }
+      const uint32_t offset_last = page_last & subblock_mask;
+      if (offset_last != subblock_mask) {
+        const uint32_t rem = subblock_mask - offset_last;
+        uint64_t gpu_written_after =
+            system_page_flags_valid_and_gpu_written_[block_last] >>
+            ((page_last & 63) + 1);
+        gpu_written_after |= uint64_t(1) << rem;
+        page_last += uint32_t(xe::tzcnt(gpu_written_after));
+      }
+    } else {
+      if (page_first & 63) {
+        uint64_t gpu_written_start =
+            system_page_flags_valid_and_gpu_written_[block_first];
+        gpu_written_start &= (uint64_t(1) << (page_first & 63)) - 1;
+        page_first =
+            (page_first & ~uint32_t(63)) + (64 - xe::lzcnt(gpu_written_start));
+      }
+      if ((page_last & 63) != 63) {
+        uint64_t gpu_written_end =
+            system_page_flags_valid_and_gpu_written_[block_last];
+        gpu_written_end &= ~((uint64_t(1) << ((page_last & 63) + 1)) - 1);
+        page_last = (page_last & ~uint32_t(63)) +
+                    (std::max(xe::tzcnt(gpu_written_end), uint8_t(1)) - 1);
+      }
     }
   }
 

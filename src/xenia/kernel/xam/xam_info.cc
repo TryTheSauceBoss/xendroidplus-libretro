@@ -8,6 +8,8 @@
  */
 
 #include <algorithm>
+#include <filesystem>
+#include <system_error>
 #include <mutex>
 #include <string>
 #include <string_view>
@@ -777,9 +779,40 @@ void LaunchHostTitle(const std::filesystem::path& host_path, uint32_t flags) {
   StartTitle(loader_data, host_path, {}, {});
 }
 
+// The title's default executable, for XLAUNCH_KEYWORD_DEFAULT_APP: default.xex
+// beside a title started from a .xex (the same .xex when there's none), or in
+// the disc image or package it runs from.
+static std::string DefaultAppLaunchName(const XamModule::LoaderData& loader) {
+  std::filesystem::path host_path = loader.host_path;
+  if (host_path.empty()) {
+    host_path = kernel_state()->emulator()->last_launch_path();
+  }
+  if (xe::utf8::equal_case(xe::path_to_utf8(host_path.extension()), ".xex")) {
+    const auto default_xex =
+        ResolveHostFileName(host_path.parent_path() / "default.xex");
+    std::error_code ec;
+    return std::filesystem::exists(default_xex, ec)
+               ? std::string("default.xex")
+               : xe::path_to_utf8(host_path.filename());
+  }
+  return "default.xex";
+}
+
 void XamLoaderLaunchTitle_entry(lpstring_t raw_name_ptr, dword_t flags) {
-  LaunchTitle(raw_name_ptr ? raw_name_ptr.value() : std::string(), {},
-              flags | 4);
+  // From Xendroid+: a null pointer or a small integer (XLAUNCH_KEYWORD_DASH)
+  // exits to the dashboard, but an empty string is XLAUNCH_KEYWORD_DEFAULT_APP,
+  // which starts the title's default executable again (Red Dead Redemption).
+  std::string name;
+  if (raw_name_ptr && raw_name_ptr.guest_address() >= 0x10000) {
+    name = raw_name_ptr.value();
+    if (name.empty()) {
+      auto* xam = kernel_state()->GetKernelModule<XamModule>("xam.xex").get();
+      name = DefaultAppLaunchName(xam->loader_data());
+      XELOGI("XamLoaderLaunchTitle: default app requested, relaunching {}",
+             name);
+    }
+  }
+  LaunchTitle(std::move(name), {}, flags | 4);
 }
 DECLARE_XAM_EXPORT1(XamLoaderLaunchTitle, kNone, kSketchy);
 

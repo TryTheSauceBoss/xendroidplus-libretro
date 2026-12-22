@@ -62,14 +62,27 @@ static void ExceptionHandlerCallback(int signal_number, siginfo_t* signal_info,
   // The faulting thread may hold the guest's FP control. Returning from the
   // signal restores the interrupted value from the signal context.
   SetHostDefaultFpControl();
-  if (signal_number == SIGTRAP && signal_info->si_code <= 0) {
+  // From Xendroid+: a fault inside this handler that faults again goes to the
+  // default action instead of looping here.
+  struct RecursionDepthGuard {
+    int& depth;
+    explicit RecursionDepthGuard(int& d) : depth(d) { ++depth; }
+    ~RecursionDepthGuard() { --depth; }
+  };
+  static thread_local int exception_depth = 0;
+  RecursionDepthGuard depth_guard(exception_depth);
+  if (exception_depth > 2) {
+    signal(signal_number, SIG_DFL);
+    return;
+  }
+  if (signal_number == SIGTRAP && signal_info && signal_info->si_code <= 0) {
     // raise()/kill(), not a trap instruction - xenia_assert uses this. Nothing
     // here can claim it, and the handlers below would swallow it.
     sigaction(SIGTRAP, &original_sigtrap_handler_, nullptr);
     raise(SIGTRAP);
     return;
   }
-  if (signal_number == SIGSEGV &&
+  if (signal_number == SIGSEGV && signal_info &&
       xe::threading::Fiber::IsStackOverflowFault(signal_info->si_addr)) {
     // Crash-safe diagnostic, the process is going down on the default action.
     char buf[96];
@@ -276,17 +289,29 @@ static void ExceptionHandlerCallback(int signal_number, siginfo_t* signal_info,
       // bit 6 is 0 for reading from a memory location, 1 for writing to a
       // memory location. Bit 8 marks cache maintenance, which sets bit 6 but
       // needs only read access. DC ZVA leaves bit 8 clear.
-      if (mcontext_esr && ((mcontext_esr->esr >> 26) & 0b111110) == 0b100100) {
+      const uint64_t esr_ec =
+          mcontext_esr ? ((mcontext_esr->esr >> 26) & 0b111110) : 0;
+      // Top-byte tags and pointer authentication codes masked off.
+      const uintptr_t raw_pc = static_cast<uintptr_t>(mcontext.pc);
+      const uintptr_t untagged_pc = raw_pc & ((UINTPTR_C(1) << 48) - 1);
+      const uintptr_t untagged_fault_addr =
+          reinterpret_cast<uintptr_t>(signal_info ? signal_info->si_addr
+                                                  : nullptr) &
+          ((UINTPTR_C(1) << 48) - 1);
+      if (mcontext_esr && esr_ec == 0b100100) {
         constexpr uint64_t kEsrWnR = UINT64_C(1) << 6;
         constexpr uint64_t kEsrCm = UINT64_C(1) << 8;
         access_violation_operation =
             (mcontext_esr->esr & (kEsrWnR | kEsrCm)) == kEsrWnR
                 ? Exception::AccessViolationOperation::kWrite
                 : Exception::AccessViolationOperation::kRead;
-      } else if (mcontext.pc ==
-                 reinterpret_cast<uint64_t>(signal_info->si_addr)) {
-        // A jump to an unmapped address faults on the fetch, with no
-        // instruction to read.
+      } else if ((mcontext_esr && esr_ec == 0b100000) ||
+                 untagged_pc == untagged_fault_addr || untagged_pc < 0x10000 ||
+                 (raw_pc >> 48) != 0 || (untagged_pc & 3) != 0) {
+        // An Instruction Abort - a jump to an unmapped address, which faults
+        // on the fetch - or a PC that's null, tagged or unaligned: there's no
+        // instruction to read, and reading one from here would fault again
+        // (from Xendroid+).
         access_violation_operation =
             Exception::AccessViolationOperation::kUnknown;
       } else {
@@ -300,16 +325,12 @@ static void ExceptionHandlerCallback(int signal_number, siginfo_t* signal_info,
         // the currently executing instruction.
         bool instruction_is_store;
         if (IsArm64LoadPrefetchStore(
-                *reinterpret_cast<const uint32_t*>(mcontext.pc),
+                *reinterpret_cast<const uint32_t*>(untagged_pc),
                 instruction_is_store)) {
           access_violation_operation =
               instruction_is_store ? Exception::AccessViolationOperation::kWrite
                                    : Exception::AccessViolationOperation::kRead;
         } else {
-          assert_always(
-              "No ESR in the exception thread context, or it's not a Data "
-              "Abort, and the faulting instruction is not a known load, "
-              "prefetch or store instruction");
           access_violation_operation =
               Exception::AccessViolationOperation::kUnknown;
         }
@@ -320,7 +341,9 @@ static void ExceptionHandlerCallback(int signal_number, siginfo_t* signal_info,
           Exception::AccessViolationOperation::kUnknown;
 #endif  // XE_ARCH
       ex.InitializeAccessViolation(
-          &thread_context, reinterpret_cast<uint64_t>(signal_info->si_addr),
+          &thread_context,
+          reinterpret_cast<uint64_t>(signal_info ? signal_info->si_addr
+                                                 : nullptr),
           access_violation_operation);
     } break;
     default:
