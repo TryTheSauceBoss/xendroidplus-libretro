@@ -802,7 +802,10 @@ void UserTracker::UpsertSetting(uint64_t xuid, uint32_t title_id,
   // From Xendroid+ (#231): profile-wide settings belong to the dashboard's
   // GPD whatever title the game passes, and a title's GPD that isn't there
   // yet is made rather than the setting dropped.
-  if (!setting->is_title_specific()) {
+  // Title-specific settings have IDs 0x3Fxx (UserSetting::is_title_specific).
+  const bool title_specific =
+      (setting->get_setting_id() & 0x3F00) == 0x3F00;
+  if (!title_specific) {
     title_id = kDashboardID;
   } else if (!title_id) {
     // Sometimes games ignore providing title_id explicitly.
