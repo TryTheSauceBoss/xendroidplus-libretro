@@ -14,7 +14,11 @@
 
 #include "xenia/base/cvar.h"
 #include "xenia/emulator.h"
+#ifdef XENIA_LIBRETRO
+#include "xenia/kernel/voice_no_host_audio.h"
+#else
 #include "xenia/helper/sdl/sdl_helper.h"
+#endif
 #include "xenia/kernel/kernel_state.h"
 #include "xenia/kernel/usb_microphone.h"
 #include "xenia/kernel/voice_headset.h"

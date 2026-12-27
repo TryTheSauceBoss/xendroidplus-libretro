@@ -11,7 +11,9 @@
 
 #include <array>
 
+#ifndef XENIA_LIBRETRO
 #include "embedded_app_icon.h"
+#endif
 #include "third_party/fmt/include/fmt/format.h"
 #include "xenia/base/png_utils.h"
 #include "xenia/kernel/kernel_state.h"
@@ -132,11 +134,17 @@ void UserProfile::AddMissingIconSize(XTileType large_type,
 }
 
 std::span<const uint8_t> DefaultProfileIcon(bool small_icon) {
+#ifdef XENIA_LIBRETRO
+  // The core doesn't carry the app icon (assets/icon is the standalone's): a
+  // profile without a picture has none.
+  return {};
+#else
   namespace icon = xe::ui::embedded_app_icon;
   if (small_icon) {
     return {icon::_32_png_data, icon::_32_png_size};
   }
   return {icon::_64_png_data, icon::_64_png_size};
+#endif
 }
 
 std::span<const uint8_t> UserProfile::GetProfileIcon(
