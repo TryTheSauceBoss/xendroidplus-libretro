@@ -51,9 +51,6 @@ extern "C" {
 #define CATEGORY_COMPATIBILITY_INFO_0_AR NULL
 #define CATEGORY_PATCHES_LABEL_AR NULL
 #define CATEGORY_PATCHES_INFO_0_AR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_AR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_AR NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_AR NULL
 #define OPTION_VAL_PERFORMANCE_AR "الأداء"
 #define OPTION_VAL_ACCURACY_AR NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_AR NULL
@@ -151,12 +148,6 @@ extern "C" {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_AR NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_AR NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_AR NULL
-#define XENIA_ENABLE_XMP_LABEL_AR NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_AR NULL
-#define XENIA_ENABLE_XMP_INFO_0_AR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_AR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_AR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_AR NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_AR NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_AR NULL
 #define OPTION_VAL_20_AR NULL
@@ -237,12 +228,6 @@ extern "C" {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_AR NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_AR NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_AR NULL
-#define XENIA_MOUNT_CACHE_LABEL_AR NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_AR NULL
-#define XENIA_MOUNT_CACHE_INFO_0_AR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_AR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_AR NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_AR NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_AR NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_AR NULL
 #define OPTION_VAL_FAST_AR "سريع"
@@ -271,12 +256,6 @@ extern "C" {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_AR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_AR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_AR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_AR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_AR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_AR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_AR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_AR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_AR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_AR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_AR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_AR NULL
@@ -306,20 +285,6 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_AR,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_AR,
-        XENIA_RENDER_TARGET_PATH_INFO_0_AR,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_AR },
-            { "accuracy",    OPTION_VAL_ACCURACY_AR },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_AR,
@@ -609,43 +574,6 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_AR,
-        XENIA_ENABLE_XMP_LABEL_CAT_AR,
-        XENIA_ENABLE_XMP_INFO_0_AR,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_AR,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_AR,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_AR,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_AR },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_AR },
-            { "20",  OPTION_VAL_20_AR },
-            { "30",  OPTION_VAL_30_AR },
-            { "40",  OPTION_VAL_40_AR },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_AR },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_AR },
-            { "70",  OPTION_VAL_70_AR },
-            { "80",  OPTION_VAL_80_AR },
-            { "90",  OPTION_VAL_90_AR },
-            { "100", OPTION_VAL_100_AR },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -827,34 +755,6 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_AR,
-        XENIA_MOUNT_CACHE_LABEL_CAT_AR,
-        XENIA_MOUNT_CACHE_INFO_0_AR,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_AR,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_AR,
-        XENIA_MOUNT_SCRATCH_INFO_0_AR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_AR,
         XENIA_OCCLUSION_QUERY_LABEL_AR,
@@ -973,34 +873,6 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_AR,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_AR,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_AR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_AR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_AR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_AR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_AR,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_AR,
@@ -1067,9 +939,6 @@ struct retro_core_options_v2 options_ar = {
 #define CATEGORY_COMPATIBILITY_INFO_0_AST NULL
 #define CATEGORY_PATCHES_LABEL_AST NULL
 #define CATEGORY_PATCHES_INFO_0_AST NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_AST NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_AST NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_AST NULL
 #define OPTION_VAL_PERFORMANCE_AST "Rindimientu"
 #define OPTION_VAL_ACCURACY_AST NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_AST NULL
@@ -1167,12 +1036,6 @@ struct retro_core_options_v2 options_ar = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_AST NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_AST NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_AST NULL
-#define XENIA_ENABLE_XMP_LABEL_AST NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_AST NULL
-#define XENIA_ENABLE_XMP_INFO_0_AST NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_AST NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_AST NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_AST NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_AST NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_AST NULL
 #define OPTION_VAL_20_AST NULL
@@ -1253,12 +1116,6 @@ struct retro_core_options_v2 options_ar = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_AST NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_AST NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_AST NULL
-#define XENIA_MOUNT_CACHE_LABEL_AST NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_AST NULL
-#define XENIA_MOUNT_CACHE_INFO_0_AST NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_AST NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_AST NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_AST NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_AST NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_AST NULL
 #define OPTION_VAL_FAST_AST NULL
@@ -1287,12 +1144,6 @@ struct retro_core_options_v2 options_ar = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_AST NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_AST NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_AST NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_AST NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_AST NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_AST NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_AST NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_AST NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_AST NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_AST NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_AST NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_AST NULL
@@ -1322,20 +1173,6 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_AST,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_AST,
-        XENIA_RENDER_TARGET_PATH_INFO_0_AST,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_AST },
-            { "accuracy",    OPTION_VAL_ACCURACY_AST },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_AST,
@@ -1625,43 +1462,6 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_AST,
-        XENIA_ENABLE_XMP_LABEL_CAT_AST,
-        XENIA_ENABLE_XMP_INFO_0_AST,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_AST,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_AST,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_AST,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_AST },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_AST },
-            { "20",  OPTION_VAL_20_AST },
-            { "30",  OPTION_VAL_30_AST },
-            { "40",  OPTION_VAL_40_AST },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_AST },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_AST },
-            { "70",  OPTION_VAL_70_AST },
-            { "80",  OPTION_VAL_80_AST },
-            { "90",  OPTION_VAL_90_AST },
-            { "100", OPTION_VAL_100_AST },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -1843,34 +1643,6 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_AST,
-        XENIA_MOUNT_CACHE_LABEL_CAT_AST,
-        XENIA_MOUNT_CACHE_INFO_0_AST,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_AST,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_AST,
-        XENIA_MOUNT_SCRATCH_INFO_0_AST,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_AST,
         XENIA_OCCLUSION_QUERY_LABEL_AST,
@@ -1989,34 +1761,6 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_AST,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_AST,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_AST,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_AST,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_AST,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_AST,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_AST,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_AST,
@@ -2083,9 +1827,6 @@ struct retro_core_options_v2 options_ast = {
 #define CATEGORY_COMPATIBILITY_INFO_0_BE NULL
 #define CATEGORY_PATCHES_LABEL_BE NULL
 #define CATEGORY_PATCHES_INFO_0_BE NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_BE NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_BE NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_BE NULL
 #define OPTION_VAL_PERFORMANCE_BE "Прадукцыйнасць"
 #define OPTION_VAL_ACCURACY_BE NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_BE NULL
@@ -2183,12 +1924,6 @@ struct retro_core_options_v2 options_ast = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_BE NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_BE NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_BE NULL
-#define XENIA_ENABLE_XMP_LABEL_BE NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_BE NULL
-#define XENIA_ENABLE_XMP_INFO_0_BE NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_BE NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_BE NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_BE NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_BE NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_BE NULL
 #define OPTION_VAL_20_BE "20 %"
@@ -2269,12 +2004,6 @@ struct retro_core_options_v2 options_ast = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_BE NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_BE NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_BE NULL
-#define XENIA_MOUNT_CACHE_LABEL_BE NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_BE NULL
-#define XENIA_MOUNT_CACHE_INFO_0_BE NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_BE NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_BE NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_BE NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_BE NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_BE NULL
 #define OPTION_VAL_FAST_BE "Хутка"
@@ -2303,12 +2032,6 @@ struct retro_core_options_v2 options_ast = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_BE NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_BE NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_BE NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_BE NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_BE NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_BE NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_BE NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_BE NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_BE NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_BE NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_BE NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_BE NULL
@@ -2338,20 +2061,6 @@ struct retro_core_option_v2_definition option_defs_be[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_BE,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_BE,
-        XENIA_RENDER_TARGET_PATH_INFO_0_BE,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_BE },
-            { "accuracy",    OPTION_VAL_ACCURACY_BE },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_BE,
@@ -2641,43 +2350,6 @@ struct retro_core_option_v2_definition option_defs_be[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_BE,
-        XENIA_ENABLE_XMP_LABEL_CAT_BE,
-        XENIA_ENABLE_XMP_INFO_0_BE,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_BE,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_BE,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_BE,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_BE },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_BE },
-            { "20",  OPTION_VAL_20_BE },
-            { "30",  OPTION_VAL_30_BE },
-            { "40",  OPTION_VAL_40_BE },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_BE },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_BE },
-            { "70",  OPTION_VAL_70_BE },
-            { "80",  OPTION_VAL_80_BE },
-            { "90",  OPTION_VAL_90_BE },
-            { "100", OPTION_VAL_100_BE },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -2859,34 +2531,6 @@ struct retro_core_option_v2_definition option_defs_be[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_BE,
-        XENIA_MOUNT_CACHE_LABEL_CAT_BE,
-        XENIA_MOUNT_CACHE_INFO_0_BE,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_BE,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_BE,
-        XENIA_MOUNT_SCRATCH_INFO_0_BE,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_BE,
         XENIA_OCCLUSION_QUERY_LABEL_BE,
@@ -3005,34 +2649,6 @@ struct retro_core_option_v2_definition option_defs_be[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_BE,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_BE,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_BE,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_BE,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_BE,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_BE,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_BE,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_BE,
@@ -3099,9 +2715,6 @@ struct retro_core_options_v2 options_be = {
 #define CATEGORY_COMPATIBILITY_INFO_0_BG NULL
 #define CATEGORY_PATCHES_LABEL_BG NULL
 #define CATEGORY_PATCHES_INFO_0_BG NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_BG NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_BG NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_BG NULL
 #define OPTION_VAL_PERFORMANCE_BG NULL
 #define OPTION_VAL_ACCURACY_BG NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_BG NULL
@@ -3199,12 +2812,6 @@ struct retro_core_options_v2 options_be = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_BG NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_BG NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_BG NULL
-#define XENIA_ENABLE_XMP_LABEL_BG NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_BG NULL
-#define XENIA_ENABLE_XMP_INFO_0_BG NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_BG NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_BG NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_BG NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_BG NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_BG NULL
 #define OPTION_VAL_20_BG NULL
@@ -3285,12 +2892,6 @@ struct retro_core_options_v2 options_be = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_BG NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_BG NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_BG NULL
-#define XENIA_MOUNT_CACHE_LABEL_BG NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_BG NULL
-#define XENIA_MOUNT_CACHE_INFO_0_BG NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_BG NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_BG NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_BG NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_BG NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_BG NULL
 #define OPTION_VAL_FAST_BG NULL
@@ -3319,12 +2920,6 @@ struct retro_core_options_v2 options_be = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_BG NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_BG NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_BG NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_BG NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_BG NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_BG NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_BG NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_BG NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_BG NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_BG NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_BG NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_BG NULL
@@ -3354,20 +2949,6 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_BG,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_BG,
-        XENIA_RENDER_TARGET_PATH_INFO_0_BG,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_BG },
-            { "accuracy",    OPTION_VAL_ACCURACY_BG },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_BG,
@@ -3657,43 +3238,6 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_BG,
-        XENIA_ENABLE_XMP_LABEL_CAT_BG,
-        XENIA_ENABLE_XMP_INFO_0_BG,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_BG,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_BG,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_BG,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_BG },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_BG },
-            { "20",  OPTION_VAL_20_BG },
-            { "30",  OPTION_VAL_30_BG },
-            { "40",  OPTION_VAL_40_BG },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_BG },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_BG },
-            { "70",  OPTION_VAL_70_BG },
-            { "80",  OPTION_VAL_80_BG },
-            { "90",  OPTION_VAL_90_BG },
-            { "100", OPTION_VAL_100_BG },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -3875,34 +3419,6 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_BG,
-        XENIA_MOUNT_CACHE_LABEL_CAT_BG,
-        XENIA_MOUNT_CACHE_INFO_0_BG,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_BG,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_BG,
-        XENIA_MOUNT_SCRATCH_INFO_0_BG,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_BG,
         XENIA_OCCLUSION_QUERY_LABEL_BG,
@@ -4021,34 +3537,6 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_BG,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_BG,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_BG,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_BG,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_BG,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_BG,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_BG,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_BG,
@@ -4115,9 +3603,6 @@ struct retro_core_options_v2 options_bg = {
 #define CATEGORY_COMPATIBILITY_INFO_0_CA "Correccions per cada joc, memòria, memòria cau/espai temporal. "
 #define CATEGORY_PATCHES_LABEL_CA "Administrador de correccions"
 #define CATEGORY_PATCHES_INFO_0_CA "Els pedassos per al joc, provinents de «Xenia Edge's game-patches», per a aquesta versió en concret. Els canvis s'aplicaran en la propera execució."
-#define XENIA_RENDER_TARGET_PATH_LABEL_CA "Ruta de destinació del renderitzat (Cal reiniciar)"
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_CA "RT Path (Cal reiniciar)"
-#define XENIA_RENDER_TARGET_PATH_INFO_0_CA "Seleccioneu el mode d'emulació de destinacions de renderització.\nRendiment: destinacions de renderització de l'amfitrió amb mescla de funció fixa.\nPrecisió: bloqueig de *pixel shaders* / vistes ordenades pel rasteritzador."
 #define OPTION_VAL_PERFORMANCE_CA "Rendiment"
 #define OPTION_VAL_ACCURACY_CA "Precisió"
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_CA "Dibuixa l'escala de resolució (Cal reiniciar)"
@@ -4215,12 +3700,6 @@ struct retro_core_options_v2 options_bg = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CA "Fil dedicat a XMA (Cal reiniciar)"
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_CA "Fil XMA (Cal reiniciar)"
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_CA "Utilitzeu un fil dedicat per a la descodificació d'àudio XMA. Pot millorar el rendiment de l'àudio."
-#define XENIA_ENABLE_XMP_LABEL_CA "Reproductor de so (XMP)"
-#define XENIA_ENABLE_XMP_LABEL_CAT_CA NULL
-#define XENIA_ENABLE_XMP_INFO_0_CA "Habilita el reproductor de música de l'Xbox per a la reproducció de música en segon pla."
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CA "Volum del reproductor de música (Cal reiniciar)"
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_CA "Volum XMP (Cal reiniciar)"
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_CA "Volum de la música per defecte si el joc no el defineix."
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_CA NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_CA NULL
 #define OPTION_VAL_20_CA NULL
@@ -4301,12 +3780,6 @@ struct retro_core_options_v2 options_bg = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_CA "Desactiva l'optimització de la CPU de promoció de context. Pot ser necessària per a alguns jocs d'esports, però redueix el rendiment."
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_CA "Desactivat (Normal)"
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_CA "Habilitat (Sports Fix)"
-#define XENIA_MOUNT_CACHE_LABEL_CA "Muntar la partició de memòria cau (Cal reiniciar)"
-#define XENIA_MOUNT_CACHE_LABEL_CAT_CA "Memòria cau Mount (Cal reiniciar)"
-#define XENIA_MOUNT_CACHE_INFO_0_CA "Habilita el muntatge de la partició de memòria cau. Necessari per a alguns jocs."
-#define XENIA_MOUNT_SCRATCH_LABEL_CA "Muntar la partició temporal (Cal reiniciar)"
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_CA "Muntatge des de zero (Cal reiniciar)"
-#define XENIA_MOUNT_SCRATCH_INFO_0_CA "Habilita el muntatge de la partició temporal. Requerit per alguns jocs."
 #define XENIA_OCCLUSION_QUERY_LABEL_CA "Consulta d'oclusió (Cal reiniciar)"
 #define XENIA_OCCLUSION_QUERY_INFO_0_CA "Com es resolen les consultes d'oclusió (per a efectes com els reflexos de lent, el *culling* o l'exposició automàtica). «Fast» (opció per defecte) consulta la GPU sense esperar; «Fake» genera un resultat fictici; «Fast-alt» manté resultats zero a la memòria cau; «Strict» espera la GPU i és l'opció més precisa."
 #define OPTION_VAL_FAST_CA "Ràpida"
@@ -4335,12 +3808,6 @@ struct retro_core_options_v2 options_bg = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CA "Destinació de renderització gamma com a UNORM16 (Cal reiniciar)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_CA "Gamma UNORM16 (Cal reiniciar)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_CA "Emula destinacions de renderització gamma amb 16 bits per component en els casos en què l'amfitrió no pot gestionar la gamma per segments de 8 bits. Desactiva-ho si els colors es veuen incorrectament en un joc."
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CA "Fixació de profunditat forçada"
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_CA "Limitació de profunditat"
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_CA "Utilitzeu la subjecció de profunditat de l'amfitrió en lloc del retall del pla proper i llunyà."
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CA "Ignora el desplaçament per a assignacions per rangs"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_CA "Assignacions per intervals"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_CA "Ignora el desplaçament de 4 KB per a les assignacions físiques quan s'especifica un rang. Necessari per a alguns jocs."
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CA "Atura't en instruccions no implementades (Cal reiniciar)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_CA "Interrupció no implementada (Cal reiniciar)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_CA "Atura't quan un joc executi una instrucció de la CPU que Xenia no implementa. En un nucli que finalitza RetroArch; desactiva-ho per permetre que aquests jocs continuïn funcionant."
@@ -4370,20 +3837,6 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_CA,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_CA,
-        XENIA_RENDER_TARGET_PATH_INFO_0_CA,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_CA },
-            { "accuracy",    OPTION_VAL_ACCURACY_CA },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_CA,
@@ -4673,43 +4126,6 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_CA,
-        XENIA_ENABLE_XMP_LABEL_CAT_CA,
-        XENIA_ENABLE_XMP_INFO_0_CA,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CA,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_CA,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_CA,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_CA },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_CA },
-            { "20",  OPTION_VAL_20_CA },
-            { "30",  OPTION_VAL_30_CA },
-            { "40",  OPTION_VAL_40_CA },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_CA },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_CA },
-            { "70",  OPTION_VAL_70_CA },
-            { "80",  OPTION_VAL_80_CA },
-            { "90",  OPTION_VAL_90_CA },
-            { "100", OPTION_VAL_100_CA },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -4891,34 +4307,6 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_CA,
-        XENIA_MOUNT_CACHE_LABEL_CAT_CA,
-        XENIA_MOUNT_CACHE_INFO_0_CA,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_CA,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_CA,
-        XENIA_MOUNT_SCRATCH_INFO_0_CA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_CA,
         XENIA_OCCLUSION_QUERY_LABEL_CA,
@@ -5037,34 +4425,6 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CA,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_CA,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_CA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CA,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_CA,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_CA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CA,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_CA,
@@ -5131,9 +4491,6 @@ struct retro_core_options_v2 options_ca = {
 #define CATEGORY_COMPATIBILITY_INFO_0_CHS "针对特定游戏的 Hack 修复、内存及缓存/暂存挂载。"
 #define CATEGORY_PATCHES_LABEL_CHS "补丁管理器"
 #define CATEGORY_PATCHES_INFO_0_CHS "来自 Xenia Edge 数据库的该版本游戏专用补丁。修改将在下次启动时生效。"
-#define XENIA_RENDER_TARGET_PATH_LABEL_CHS "渲染目标路径 (需重启)"
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_CHS "渲染目标路径 (需重启)"
-#define XENIA_RENDER_TARGET_PATH_INFO_0_CHS "选择渲染目标模拟模式。\n性能：使用带有固定功能混合的宿主渲染目标。\n精确：使用像素着色器互锁 / 光栅化器顺序视图 (ROV)。"
 #define OPTION_VAL_PERFORMANCE_CHS "性能"
 #define OPTION_VAL_ACCURACY_CHS "精确"
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_CHS "绘制分辨率缩放 (需重启)"
@@ -5231,12 +4588,6 @@ struct retro_core_options_v2 options_ca = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CHS "专用 XMA 线程 (需重启)"
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_CHS "XMA 线程 (需重启)"
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_CHS "使用独立线程进行 XMA 音频解码。可能会提高音频运行性能。"
-#define XENIA_ENABLE_XMP_LABEL_CHS "音乐播放器 (XMP)"
-#define XENIA_ENABLE_XMP_LABEL_CAT_CHS "XMP 音乐播放器"
-#define XENIA_ENABLE_XMP_INFO_0_CHS "启用 Xbox 音乐播放器以支持背景音乐播放。"
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CHS "音乐播放器音量 (需重启)"
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_CHS "XMP 音量 (需重启)"
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_CHS "游戏未单独设定时的默认背景音乐音量。"
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_CHS NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_CHS NULL
 #define OPTION_VAL_20_CHS NULL
@@ -5317,12 +4668,6 @@ struct retro_core_options_v2 options_ca = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_CHS "禁用上下文提升 (Context Promotion) CPU 优化。部分体育类游戏可能需要开启此选项以修复异常，但会降低运行性能。"
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_CHS "关闭 (正常)"
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_CHS "开启 (体育游戏修复)"
-#define XENIA_MOUNT_CACHE_LABEL_CHS "挂载缓存分区 (重启)"
-#define XENIA_MOUNT_CACHE_LABEL_CAT_CHS "缓存挂载(重启)"
-#define XENIA_MOUNT_CACHE_INFO_0_CHS "启用缓存分区挂载。一些游戏需要。"
-#define XENIA_MOUNT_SCRATCH_LABEL_CHS "挂载暂存分区 (需重启)"
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_CHS "挂载暂存分区 (需重启)"
-#define XENIA_MOUNT_SCRATCH_INFO_0_CHS "启用暂存 (Scratch) 分区挂载。部分游戏运行必需。"
 #define XENIA_OCCLUSION_QUERY_LABEL_CHS "遮挡查询 (需重启)"
 #define XENIA_OCCLUSION_QUERY_INFO_0_CHS "控制遮挡查询（如镜头光晕、剔除、自动曝光等特效）的处理方式。“快速 (默认)”：无需等待直接查询 GPU；“伪造”：写入预设的假结果；“快速备用”：保留缓存的零值结果；“严格”：同步等待 GPU 完成计算，最为精确。"
 #define OPTION_VAL_FAST_CHS "快"
@@ -5351,12 +4696,6 @@ struct retro_core_options_v2 options_ca = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CHS "伽玛渲染目标模拟为 UNORM16 (需重启)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_CHS "伽玛 UNORM16 (需重启)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_CHS "当宿主机不支持 8 位分段伽玛时，使用每个分量 16 位的方式来模拟伽玛渲染目标。若游戏色彩显示异常请将其关闭。"
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CHS "强制深度截取 (Depth Clamp)"
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_CHS "深度截取"
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_CHS "使用宿主机的深度截取，替代近平面与远平面裁剪。"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CHS "忽略范围分配的偏移量"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_CHS "范围分配偏移"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_CHS "针对提供了指定范围的物理内存分配，忽略其 4 KB 的偏移量。少数游戏运行必需。"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CHS "遇到未实现指令时断点中断 (需重启)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_CHS "未实现指令中断 (需重启)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_CHS "当游戏运行到 Xenia 尚未实现的 CPU 指令时暂停运行。在 Libretro 核心中这会导致 RetroArch 直接退出；关闭此项可尝试忽略并让此类游戏继续运行。"
@@ -5386,20 +4725,6 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_CHS,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_CHS,
-        XENIA_RENDER_TARGET_PATH_INFO_0_CHS,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_CHS },
-            { "accuracy",    OPTION_VAL_ACCURACY_CHS },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_CHS,
@@ -5689,43 +5014,6 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_CHS,
-        XENIA_ENABLE_XMP_LABEL_CAT_CHS,
-        XENIA_ENABLE_XMP_INFO_0_CHS,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CHS,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_CHS,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_CHS,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_CHS },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_CHS },
-            { "20",  OPTION_VAL_20_CHS },
-            { "30",  OPTION_VAL_30_CHS },
-            { "40",  OPTION_VAL_40_CHS },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_CHS },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_CHS },
-            { "70",  OPTION_VAL_70_CHS },
-            { "80",  OPTION_VAL_80_CHS },
-            { "90",  OPTION_VAL_90_CHS },
-            { "100", OPTION_VAL_100_CHS },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -5907,34 +5195,6 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_CHS,
-        XENIA_MOUNT_CACHE_LABEL_CAT_CHS,
-        XENIA_MOUNT_CACHE_INFO_0_CHS,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_CHS,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_CHS,
-        XENIA_MOUNT_SCRATCH_INFO_0_CHS,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_CHS,
         XENIA_OCCLUSION_QUERY_LABEL_CHS,
@@ -6053,34 +5313,6 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CHS,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_CHS,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_CHS,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CHS,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_CHS,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_CHS,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CHS,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_CHS,
@@ -6147,9 +5379,6 @@ struct retro_core_options_v2 options_chs = {
 #define CATEGORY_COMPATIBILITY_INFO_0_CHT NULL
 #define CATEGORY_PATCHES_LABEL_CHT NULL
 #define CATEGORY_PATCHES_INFO_0_CHT NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CHT NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_CHT NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_CHT NULL
 #define OPTION_VAL_PERFORMANCE_CHT "效能"
 #define OPTION_VAL_ACCURACY_CHT NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_CHT NULL
@@ -6247,12 +5476,6 @@ struct retro_core_options_v2 options_chs = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CHT NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_CHT NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_CHT NULL
-#define XENIA_ENABLE_XMP_LABEL_CHT NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_CHT NULL
-#define XENIA_ENABLE_XMP_INFO_0_CHT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CHT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_CHT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_CHT NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_CHT NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_CHT NULL
 #define OPTION_VAL_20_CHT NULL
@@ -6333,12 +5556,6 @@ struct retro_core_options_v2 options_chs = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_CHT NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_CHT NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_CHT NULL
-#define XENIA_MOUNT_CACHE_LABEL_CHT NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_CHT NULL
-#define XENIA_MOUNT_CACHE_INFO_0_CHT NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CHT NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_CHT NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_CHT NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_CHT NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_CHT NULL
 #define OPTION_VAL_FAST_CHT "快速"
@@ -6367,12 +5584,6 @@ struct retro_core_options_v2 options_chs = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CHT NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_CHT NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_CHT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CHT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_CHT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_CHT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CHT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_CHT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_CHT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CHT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_CHT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_CHT NULL
@@ -6402,20 +5613,6 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_CHT,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_CHT,
-        XENIA_RENDER_TARGET_PATH_INFO_0_CHT,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_CHT },
-            { "accuracy",    OPTION_VAL_ACCURACY_CHT },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_CHT,
@@ -6705,43 +5902,6 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_CHT,
-        XENIA_ENABLE_XMP_LABEL_CAT_CHT,
-        XENIA_ENABLE_XMP_INFO_0_CHT,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CHT,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_CHT,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_CHT,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_CHT },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_CHT },
-            { "20",  OPTION_VAL_20_CHT },
-            { "30",  OPTION_VAL_30_CHT },
-            { "40",  OPTION_VAL_40_CHT },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_CHT },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_CHT },
-            { "70",  OPTION_VAL_70_CHT },
-            { "80",  OPTION_VAL_80_CHT },
-            { "90",  OPTION_VAL_90_CHT },
-            { "100", OPTION_VAL_100_CHT },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -6923,34 +6083,6 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_CHT,
-        XENIA_MOUNT_CACHE_LABEL_CAT_CHT,
-        XENIA_MOUNT_CACHE_INFO_0_CHT,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_CHT,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_CHT,
-        XENIA_MOUNT_SCRATCH_INFO_0_CHT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_CHT,
         XENIA_OCCLUSION_QUERY_LABEL_CHT,
@@ -7069,34 +6201,6 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CHT,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_CHT,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_CHT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CHT,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_CHT,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_CHT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CHT,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_CHT,
@@ -7163,9 +6267,6 @@ struct retro_core_options_v2 options_cht = {
 #define CATEGORY_COMPATIBILITY_INFO_0_CS NULL
 #define CATEGORY_PATCHES_LABEL_CS NULL
 #define CATEGORY_PATCHES_INFO_0_CS NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CS NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_CS NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_CS NULL
 #define OPTION_VAL_PERFORMANCE_CS "Výkon"
 #define OPTION_VAL_ACCURACY_CS NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_CS NULL
@@ -7263,12 +6364,6 @@ struct retro_core_options_v2 options_cht = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CS NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_CS NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_CS NULL
-#define XENIA_ENABLE_XMP_LABEL_CS NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_CS NULL
-#define XENIA_ENABLE_XMP_INFO_0_CS NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CS NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_CS NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_CS NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_CS NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_CS NULL
 #define OPTION_VAL_20_CS NULL
@@ -7349,12 +6444,6 @@ struct retro_core_options_v2 options_cht = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_CS NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_CS NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_CS NULL
-#define XENIA_MOUNT_CACHE_LABEL_CS NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_CS NULL
-#define XENIA_MOUNT_CACHE_INFO_0_CS NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CS NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_CS NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_CS NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_CS NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_CS NULL
 #define OPTION_VAL_FAST_CS "Rychle"
@@ -7383,12 +6472,6 @@ struct retro_core_options_v2 options_cht = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CS NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_CS NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_CS NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CS NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_CS NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_CS NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CS NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_CS NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_CS NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CS NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_CS NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_CS NULL
@@ -7418,20 +6501,6 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_CS,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_CS,
-        XENIA_RENDER_TARGET_PATH_INFO_0_CS,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_CS },
-            { "accuracy",    OPTION_VAL_ACCURACY_CS },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_CS,
@@ -7721,43 +6790,6 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_CS,
-        XENIA_ENABLE_XMP_LABEL_CAT_CS,
-        XENIA_ENABLE_XMP_INFO_0_CS,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CS,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_CS,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_CS,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_CS },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_CS },
-            { "20",  OPTION_VAL_20_CS },
-            { "30",  OPTION_VAL_30_CS },
-            { "40",  OPTION_VAL_40_CS },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_CS },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_CS },
-            { "70",  OPTION_VAL_70_CS },
-            { "80",  OPTION_VAL_80_CS },
-            { "90",  OPTION_VAL_90_CS },
-            { "100", OPTION_VAL_100_CS },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -7939,34 +6971,6 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_CS,
-        XENIA_MOUNT_CACHE_LABEL_CAT_CS,
-        XENIA_MOUNT_CACHE_INFO_0_CS,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_CS,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_CS,
-        XENIA_MOUNT_SCRATCH_INFO_0_CS,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_CS,
         XENIA_OCCLUSION_QUERY_LABEL_CS,
@@ -8085,34 +7089,6 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CS,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_CS,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_CS,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CS,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_CS,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_CS,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CS,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_CS,
@@ -8179,9 +7155,6 @@ struct retro_core_options_v2 options_cs = {
 #define CATEGORY_COMPATIBILITY_INFO_0_CY NULL
 #define CATEGORY_PATCHES_LABEL_CY NULL
 #define CATEGORY_PATCHES_INFO_0_CY NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CY NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_CY NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_CY NULL
 #define OPTION_VAL_PERFORMANCE_CY NULL
 #define OPTION_VAL_ACCURACY_CY NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_CY NULL
@@ -8279,12 +7252,6 @@ struct retro_core_options_v2 options_cs = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CY NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_CY NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_CY NULL
-#define XENIA_ENABLE_XMP_LABEL_CY NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_CY NULL
-#define XENIA_ENABLE_XMP_INFO_0_CY NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CY NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_CY NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_CY NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_CY NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_CY NULL
 #define OPTION_VAL_20_CY NULL
@@ -8365,12 +7332,6 @@ struct retro_core_options_v2 options_cs = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_CY NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_CY NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_CY NULL
-#define XENIA_MOUNT_CACHE_LABEL_CY NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_CY NULL
-#define XENIA_MOUNT_CACHE_INFO_0_CY NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CY NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_CY NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_CY NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_CY NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_CY NULL
 #define OPTION_VAL_FAST_CY NULL
@@ -8399,12 +7360,6 @@ struct retro_core_options_v2 options_cs = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CY NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_CY NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_CY NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CY NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_CY NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_CY NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CY NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_CY NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_CY NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CY NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_CY NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_CY NULL
@@ -8434,20 +7389,6 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_CY,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_CY,
-        XENIA_RENDER_TARGET_PATH_INFO_0_CY,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_CY },
-            { "accuracy",    OPTION_VAL_ACCURACY_CY },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_CY,
@@ -8737,43 +7678,6 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_CY,
-        XENIA_ENABLE_XMP_LABEL_CAT_CY,
-        XENIA_ENABLE_XMP_INFO_0_CY,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CY,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_CY,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_CY,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_CY },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_CY },
-            { "20",  OPTION_VAL_20_CY },
-            { "30",  OPTION_VAL_30_CY },
-            { "40",  OPTION_VAL_40_CY },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_CY },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_CY },
-            { "70",  OPTION_VAL_70_CY },
-            { "80",  OPTION_VAL_80_CY },
-            { "90",  OPTION_VAL_90_CY },
-            { "100", OPTION_VAL_100_CY },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -8955,34 +7859,6 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_CY,
-        XENIA_MOUNT_CACHE_LABEL_CAT_CY,
-        XENIA_MOUNT_CACHE_INFO_0_CY,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_CY,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_CY,
-        XENIA_MOUNT_SCRATCH_INFO_0_CY,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_CY,
         XENIA_OCCLUSION_QUERY_LABEL_CY,
@@ -9101,34 +7977,6 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CY,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_CY,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_CY,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CY,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_CY,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_CY,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CY,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_CY,
@@ -9195,9 +8043,6 @@ struct retro_core_options_v2 options_cy = {
 #define CATEGORY_COMPATIBILITY_INFO_0_DA NULL
 #define CATEGORY_PATCHES_LABEL_DA NULL
 #define CATEGORY_PATCHES_INFO_0_DA NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_DA NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_DA NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_DA NULL
 #define OPTION_VAL_PERFORMANCE_DA NULL
 #define OPTION_VAL_ACCURACY_DA NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_DA NULL
@@ -9295,12 +8140,6 @@ struct retro_core_options_v2 options_cy = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_DA NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_DA NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_DA NULL
-#define XENIA_ENABLE_XMP_LABEL_DA NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_DA NULL
-#define XENIA_ENABLE_XMP_INFO_0_DA NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_DA NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_DA NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_DA NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_DA NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_DA NULL
 #define OPTION_VAL_20_DA NULL
@@ -9381,12 +8220,6 @@ struct retro_core_options_v2 options_cy = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_DA NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_DA NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_DA NULL
-#define XENIA_MOUNT_CACHE_LABEL_DA NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_DA NULL
-#define XENIA_MOUNT_CACHE_INFO_0_DA NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_DA NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_DA NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_DA NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_DA NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_DA NULL
 #define OPTION_VAL_FAST_DA NULL
@@ -9415,12 +8248,6 @@ struct retro_core_options_v2 options_cy = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_DA NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_DA NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_DA NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_DA NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_DA NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_DA NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_DA NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_DA NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_DA NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_DA NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_DA NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_DA NULL
@@ -9450,20 +8277,6 @@ struct retro_core_option_v2_definition option_defs_da[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_DA,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_DA,
-        XENIA_RENDER_TARGET_PATH_INFO_0_DA,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_DA },
-            { "accuracy",    OPTION_VAL_ACCURACY_DA },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_DA,
@@ -9753,43 +8566,6 @@ struct retro_core_option_v2_definition option_defs_da[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_DA,
-        XENIA_ENABLE_XMP_LABEL_CAT_DA,
-        XENIA_ENABLE_XMP_INFO_0_DA,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_DA,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_DA,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_DA,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_DA },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_DA },
-            { "20",  OPTION_VAL_20_DA },
-            { "30",  OPTION_VAL_30_DA },
-            { "40",  OPTION_VAL_40_DA },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_DA },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_DA },
-            { "70",  OPTION_VAL_70_DA },
-            { "80",  OPTION_VAL_80_DA },
-            { "90",  OPTION_VAL_90_DA },
-            { "100", OPTION_VAL_100_DA },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -9971,34 +8747,6 @@ struct retro_core_option_v2_definition option_defs_da[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_DA,
-        XENIA_MOUNT_CACHE_LABEL_CAT_DA,
-        XENIA_MOUNT_CACHE_INFO_0_DA,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_DA,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_DA,
-        XENIA_MOUNT_SCRATCH_INFO_0_DA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_DA,
         XENIA_OCCLUSION_QUERY_LABEL_DA,
@@ -10117,34 +8865,6 @@ struct retro_core_option_v2_definition option_defs_da[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_DA,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_DA,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_DA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_DA,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_DA,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_DA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_DA,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_DA,
@@ -10211,9 +8931,6 @@ struct retro_core_options_v2 options_da = {
 #define CATEGORY_COMPATIBILITY_INFO_0_DE "Spielbezogene Hacks, Speicher, Cache-/Scratch-Mounts."
 #define CATEGORY_PATCHES_LABEL_DE "Patch-Verwaltung"
 #define CATEGORY_PATCHES_INFO_0_DE "Patches für diese Spielversion aus Xenia Edges Game-Patches. Änderungen werden beim nächsten Start übernommen."
-#define XENIA_RENDER_TARGET_PATH_LABEL_DE "Renderzielpfad (Neustart)"
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_DE "RT-Pfad (Neustart)"
-#define XENIA_RENDER_TARGET_PATH_INFO_0_DE "Renderziel-Emulationsmodus auswählen.\nLeistung: Host-Renderziele mit Fixed-Function-Blending.\nGenauigkeit: Synchronisierung im Pixelshader / geordnete Rasterizeransichten."
 #define OPTION_VAL_PERFORMANCE_DE "Leistung"
 #define OPTION_VAL_ACCURACY_DE "Genauigkeit"
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_DE "Skalierung der Renderauflösung (Neustart erforderlich)"
@@ -10311,12 +9028,6 @@ struct retro_core_options_v2 options_da = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_DE "Separater XMA-Thread (Neustart)"
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_DE "XMA-Thread (Neustart)"
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_DE "Einen separaten Thread für die XMA-Audiodekodierung verwenden. Kann die Audioleistung verbessern."
-#define XENIA_ENABLE_XMP_LABEL_DE "Musikplayer (XMP)"
-#define XENIA_ENABLE_XMP_LABEL_CAT_DE NULL
-#define XENIA_ENABLE_XMP_INFO_0_DE "Den Xbox-Musikplayer für die Musikwiedergabe im Hintergrund aktivieren."
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_DE "Musikplayer-Lautstärke (Neustart)"
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_DE "XMP-Lautstärke (Neustart)"
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_DE "Standardlautstärke der Musik, wenn das Spiel keine Lautstärke vorgibt."
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_DE "0 %"
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_DE "10 %"
 #define OPTION_VAL_20_DE "20 %"
@@ -10397,12 +9108,6 @@ struct retro_core_options_v2 options_da = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_DE "CPU-Optimierung für die Kontextpromotion deaktivieren. Bei einigen Sportspielen möglicherweise erforderlich, verringert aber die Leistung."
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_DE "Deaktiviert (Normal)"
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_DE "Aktiviert (Korrektur für Sportspiele)"
-#define XENIA_MOUNT_CACHE_LABEL_DE "Cache-Partition einbinden (Neustart)"
-#define XENIA_MOUNT_CACHE_LABEL_CAT_DE "Cache einbinden (Neustart)"
-#define XENIA_MOUNT_CACHE_INFO_0_DE "Einbinden der Cache-Partition aktivieren. Für einige Spiele erforderlich."
-#define XENIA_MOUNT_SCRATCH_LABEL_DE "Scratch-Partition einbinden (Neustart)"
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_DE "Scratch einbinden (Neustart)"
-#define XENIA_MOUNT_SCRATCH_INFO_0_DE "Einbinden der Scratch-Partition aktivieren. Für einige Spiele erforderlich."
 #define XENIA_OCCLUSION_QUERY_LABEL_DE "Okklusionsabfrage (Neustart)"
 #define XENIA_OCCLUSION_QUERY_INFO_0_DE "Legt fest, wie Okklusionsabfragen (Linsenreflexe, Sichtbarkeitsprüfung, automatische Belichtung) beantwortet werden. „Schnell“ (Standard) fragt die GPU ab, ohne auf eine Antwort zu warten; „Simuliert“ liefert ein erfundenes Ergebnis; „Schnell – alternativ“ behält Ergebnisse mit dem Wert 0 im Cache; „Strikt“ wartet auf die GPU und ist am genauesten."
 #define OPTION_VAL_FAST_DE "Schnell"
@@ -10431,12 +9136,6 @@ struct retro_core_options_v2 options_da = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_DE "Gamma-Renderziel als UNORM16 (Neustart)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_DE "Gamma-UNORM16 (Neustart)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_DE "Gamma-Renderziele mit 16 Bit pro Komponente emulieren, wenn das Hostsystem keine stückweise Gamma-Korrektur mit 8 Bit unterstützt. Deaktivieren, wenn die Farben in einem Spiel falsch aussehen."
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_DE "Tiefenbegrenzung erzwingen"
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_DE "Tiefenbegrenzung (Depth Clamp)"
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_DE "Hostseitige Tiefenbegrenzung statt Beschneidung an der Nah- und Fernebene verwenden."
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_DE "Offset bei Bereichszuweisungen ignorieren"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_DE "Bereichszuweisungen"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_DE "Den 4-KB-Offset bei physischen Speicherzuweisungen mit angegebenem Bereich ignorieren. Für einige Spiele erforderlich."
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_DE "Bei nicht implementierten Befehlen anhalten (Neustart)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_DE "Nicht implementierte Befehle abfangen (Neustart)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_DE "Anhalten, wenn ein Spiel einen von Xenia nicht implementierten CPU-Befehl ausführt. Bei Verwendung als Core wird dadurch RetroArch beendet. Deaktivieren, damit solche Spiele weiterlaufen."
@@ -10466,20 +9165,6 @@ struct retro_core_option_v2_definition option_defs_de[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_DE,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_DE,
-        XENIA_RENDER_TARGET_PATH_INFO_0_DE,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_DE },
-            { "accuracy",    OPTION_VAL_ACCURACY_DE },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_DE,
@@ -10769,43 +9454,6 @@ struct retro_core_option_v2_definition option_defs_de[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_DE,
-        XENIA_ENABLE_XMP_LABEL_CAT_DE,
-        XENIA_ENABLE_XMP_INFO_0_DE,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_DE,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_DE,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_DE,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_DE },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_DE },
-            { "20",  OPTION_VAL_20_DE },
-            { "30",  OPTION_VAL_30_DE },
-            { "40",  OPTION_VAL_40_DE },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_DE },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_DE },
-            { "70",  OPTION_VAL_70_DE },
-            { "80",  OPTION_VAL_80_DE },
-            { "90",  OPTION_VAL_90_DE },
-            { "100", OPTION_VAL_100_DE },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -10987,34 +9635,6 @@ struct retro_core_option_v2_definition option_defs_de[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_DE,
-        XENIA_MOUNT_CACHE_LABEL_CAT_DE,
-        XENIA_MOUNT_CACHE_INFO_0_DE,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_DE,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_DE,
-        XENIA_MOUNT_SCRATCH_INFO_0_DE,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_DE,
         XENIA_OCCLUSION_QUERY_LABEL_DE,
@@ -11133,34 +9753,6 @@ struct retro_core_option_v2_definition option_defs_de[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_DE,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_DE,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_DE,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_DE,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_DE,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_DE,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_DE,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_DE,
@@ -11227,9 +9819,6 @@ struct retro_core_options_v2 options_de = {
 #define CATEGORY_COMPATIBILITY_INFO_0_EL NULL
 #define CATEGORY_PATCHES_LABEL_EL NULL
 #define CATEGORY_PATCHES_INFO_0_EL NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_EL NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_EL NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_EL NULL
 #define OPTION_VAL_PERFORMANCE_EL "Επίδοση"
 #define OPTION_VAL_ACCURACY_EL NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_EL NULL
@@ -11327,12 +9916,6 @@ struct retro_core_options_v2 options_de = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_EL NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_EL NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_EL NULL
-#define XENIA_ENABLE_XMP_LABEL_EL NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_EL NULL
-#define XENIA_ENABLE_XMP_INFO_0_EL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_EL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_EL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_EL NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_EL NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_EL NULL
 #define OPTION_VAL_20_EL NULL
@@ -11413,12 +9996,6 @@ struct retro_core_options_v2 options_de = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_EL NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_EL NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_EL NULL
-#define XENIA_MOUNT_CACHE_LABEL_EL NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_EL NULL
-#define XENIA_MOUNT_CACHE_INFO_0_EL NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_EL NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_EL NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_EL NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_EL NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_EL NULL
 #define OPTION_VAL_FAST_EL "Γρήγορη Ταχύτητα"
@@ -11447,12 +10024,6 @@ struct retro_core_options_v2 options_de = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_EL NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_EL NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_EL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_EL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_EL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_EL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_EL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_EL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_EL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_EL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_EL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_EL NULL
@@ -11482,20 +10053,6 @@ struct retro_core_option_v2_definition option_defs_el[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_EL,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_EL,
-        XENIA_RENDER_TARGET_PATH_INFO_0_EL,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_EL },
-            { "accuracy",    OPTION_VAL_ACCURACY_EL },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_EL,
@@ -11785,43 +10342,6 @@ struct retro_core_option_v2_definition option_defs_el[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_EL,
-        XENIA_ENABLE_XMP_LABEL_CAT_EL,
-        XENIA_ENABLE_XMP_INFO_0_EL,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_EL,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_EL,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_EL,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_EL },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_EL },
-            { "20",  OPTION_VAL_20_EL },
-            { "30",  OPTION_VAL_30_EL },
-            { "40",  OPTION_VAL_40_EL },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_EL },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_EL },
-            { "70",  OPTION_VAL_70_EL },
-            { "80",  OPTION_VAL_80_EL },
-            { "90",  OPTION_VAL_90_EL },
-            { "100", OPTION_VAL_100_EL },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -12003,34 +10523,6 @@ struct retro_core_option_v2_definition option_defs_el[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_EL,
-        XENIA_MOUNT_CACHE_LABEL_CAT_EL,
-        XENIA_MOUNT_CACHE_INFO_0_EL,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_EL,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_EL,
-        XENIA_MOUNT_SCRATCH_INFO_0_EL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_EL,
         XENIA_OCCLUSION_QUERY_LABEL_EL,
@@ -12149,34 +10641,6 @@ struct retro_core_option_v2_definition option_defs_el[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_EL,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_EL,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_EL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_EL,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_EL,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_EL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_EL,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_EL,
@@ -12243,9 +10707,6 @@ struct retro_core_options_v2 options_el = {
 #define CATEGORY_COMPATIBILITY_INFO_0_EN NULL
 #define CATEGORY_PATCHES_LABEL_EN NULL
 #define CATEGORY_PATCHES_INFO_0_EN NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_EN NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_EN NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_EN NULL
 #define OPTION_VAL_PERFORMANCE_EN NULL
 #define OPTION_VAL_ACCURACY_EN NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_EN NULL
@@ -12343,12 +10804,6 @@ struct retro_core_options_v2 options_el = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_EN NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_EN NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_EN NULL
-#define XENIA_ENABLE_XMP_LABEL_EN NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_EN NULL
-#define XENIA_ENABLE_XMP_INFO_0_EN NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_EN NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_EN NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_EN NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_EN NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_EN NULL
 #define OPTION_VAL_20_EN NULL
@@ -12429,12 +10884,6 @@ struct retro_core_options_v2 options_el = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_EN NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_EN NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_EN NULL
-#define XENIA_MOUNT_CACHE_LABEL_EN NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_EN NULL
-#define XENIA_MOUNT_CACHE_INFO_0_EN NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_EN NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_EN NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_EN NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_EN NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_EN NULL
 #define OPTION_VAL_FAST_EN NULL
@@ -12463,12 +10912,6 @@ struct retro_core_options_v2 options_el = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_EN NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_EN NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_EN NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_EN NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_EN NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_EN NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_EN NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_EN NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_EN NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_EN NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_EN NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_EN NULL
@@ -12498,20 +10941,6 @@ struct retro_core_option_v2_definition option_defs_en[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_EN,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_EN,
-        XENIA_RENDER_TARGET_PATH_INFO_0_EN,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_EN },
-            { "accuracy",    OPTION_VAL_ACCURACY_EN },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_EN,
@@ -12801,43 +11230,6 @@ struct retro_core_option_v2_definition option_defs_en[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_EN,
-        XENIA_ENABLE_XMP_LABEL_CAT_EN,
-        XENIA_ENABLE_XMP_INFO_0_EN,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_EN,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_EN,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_EN,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_EN },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_EN },
-            { "20",  OPTION_VAL_20_EN },
-            { "30",  OPTION_VAL_30_EN },
-            { "40",  OPTION_VAL_40_EN },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_EN },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_EN },
-            { "70",  OPTION_VAL_70_EN },
-            { "80",  OPTION_VAL_80_EN },
-            { "90",  OPTION_VAL_90_EN },
-            { "100", OPTION_VAL_100_EN },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -13019,34 +11411,6 @@ struct retro_core_option_v2_definition option_defs_en[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_EN,
-        XENIA_MOUNT_CACHE_LABEL_CAT_EN,
-        XENIA_MOUNT_CACHE_INFO_0_EN,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_EN,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_EN,
-        XENIA_MOUNT_SCRATCH_INFO_0_EN,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_EN,
         XENIA_OCCLUSION_QUERY_LABEL_EN,
@@ -13165,34 +11529,6 @@ struct retro_core_option_v2_definition option_defs_en[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_EN,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_EN,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_EN,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_EN,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_EN,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_EN,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_EN,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_EN,
@@ -13259,9 +11595,6 @@ struct retro_core_options_v2 options_en = {
 #define CATEGORY_COMPATIBILITY_INFO_0_EO NULL
 #define CATEGORY_PATCHES_LABEL_EO NULL
 #define CATEGORY_PATCHES_INFO_0_EO NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_EO NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_EO NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_EO NULL
 #define OPTION_VAL_PERFORMANCE_EO "Rendimento"
 #define OPTION_VAL_ACCURACY_EO NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_EO NULL
@@ -13359,12 +11692,6 @@ struct retro_core_options_v2 options_en = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_EO NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_EO NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_EO NULL
-#define XENIA_ENABLE_XMP_LABEL_EO NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_EO NULL
-#define XENIA_ENABLE_XMP_INFO_0_EO NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_EO NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_EO NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_EO NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_EO NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_EO NULL
 #define OPTION_VAL_20_EO NULL
@@ -13445,12 +11772,6 @@ struct retro_core_options_v2 options_en = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_EO NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_EO NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_EO NULL
-#define XENIA_MOUNT_CACHE_LABEL_EO NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_EO NULL
-#define XENIA_MOUNT_CACHE_INFO_0_EO NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_EO NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_EO NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_EO NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_EO NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_EO NULL
 #define OPTION_VAL_FAST_EO "Rapida"
@@ -13479,12 +11800,6 @@ struct retro_core_options_v2 options_en = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_EO NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_EO NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_EO NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_EO NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_EO NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_EO NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_EO NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_EO NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_EO NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_EO NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_EO NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_EO NULL
@@ -13514,20 +11829,6 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_EO,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_EO,
-        XENIA_RENDER_TARGET_PATH_INFO_0_EO,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_EO },
-            { "accuracy",    OPTION_VAL_ACCURACY_EO },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_EO,
@@ -13817,43 +12118,6 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_EO,
-        XENIA_ENABLE_XMP_LABEL_CAT_EO,
-        XENIA_ENABLE_XMP_INFO_0_EO,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_EO,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_EO,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_EO,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_EO },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_EO },
-            { "20",  OPTION_VAL_20_EO },
-            { "30",  OPTION_VAL_30_EO },
-            { "40",  OPTION_VAL_40_EO },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_EO },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_EO },
-            { "70",  OPTION_VAL_70_EO },
-            { "80",  OPTION_VAL_80_EO },
-            { "90",  OPTION_VAL_90_EO },
-            { "100", OPTION_VAL_100_EO },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -14035,34 +12299,6 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_EO,
-        XENIA_MOUNT_CACHE_LABEL_CAT_EO,
-        XENIA_MOUNT_CACHE_INFO_0_EO,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_EO,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_EO,
-        XENIA_MOUNT_SCRATCH_INFO_0_EO,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_EO,
         XENIA_OCCLUSION_QUERY_LABEL_EO,
@@ -14181,34 +12417,6 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_EO,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_EO,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_EO,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_EO,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_EO,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_EO,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_EO,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_EO,
@@ -14275,9 +12483,6 @@ struct retro_core_options_v2 options_eo = {
 #define CATEGORY_COMPATIBILITY_INFO_0_ES "Hacks para juegos, memoria, montado de caché y \"scratch\"."
 #define CATEGORY_PATCHES_LABEL_ES "Administrador de parches"
 #define CATEGORY_PATCHES_INFO_0_ES "Los parches para juegos tomados de Xenia Edge para esta versión concreta. Los cambios se aplicarán en el siguiente arranque."
-#define XENIA_RENDER_TARGET_PATH_LABEL_ES "Ruta de objetivo de renderizado (RT, es necesario reiniciar)"
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_ES "Ruta de RT (es necesario reiniciar)"
-#define XENIA_RENDER_TARGET_PATH_INFO_0_ES "Selecciona el modo de emulación de los objetivos de renderizado.\nRendimiento: aloja los objetivos de renderizado usando mezclas de funciones fijas.\nPrecisión: conexión de pixel shaders y vistas ordenadas según rasterizador."
 #define OPTION_VAL_PERFORMANCE_ES "Rendimiento"
 #define OPTION_VAL_ACCURACY_ES "Precisión"
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_ES "Escala de resolución de dibujado (es necesario reiniciar)"
@@ -14375,12 +12580,6 @@ struct retro_core_options_v2 options_eo = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_ES "Hilo dedicado a XMA (es necesario reiniciar)"
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_ES "Hilo para XMA (es necesario reiniciar)"
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_ES "Utiliza un hilo dedicado a descodificar los audios en formato XMA. Podría mejorar el rendimiento del audio."
-#define XENIA_ENABLE_XMP_LABEL_ES "Reproductor de música (XMP)"
-#define XENIA_ENABLE_XMP_LABEL_CAT_ES NULL
-#define XENIA_ENABLE_XMP_INFO_0_ES "Activa el reproductor de música de Xbox para poner música de fondo."
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_ES "Volumen del reproductor de música (es necesario reiniciar)"
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_ES "Volumen del XMP (es necesario reiniciar)"
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_ES "Establece el volumen predeterminado de la música (si el juego no lo establece antes)."
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_ES "0 %"
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_ES "10 %"
 #define OPTION_VAL_20_ES "20 %"
@@ -14461,12 +12660,6 @@ struct retro_core_options_v2 options_eo = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_ES "Desactiva la optimización de promoción de contextos de la CPU. Necesario para algunos juegos deportivos, pero reducirá el rendimiento."
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_ES "Desactivada (normal)"
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_ES "Activada (arreglo para juegos deportivos)"
-#define XENIA_MOUNT_CACHE_LABEL_ES "Montar partición de caché (es necesario reiniciar)"
-#define XENIA_MOUNT_CACHE_LABEL_CAT_ES "Montar caché (es necesario reiniciar)"
-#define XENIA_MOUNT_CACHE_INFO_0_ES "Activa el montado de la partición de caché. Necesaria para algunos juegos."
-#define XENIA_MOUNT_SCRATCH_LABEL_ES "Montar partición de \"scratch\" (es necesario reiniciar)"
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_ES "Montar \"scratch\" (es necesario reiniciar)"
-#define XENIA_MOUNT_SCRATCH_INFO_0_ES "Activa el montado de la partición de \"scratch\". Necesaria para algunos juegos."
 #define XENIA_OCCLUSION_QUERY_LABEL_ES "Consultas de oclusión (es necesario reiniciar)"
 #define XENIA_OCCLUSION_QUERY_INFO_0_ES "Establece la forma de responder a las consultas de oculisón (destellos de lente, orden de renderizado, autoexposición). Rápidas (el valor predeterminado) envían las solicitudes a la GPU sin esperar; Falsas escriben un resultado inventado, Rápidas (alt.) guarda en caché los resultados con valor cero, Estrictas esperan a que la GPU conteste y es la opción más fiel."
 #define OPTION_VAL_FAST_ES "Rápidas"
@@ -14495,12 +12688,6 @@ struct retro_core_options_v2 options_eo = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_ES "Objetivo de renderizado de gamma UNORM16 (es necesario reiniciar)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_ES "Gamma UNORM16 (es necesario reiniciar)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_ES "Emula los objetivos de renderizado de gamma a 16 bits por componente en aquellos casos en los que el equipo no pueda mostrar gammas fragmentados de 8 bits. Desactiva esta opción si los colores de un juego se muestran mal."
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_ES "Forzar limitación de profundidad"
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_ES "Limitación de profundidad"
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_ES "Utiliza la limitación de profundidad del equipo en lugar del recortado de planos cercanos y lejanos."
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_ES "Ignorar compensación de rangos asignados"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_ES "Rangos asignados"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_ES "Ignora la compensación de 4 KB para asignación de memoria física con un rango personalizado. Algunos juegos necesitan usar esta opción."
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_ES "Interrumpir al leer instrucciones no implementadas (es necesario reiniciar)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_ES "Interrumpir al leer no implementadas (es necesario reiniciar)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_ES "Detener el juego cuando ejecute una instrucción de CPU que no esté implementada en Xenia. En el caso de un núcleo de RetroArch, se cerrará la aplicación, así que desactiva esta opción para que esos juegos sigan funcionando."
@@ -14530,20 +12717,6 @@ struct retro_core_option_v2_definition option_defs_es[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_ES,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_ES,
-        XENIA_RENDER_TARGET_PATH_INFO_0_ES,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_ES },
-            { "accuracy",    OPTION_VAL_ACCURACY_ES },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_ES,
@@ -14833,43 +13006,6 @@ struct retro_core_option_v2_definition option_defs_es[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_ES,
-        XENIA_ENABLE_XMP_LABEL_CAT_ES,
-        XENIA_ENABLE_XMP_INFO_0_ES,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_ES,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_ES,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_ES,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_ES },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_ES },
-            { "20",  OPTION_VAL_20_ES },
-            { "30",  OPTION_VAL_30_ES },
-            { "40",  OPTION_VAL_40_ES },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_ES },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_ES },
-            { "70",  OPTION_VAL_70_ES },
-            { "80",  OPTION_VAL_80_ES },
-            { "90",  OPTION_VAL_90_ES },
-            { "100", OPTION_VAL_100_ES },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -15051,34 +13187,6 @@ struct retro_core_option_v2_definition option_defs_es[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_ES,
-        XENIA_MOUNT_CACHE_LABEL_CAT_ES,
-        XENIA_MOUNT_CACHE_INFO_0_ES,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_ES,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_ES,
-        XENIA_MOUNT_SCRATCH_INFO_0_ES,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_ES,
         XENIA_OCCLUSION_QUERY_LABEL_ES,
@@ -15197,34 +13305,6 @@ struct retro_core_option_v2_definition option_defs_es[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_ES,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_ES,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_ES,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_ES,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_ES,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_ES,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_ES,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_ES,
@@ -15291,9 +13371,6 @@ struct retro_core_options_v2 options_es = {
 #define CATEGORY_COMPATIBILITY_INFO_0_FA NULL
 #define CATEGORY_PATCHES_LABEL_FA NULL
 #define CATEGORY_PATCHES_INFO_0_FA NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_FA NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_FA NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_FA NULL
 #define OPTION_VAL_PERFORMANCE_FA "عملکرد"
 #define OPTION_VAL_ACCURACY_FA NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_FA NULL
@@ -15391,12 +13468,6 @@ struct retro_core_options_v2 options_es = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_FA NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_FA NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_FA NULL
-#define XENIA_ENABLE_XMP_LABEL_FA NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_FA NULL
-#define XENIA_ENABLE_XMP_INFO_0_FA NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_FA NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_FA NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_FA NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_FA NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_FA NULL
 #define OPTION_VAL_20_FA NULL
@@ -15477,12 +13548,6 @@ struct retro_core_options_v2 options_es = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_FA NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_FA NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_FA NULL
-#define XENIA_MOUNT_CACHE_LABEL_FA NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_FA NULL
-#define XENIA_MOUNT_CACHE_INFO_0_FA NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_FA NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_FA NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_FA NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_FA NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_FA NULL
 #define OPTION_VAL_FAST_FA NULL
@@ -15511,12 +13576,6 @@ struct retro_core_options_v2 options_es = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_FA NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_FA NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_FA NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_FA NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_FA NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_FA NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_FA NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_FA NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_FA NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_FA NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_FA NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_FA NULL
@@ -15546,20 +13605,6 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_FA,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_FA,
-        XENIA_RENDER_TARGET_PATH_INFO_0_FA,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_FA },
-            { "accuracy",    OPTION_VAL_ACCURACY_FA },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_FA,
@@ -15849,43 +13894,6 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_FA,
-        XENIA_ENABLE_XMP_LABEL_CAT_FA,
-        XENIA_ENABLE_XMP_INFO_0_FA,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_FA,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_FA,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_FA,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_FA },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_FA },
-            { "20",  OPTION_VAL_20_FA },
-            { "30",  OPTION_VAL_30_FA },
-            { "40",  OPTION_VAL_40_FA },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_FA },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_FA },
-            { "70",  OPTION_VAL_70_FA },
-            { "80",  OPTION_VAL_80_FA },
-            { "90",  OPTION_VAL_90_FA },
-            { "100", OPTION_VAL_100_FA },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -16067,34 +14075,6 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_FA,
-        XENIA_MOUNT_CACHE_LABEL_CAT_FA,
-        XENIA_MOUNT_CACHE_INFO_0_FA,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_FA,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_FA,
-        XENIA_MOUNT_SCRATCH_INFO_0_FA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_FA,
         XENIA_OCCLUSION_QUERY_LABEL_FA,
@@ -16213,34 +14193,6 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_FA,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_FA,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_FA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_FA,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_FA,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_FA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_FA,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_FA,
@@ -16307,9 +14259,6 @@ struct retro_core_options_v2 options_fa = {
 #define CATEGORY_COMPATIBILITY_INFO_0_FI NULL
 #define CATEGORY_PATCHES_LABEL_FI NULL
 #define CATEGORY_PATCHES_INFO_0_FI NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_FI NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_FI NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_FI NULL
 #define OPTION_VAL_PERFORMANCE_FI "Suorituskyky"
 #define OPTION_VAL_ACCURACY_FI NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_FI NULL
@@ -16407,12 +14356,6 @@ struct retro_core_options_v2 options_fa = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_FI NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_FI NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_FI NULL
-#define XENIA_ENABLE_XMP_LABEL_FI NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_FI NULL
-#define XENIA_ENABLE_XMP_INFO_0_FI NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_FI NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_FI NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_FI NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_FI NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_FI NULL
 #define OPTION_VAL_20_FI "20 %"
@@ -16493,12 +14436,6 @@ struct retro_core_options_v2 options_fa = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_FI NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_FI NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_FI NULL
-#define XENIA_MOUNT_CACHE_LABEL_FI NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_FI NULL
-#define XENIA_MOUNT_CACHE_INFO_0_FI NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_FI NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_FI NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_FI NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_FI NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_FI NULL
 #define OPTION_VAL_FAST_FI "Nopea"
@@ -16527,12 +14464,6 @@ struct retro_core_options_v2 options_fa = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_FI NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_FI NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_FI NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_FI NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_FI NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_FI NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_FI NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_FI NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_FI NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_FI NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_FI NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_FI NULL
@@ -16562,20 +14493,6 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_FI,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_FI,
-        XENIA_RENDER_TARGET_PATH_INFO_0_FI,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_FI },
-            { "accuracy",    OPTION_VAL_ACCURACY_FI },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_FI,
@@ -16865,43 +14782,6 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_FI,
-        XENIA_ENABLE_XMP_LABEL_CAT_FI,
-        XENIA_ENABLE_XMP_INFO_0_FI,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_FI,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_FI,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_FI,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_FI },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_FI },
-            { "20",  OPTION_VAL_20_FI },
-            { "30",  OPTION_VAL_30_FI },
-            { "40",  OPTION_VAL_40_FI },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_FI },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_FI },
-            { "70",  OPTION_VAL_70_FI },
-            { "80",  OPTION_VAL_80_FI },
-            { "90",  OPTION_VAL_90_FI },
-            { "100", OPTION_VAL_100_FI },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -17083,34 +14963,6 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_FI,
-        XENIA_MOUNT_CACHE_LABEL_CAT_FI,
-        XENIA_MOUNT_CACHE_INFO_0_FI,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_FI,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_FI,
-        XENIA_MOUNT_SCRATCH_INFO_0_FI,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_FI,
         XENIA_OCCLUSION_QUERY_LABEL_FI,
@@ -17229,34 +15081,6 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_FI,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_FI,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_FI,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_FI,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_FI,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_FI,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_FI,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_FI,
@@ -17323,9 +15147,6 @@ struct retro_core_options_v2 options_fi = {
 #define CATEGORY_COMPATIBILITY_INFO_0_FR "Hacks de jeux, mémoire, points de montage pour cache/fichiers temporaires."
 #define CATEGORY_PATCHES_LABEL_FR "Gestionnaire de correctifs"
 #define CATEGORY_PATCHES_INFO_0_FR "Les correctifs issus de Xenia Edge's game-patches pour cette version du jeu. La modification prend effet au prochain lancement."
-#define XENIA_RENDER_TARGET_PATH_LABEL_FR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_FR NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_FR "Sélectionner le mode d'émulation de la cible de rendu.\nPerformances : cibles de rendu de l'hôte avec fusion à fonction fixe.\nPrécision : verrouillage de nuanceur de pixels / vues ordonnées par le rastériseur."
 #define OPTION_VAL_PERFORMANCE_FR "Performances"
 #define OPTION_VAL_ACCURACY_FR "Précision"
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_FR "Échelle de résolution du rendu (redémarrage)"
@@ -17423,12 +15244,6 @@ struct retro_core_options_v2 options_fi = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_FR NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_FR NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_FR NULL
-#define XENIA_ENABLE_XMP_LABEL_FR NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_FR NULL
-#define XENIA_ENABLE_XMP_INFO_0_FR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_FR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_FR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_FR NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_FR "0 %"
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_FR "10 %"
 #define OPTION_VAL_20_FR "20 %"
@@ -17509,12 +15324,6 @@ struct retro_core_options_v2 options_fi = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_FR NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_FR NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_FR NULL
-#define XENIA_MOUNT_CACHE_LABEL_FR NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_FR NULL
-#define XENIA_MOUNT_CACHE_INFO_0_FR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_FR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_FR NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_FR NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_FR NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_FR NULL
 #define OPTION_VAL_FAST_FR "Rapide"
@@ -17543,12 +15352,6 @@ struct retro_core_options_v2 options_fi = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_FR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_FR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_FR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_FR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_FR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_FR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_FR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_FR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_FR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_FR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_FR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_FR NULL
@@ -17578,20 +15381,6 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_FR,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_FR,
-        XENIA_RENDER_TARGET_PATH_INFO_0_FR,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_FR },
-            { "accuracy",    OPTION_VAL_ACCURACY_FR },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_FR,
@@ -17881,43 +15670,6 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_FR,
-        XENIA_ENABLE_XMP_LABEL_CAT_FR,
-        XENIA_ENABLE_XMP_INFO_0_FR,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_FR,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_FR,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_FR,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_FR },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_FR },
-            { "20",  OPTION_VAL_20_FR },
-            { "30",  OPTION_VAL_30_FR },
-            { "40",  OPTION_VAL_40_FR },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_FR },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_FR },
-            { "70",  OPTION_VAL_70_FR },
-            { "80",  OPTION_VAL_80_FR },
-            { "90",  OPTION_VAL_90_FR },
-            { "100", OPTION_VAL_100_FR },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -18099,34 +15851,6 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_FR,
-        XENIA_MOUNT_CACHE_LABEL_CAT_FR,
-        XENIA_MOUNT_CACHE_INFO_0_FR,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_FR,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_FR,
-        XENIA_MOUNT_SCRATCH_INFO_0_FR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_FR,
         XENIA_OCCLUSION_QUERY_LABEL_FR,
@@ -18245,34 +15969,6 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_FR,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_FR,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_FR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_FR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_FR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_FR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_FR,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_FR,
@@ -18339,9 +16035,6 @@ struct retro_core_options_v2 options_fr = {
 #define CATEGORY_COMPATIBILITY_INFO_0_GA "Hacks in aghaidh an chluiche, cuimhne, agus pointí gléasta taisce nó cuimhne shealadaí."
 #define CATEGORY_PATCHES_LABEL_GA "Bainisteoir Paistí"
 #define CATEGORY_PATCHES_INFO_0_GA "Is iad seo paistí an chluiche ó bhailiúchán Xenia Edge, don leagan seo den chluiche. Cuirfear an t-athrú i bhfeidhm an chéad uair eile a sheoltar an cluiche."
-#define XENIA_RENDER_TARGET_PATH_LABEL_GA "Conair Sprioc-rindreála (Atosaigh)"
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_GA "Conair Athshocraithe (Athshocrú)"
-#define XENIA_RENDER_TARGET_PATH_INFO_0_GA "Roghnaigh mód insamhalta na sprice rindreála.\nFeidhmíocht: spriocanna rindreála óstacha le cumasc feidhme seasta.\nCruinneas: glasáil idir scáthóirí picteilíní / radhairc ordaithe ag an rasteraitheoir."
 #define OPTION_VAL_PERFORMANCE_GA "Feidhmíocht"
 #define OPTION_VAL_ACCURACY_GA "Cruinneas"
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_GA "Scála Réitigh Rindreála (Atosaigh)"
@@ -18439,12 +16132,6 @@ struct retro_core_options_v2 options_fr = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_GA "Snáithe Tiomnaithe XMA (Atosaigh)"
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_GA "Snáithe XMA (Atosaigh)"
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_GA "Bain úsáid as snáithe tiomnaithe le haghaidh díchódú fuaime XMA. D’fhéadfadh sé feidhmíocht fuaime a fheabhsú."
-#define XENIA_ENABLE_XMP_LABEL_GA "Seinnteoir Ceoil (XMP)"
-#define XENIA_ENABLE_XMP_LABEL_CAT_GA NULL
-#define XENIA_ENABLE_XMP_INFO_0_GA "Cumasaigh an tSeinnteoir Ceoil Xbox chun ceol a sheinm sa chúlra."
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_GA "Airde an Imreora Ceoil (Atosaigh)"
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_GA "Imleabhar XMP (Atosaigh)"
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_GA "Toirt réamhshocraithe an cheoil mura socraíonn an cluiche é."
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_GA NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_GA NULL
 #define OPTION_VAL_20_GA NULL
@@ -18525,12 +16212,6 @@ struct retro_core_options_v2 options_fr = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_GA "Díchumasaigh an optamúchán LAP do chur chun cinn comhthéacs. D’fhéadfadh sé a bheith riachtanach do chuid cluichí spóirt, ach laghdaíonn sé an fheidhmíocht."
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_GA "Díchumasaithe (Gnáth)"
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_GA "Cumasaithe (Socrú Spóirt)"
-#define XENIA_MOUNT_CACHE_LABEL_GA "Gléas an Deighilt Taisce (Atosaigh)"
-#define XENIA_MOUNT_CACHE_LABEL_CAT_GA "Gléasadh Taisce (Atosaigh)"
-#define XENIA_MOUNT_CACHE_INFO_0_GA "Cumasaigh gléasadh na deighilte taisce. Riachtanach do chuid cluichí áirithe."
-#define XENIA_MOUNT_SCRATCH_LABEL_GA "Ceangail Deighilt Scratch (Atosaigh)"
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_GA "Suiteáil ón tús (Atosaigh)"
-#define XENIA_MOUNT_SCRATCH_INFO_0_GA "Cumasaigh gléasadh na deighilte 'scratch'. Riachtanach do chuid cluichí áirithe."
 #define XENIA_OCCLUSION_QUERY_LABEL_GA "Ceistíocht Bacainne (Atosaigh)"
 #define XENIA_OCCLUSION_QUERY_INFO_0_GA "An chaoi a bhfreagraítear fiosrúcháin occlúis (lasracha lionsa, culling, uath-nochtadh). Déanann *Fast* (an réamhshocrú) fiosrú ar an GPU gan fanacht; scríobhann *Fake* toradh bréige; coinníonn *Fast-alt* torthaí nialasacha atá taiscthe; fanann *Strict* leis an GPU, agus is é an ceann is cruinne é."
 #define OPTION_VAL_FAST_GA "Tapa"
@@ -18559,12 +16240,6 @@ struct retro_core_options_v2 options_fr = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_GA "Sprioc-rindreála Gamma mar UNORM16 (Atosaigh)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_GA "Gamma UNORM16 (Atosaigh)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_GA "Déan aithris ar spriocanna rindreála gamma le 16 giotán in aghaidh na comhpháirte i gcás nach féidir leis an óstchóras gamma 8 ngiotán de réir codán a láimhseáil. Múch an ghné seo má bhíonn cuma mhícheart ar na dathanna i gcluiche."
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_GA "Clampa Doimhneachta Fórsa"
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_GA "Teanntán Doimhneachta"
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_GA "Bain úsáid as srianadh doimhneachta an óstaigh in áit gearradh ag na plánaí cóngaracha agus i bhfad i gcéin."
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_GA "Déan neamhaird den fhritháireamh do leithdháiltí raoin"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_GA "Leithdháiltí Raoin"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_GA "Déan neamhaird den fhritháireamh 4 KB le haghaidh leithdháiltí fisiceacha nuair a bhíonn raon sonraithe ann. Tá sé seo ag teastáil le haghaidh roinnt cluichí."
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_GA "Stad ag Treoracha nach bhfuil Curtha i bhFeidhm (Atosaigh)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_GA "Briseadh Gan Cur i bhFeidhm (Atosaigh)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_GA "Stad nuair a ritheann cluiche treoir LAP nach gcuireann Xenia i bhfeidhm. I gcás croíleacáin a chuireann deireadh le RetroArch, díchumasaigh an socrú sin chun ligean do na cluichí sin leanúint ar aghaidh."
@@ -18594,20 +16269,6 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_GA,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_GA,
-        XENIA_RENDER_TARGET_PATH_INFO_0_GA,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_GA },
-            { "accuracy",    OPTION_VAL_ACCURACY_GA },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_GA,
@@ -18897,43 +16558,6 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_GA,
-        XENIA_ENABLE_XMP_LABEL_CAT_GA,
-        XENIA_ENABLE_XMP_INFO_0_GA,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_GA,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_GA,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_GA,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_GA },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_GA },
-            { "20",  OPTION_VAL_20_GA },
-            { "30",  OPTION_VAL_30_GA },
-            { "40",  OPTION_VAL_40_GA },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_GA },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_GA },
-            { "70",  OPTION_VAL_70_GA },
-            { "80",  OPTION_VAL_80_GA },
-            { "90",  OPTION_VAL_90_GA },
-            { "100", OPTION_VAL_100_GA },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -19115,34 +16739,6 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_GA,
-        XENIA_MOUNT_CACHE_LABEL_CAT_GA,
-        XENIA_MOUNT_CACHE_INFO_0_GA,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_GA,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_GA,
-        XENIA_MOUNT_SCRATCH_INFO_0_GA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_GA,
         XENIA_OCCLUSION_QUERY_LABEL_GA,
@@ -19261,34 +16857,6 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_GA,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_GA,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_GA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_GA,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_GA,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_GA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_GA,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_GA,
@@ -19355,9 +16923,6 @@ struct retro_core_options_v2 options_ga = {
 #define CATEGORY_COMPATIBILITY_INFO_0_GL NULL
 #define CATEGORY_PATCHES_LABEL_GL NULL
 #define CATEGORY_PATCHES_INFO_0_GL NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_GL NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_GL NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_GL NULL
 #define OPTION_VAL_PERFORMANCE_GL "Rendemento"
 #define OPTION_VAL_ACCURACY_GL NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_GL NULL
@@ -19455,12 +17020,6 @@ struct retro_core_options_v2 options_ga = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_GL NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_GL NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_GL NULL
-#define XENIA_ENABLE_XMP_LABEL_GL NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_GL NULL
-#define XENIA_ENABLE_XMP_INFO_0_GL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_GL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_GL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_GL NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_GL NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_GL NULL
 #define OPTION_VAL_20_GL NULL
@@ -19541,12 +17100,6 @@ struct retro_core_options_v2 options_ga = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_GL NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_GL NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_GL NULL
-#define XENIA_MOUNT_CACHE_LABEL_GL NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_GL NULL
-#define XENIA_MOUNT_CACHE_INFO_0_GL NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_GL NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_GL NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_GL NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_GL NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_GL NULL
 #define OPTION_VAL_FAST_GL "Rápido"
@@ -19575,12 +17128,6 @@ struct retro_core_options_v2 options_ga = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_GL NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_GL NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_GL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_GL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_GL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_GL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_GL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_GL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_GL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_GL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_GL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_GL NULL
@@ -19610,20 +17157,6 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_GL,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_GL,
-        XENIA_RENDER_TARGET_PATH_INFO_0_GL,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_GL },
-            { "accuracy",    OPTION_VAL_ACCURACY_GL },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_GL,
@@ -19913,43 +17446,6 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_GL,
-        XENIA_ENABLE_XMP_LABEL_CAT_GL,
-        XENIA_ENABLE_XMP_INFO_0_GL,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_GL,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_GL,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_GL,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_GL },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_GL },
-            { "20",  OPTION_VAL_20_GL },
-            { "30",  OPTION_VAL_30_GL },
-            { "40",  OPTION_VAL_40_GL },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_GL },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_GL },
-            { "70",  OPTION_VAL_70_GL },
-            { "80",  OPTION_VAL_80_GL },
-            { "90",  OPTION_VAL_90_GL },
-            { "100", OPTION_VAL_100_GL },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -20131,34 +17627,6 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_GL,
-        XENIA_MOUNT_CACHE_LABEL_CAT_GL,
-        XENIA_MOUNT_CACHE_INFO_0_GL,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_GL,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_GL,
-        XENIA_MOUNT_SCRATCH_INFO_0_GL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_GL,
         XENIA_OCCLUSION_QUERY_LABEL_GL,
@@ -20277,34 +17745,6 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_GL,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_GL,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_GL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_GL,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_GL,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_GL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_GL,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_GL,
@@ -20371,9 +17811,6 @@ struct retro_core_options_v2 options_gl = {
 #define CATEGORY_COMPATIBILITY_INFO_0_HE NULL
 #define CATEGORY_PATCHES_LABEL_HE NULL
 #define CATEGORY_PATCHES_INFO_0_HE NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_HE NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_HE NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_HE NULL
 #define OPTION_VAL_PERFORMANCE_HE NULL
 #define OPTION_VAL_ACCURACY_HE NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_HE NULL
@@ -20471,12 +17908,6 @@ struct retro_core_options_v2 options_gl = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_HE NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_HE NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_HE NULL
-#define XENIA_ENABLE_XMP_LABEL_HE NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_HE NULL
-#define XENIA_ENABLE_XMP_INFO_0_HE NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_HE NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_HE NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_HE NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_HE NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_HE NULL
 #define OPTION_VAL_20_HE NULL
@@ -20557,12 +17988,6 @@ struct retro_core_options_v2 options_gl = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_HE NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_HE NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_HE NULL
-#define XENIA_MOUNT_CACHE_LABEL_HE NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_HE NULL
-#define XENIA_MOUNT_CACHE_INFO_0_HE NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_HE NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_HE NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_HE NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_HE NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_HE NULL
 #define OPTION_VAL_FAST_HE NULL
@@ -20591,12 +18016,6 @@ struct retro_core_options_v2 options_gl = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_HE NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_HE NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_HE NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_HE NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_HE NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_HE NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_HE NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_HE NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_HE NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_HE NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_HE NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_HE NULL
@@ -20626,20 +18045,6 @@ struct retro_core_option_v2_definition option_defs_he[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_HE,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_HE,
-        XENIA_RENDER_TARGET_PATH_INFO_0_HE,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_HE },
-            { "accuracy",    OPTION_VAL_ACCURACY_HE },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_HE,
@@ -20929,43 +18334,6 @@ struct retro_core_option_v2_definition option_defs_he[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_HE,
-        XENIA_ENABLE_XMP_LABEL_CAT_HE,
-        XENIA_ENABLE_XMP_INFO_0_HE,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_HE,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_HE,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_HE,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_HE },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_HE },
-            { "20",  OPTION_VAL_20_HE },
-            { "30",  OPTION_VAL_30_HE },
-            { "40",  OPTION_VAL_40_HE },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_HE },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_HE },
-            { "70",  OPTION_VAL_70_HE },
-            { "80",  OPTION_VAL_80_HE },
-            { "90",  OPTION_VAL_90_HE },
-            { "100", OPTION_VAL_100_HE },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -21147,34 +18515,6 @@ struct retro_core_option_v2_definition option_defs_he[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_HE,
-        XENIA_MOUNT_CACHE_LABEL_CAT_HE,
-        XENIA_MOUNT_CACHE_INFO_0_HE,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_HE,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_HE,
-        XENIA_MOUNT_SCRATCH_INFO_0_HE,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_HE,
         XENIA_OCCLUSION_QUERY_LABEL_HE,
@@ -21293,34 +18633,6 @@ struct retro_core_option_v2_definition option_defs_he[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_HE,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_HE,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_HE,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_HE,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_HE,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_HE,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_HE,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_HE,
@@ -21387,9 +18699,6 @@ struct retro_core_options_v2 options_he = {
 #define CATEGORY_COMPATIBILITY_INFO_0_HR NULL
 #define CATEGORY_PATCHES_LABEL_HR NULL
 #define CATEGORY_PATCHES_INFO_0_HR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_HR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_HR NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_HR NULL
 #define OPTION_VAL_PERFORMANCE_HR "Performanse"
 #define OPTION_VAL_ACCURACY_HR NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_HR NULL
@@ -21487,12 +18796,6 @@ struct retro_core_options_v2 options_he = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_HR NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_HR NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_HR NULL
-#define XENIA_ENABLE_XMP_LABEL_HR NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_HR NULL
-#define XENIA_ENABLE_XMP_INFO_0_HR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_HR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_HR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_HR NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_HR NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_HR NULL
 #define OPTION_VAL_20_HR NULL
@@ -21573,12 +18876,6 @@ struct retro_core_options_v2 options_he = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_HR NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_HR NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_HR NULL
-#define XENIA_MOUNT_CACHE_LABEL_HR NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_HR NULL
-#define XENIA_MOUNT_CACHE_INFO_0_HR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_HR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_HR NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_HR NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_HR NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_HR NULL
 #define OPTION_VAL_FAST_HR NULL
@@ -21607,12 +18904,6 @@ struct retro_core_options_v2 options_he = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_HR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_HR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_HR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_HR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_HR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_HR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_HR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_HR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_HR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_HR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_HR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_HR NULL
@@ -21642,20 +18933,6 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_HR,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_HR,
-        XENIA_RENDER_TARGET_PATH_INFO_0_HR,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_HR },
-            { "accuracy",    OPTION_VAL_ACCURACY_HR },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_HR,
@@ -21945,43 +19222,6 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_HR,
-        XENIA_ENABLE_XMP_LABEL_CAT_HR,
-        XENIA_ENABLE_XMP_INFO_0_HR,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_HR,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_HR,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_HR,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_HR },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_HR },
-            { "20",  OPTION_VAL_20_HR },
-            { "30",  OPTION_VAL_30_HR },
-            { "40",  OPTION_VAL_40_HR },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_HR },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_HR },
-            { "70",  OPTION_VAL_70_HR },
-            { "80",  OPTION_VAL_80_HR },
-            { "90",  OPTION_VAL_90_HR },
-            { "100", OPTION_VAL_100_HR },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -22163,34 +19403,6 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_HR,
-        XENIA_MOUNT_CACHE_LABEL_CAT_HR,
-        XENIA_MOUNT_CACHE_INFO_0_HR,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_HR,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_HR,
-        XENIA_MOUNT_SCRATCH_INFO_0_HR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_HR,
         XENIA_OCCLUSION_QUERY_LABEL_HR,
@@ -22309,34 +19521,6 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_HR,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_HR,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_HR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_HR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_HR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_HR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_HR,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_HR,
@@ -22403,9 +19587,6 @@ struct retro_core_options_v2 options_hr = {
 #define CATEGORY_COMPATIBILITY_INFO_0_HU NULL
 #define CATEGORY_PATCHES_LABEL_HU NULL
 #define CATEGORY_PATCHES_INFO_0_HU NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_HU NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_HU NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_HU NULL
 #define OPTION_VAL_PERFORMANCE_HU "Teljesítmény"
 #define OPTION_VAL_ACCURACY_HU NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_HU NULL
@@ -22503,12 +19684,6 @@ struct retro_core_options_v2 options_hr = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_HU NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_HU NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_HU NULL
-#define XENIA_ENABLE_XMP_LABEL_HU NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_HU NULL
-#define XENIA_ENABLE_XMP_INFO_0_HU NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_HU NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_HU NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_HU NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_HU NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_HU NULL
 #define OPTION_VAL_20_HU NULL
@@ -22589,12 +19764,6 @@ struct retro_core_options_v2 options_hr = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_HU NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_HU NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_HU NULL
-#define XENIA_MOUNT_CACHE_LABEL_HU NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_HU NULL
-#define XENIA_MOUNT_CACHE_INFO_0_HU NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_HU NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_HU NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_HU NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_HU NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_HU NULL
 #define OPTION_VAL_FAST_HU "Gyors"
@@ -22623,12 +19792,6 @@ struct retro_core_options_v2 options_hr = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_HU NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_HU NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_HU NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_HU NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_HU NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_HU NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_HU NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_HU NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_HU NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_HU NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_HU NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_HU NULL
@@ -22658,20 +19821,6 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_HU,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_HU,
-        XENIA_RENDER_TARGET_PATH_INFO_0_HU,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_HU },
-            { "accuracy",    OPTION_VAL_ACCURACY_HU },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_HU,
@@ -22961,43 +20110,6 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_HU,
-        XENIA_ENABLE_XMP_LABEL_CAT_HU,
-        XENIA_ENABLE_XMP_INFO_0_HU,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_HU,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_HU,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_HU,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_HU },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_HU },
-            { "20",  OPTION_VAL_20_HU },
-            { "30",  OPTION_VAL_30_HU },
-            { "40",  OPTION_VAL_40_HU },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_HU },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_HU },
-            { "70",  OPTION_VAL_70_HU },
-            { "80",  OPTION_VAL_80_HU },
-            { "90",  OPTION_VAL_90_HU },
-            { "100", OPTION_VAL_100_HU },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -23179,34 +20291,6 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_HU,
-        XENIA_MOUNT_CACHE_LABEL_CAT_HU,
-        XENIA_MOUNT_CACHE_INFO_0_HU,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_HU,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_HU,
-        XENIA_MOUNT_SCRATCH_INFO_0_HU,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_HU,
         XENIA_OCCLUSION_QUERY_LABEL_HU,
@@ -23325,34 +20409,6 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_HU,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_HU,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_HU,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_HU,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_HU,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_HU,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_HU,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_HU,
@@ -23419,9 +20475,6 @@ struct retro_core_options_v2 options_hu = {
 #define CATEGORY_COMPATIBILITY_INFO_0_ID NULL
 #define CATEGORY_PATCHES_LABEL_ID NULL
 #define CATEGORY_PATCHES_INFO_0_ID NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_ID NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_ID NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_ID NULL
 #define OPTION_VAL_PERFORMANCE_ID "Kinerja"
 #define OPTION_VAL_ACCURACY_ID NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_ID NULL
@@ -23519,12 +20572,6 @@ struct retro_core_options_v2 options_hu = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_ID NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_ID NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_ID NULL
-#define XENIA_ENABLE_XMP_LABEL_ID NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_ID NULL
-#define XENIA_ENABLE_XMP_INFO_0_ID NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_ID NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_ID NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_ID NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_ID NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_ID NULL
 #define OPTION_VAL_20_ID NULL
@@ -23605,12 +20652,6 @@ struct retro_core_options_v2 options_hu = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_ID NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_ID NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_ID NULL
-#define XENIA_MOUNT_CACHE_LABEL_ID NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_ID NULL
-#define XENIA_MOUNT_CACHE_INFO_0_ID NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_ID NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_ID NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_ID NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_ID NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_ID NULL
 #define OPTION_VAL_FAST_ID NULL
@@ -23639,12 +20680,6 @@ struct retro_core_options_v2 options_hu = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_ID NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_ID NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_ID NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_ID NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_ID NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_ID NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_ID NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_ID NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_ID NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_ID NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_ID NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_ID NULL
@@ -23674,20 +20709,6 @@ struct retro_core_option_v2_definition option_defs_id[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_ID,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_ID,
-        XENIA_RENDER_TARGET_PATH_INFO_0_ID,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_ID },
-            { "accuracy",    OPTION_VAL_ACCURACY_ID },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_ID,
@@ -23977,43 +20998,6 @@ struct retro_core_option_v2_definition option_defs_id[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_ID,
-        XENIA_ENABLE_XMP_LABEL_CAT_ID,
-        XENIA_ENABLE_XMP_INFO_0_ID,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_ID,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_ID,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_ID,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_ID },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_ID },
-            { "20",  OPTION_VAL_20_ID },
-            { "30",  OPTION_VAL_30_ID },
-            { "40",  OPTION_VAL_40_ID },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_ID },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_ID },
-            { "70",  OPTION_VAL_70_ID },
-            { "80",  OPTION_VAL_80_ID },
-            { "90",  OPTION_VAL_90_ID },
-            { "100", OPTION_VAL_100_ID },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -24195,34 +21179,6 @@ struct retro_core_option_v2_definition option_defs_id[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_ID,
-        XENIA_MOUNT_CACHE_LABEL_CAT_ID,
-        XENIA_MOUNT_CACHE_INFO_0_ID,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_ID,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_ID,
-        XENIA_MOUNT_SCRATCH_INFO_0_ID,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_ID,
         XENIA_OCCLUSION_QUERY_LABEL_ID,
@@ -24341,34 +21297,6 @@ struct retro_core_option_v2_definition option_defs_id[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_ID,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_ID,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_ID,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_ID,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_ID,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_ID,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_ID,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_ID,
@@ -24435,9 +21363,6 @@ struct retro_core_options_v2 options_id = {
 #define CATEGORY_COMPATIBILITY_INFO_0_IT NULL
 #define CATEGORY_PATCHES_LABEL_IT NULL
 #define CATEGORY_PATCHES_INFO_0_IT NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_IT NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_IT NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_IT NULL
 #define OPTION_VAL_PERFORMANCE_IT "Prestazioni"
 #define OPTION_VAL_ACCURACY_IT NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_IT NULL
@@ -24535,12 +21460,6 @@ struct retro_core_options_v2 options_id = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_IT NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_IT NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_IT NULL
-#define XENIA_ENABLE_XMP_LABEL_IT NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_IT NULL
-#define XENIA_ENABLE_XMP_INFO_0_IT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_IT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_IT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_IT NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_IT NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_IT NULL
 #define OPTION_VAL_20_IT NULL
@@ -24621,12 +21540,6 @@ struct retro_core_options_v2 options_id = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_IT NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_IT NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_IT NULL
-#define XENIA_MOUNT_CACHE_LABEL_IT NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_IT NULL
-#define XENIA_MOUNT_CACHE_INFO_0_IT NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_IT NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_IT NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_IT NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_IT NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_IT NULL
 #define OPTION_VAL_FAST_IT "Veloce"
@@ -24655,12 +21568,6 @@ struct retro_core_options_v2 options_id = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_IT NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_IT NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_IT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_IT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_IT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_IT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_IT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_IT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_IT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_IT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_IT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_IT NULL
@@ -24690,20 +21597,6 @@ struct retro_core_option_v2_definition option_defs_it[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_IT,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_IT,
-        XENIA_RENDER_TARGET_PATH_INFO_0_IT,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_IT },
-            { "accuracy",    OPTION_VAL_ACCURACY_IT },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_IT,
@@ -24993,43 +21886,6 @@ struct retro_core_option_v2_definition option_defs_it[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_IT,
-        XENIA_ENABLE_XMP_LABEL_CAT_IT,
-        XENIA_ENABLE_XMP_INFO_0_IT,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_IT,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_IT,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_IT,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_IT },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_IT },
-            { "20",  OPTION_VAL_20_IT },
-            { "30",  OPTION_VAL_30_IT },
-            { "40",  OPTION_VAL_40_IT },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_IT },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_IT },
-            { "70",  OPTION_VAL_70_IT },
-            { "80",  OPTION_VAL_80_IT },
-            { "90",  OPTION_VAL_90_IT },
-            { "100", OPTION_VAL_100_IT },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -25211,34 +22067,6 @@ struct retro_core_option_v2_definition option_defs_it[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_IT,
-        XENIA_MOUNT_CACHE_LABEL_CAT_IT,
-        XENIA_MOUNT_CACHE_INFO_0_IT,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_IT,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_IT,
-        XENIA_MOUNT_SCRATCH_INFO_0_IT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_IT,
         XENIA_OCCLUSION_QUERY_LABEL_IT,
@@ -25357,34 +22185,6 @@ struct retro_core_option_v2_definition option_defs_it[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_IT,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_IT,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_IT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_IT,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_IT,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_IT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_IT,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_IT,
@@ -25451,9 +22251,6 @@ struct retro_core_options_v2 options_it = {
 #define CATEGORY_COMPATIBILITY_INFO_0_JA NULL
 #define CATEGORY_PATCHES_LABEL_JA NULL
 #define CATEGORY_PATCHES_INFO_0_JA NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_JA NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_JA NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_JA NULL
 #define OPTION_VAL_PERFORMANCE_JA "パフォーマンス"
 #define OPTION_VAL_ACCURACY_JA NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_JA NULL
@@ -25551,12 +22348,6 @@ struct retro_core_options_v2 options_it = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_JA NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_JA NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_JA NULL
-#define XENIA_ENABLE_XMP_LABEL_JA NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_JA NULL
-#define XENIA_ENABLE_XMP_INFO_0_JA NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_JA NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_JA NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_JA NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_JA NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_JA NULL
 #define OPTION_VAL_20_JA NULL
@@ -25637,12 +22428,6 @@ struct retro_core_options_v2 options_it = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_JA NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_JA NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_JA NULL
-#define XENIA_MOUNT_CACHE_LABEL_JA NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_JA NULL
-#define XENIA_MOUNT_CACHE_INFO_0_JA NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_JA NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_JA NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_JA NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_JA NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_JA NULL
 #define OPTION_VAL_FAST_JA "高速"
@@ -25671,12 +22456,6 @@ struct retro_core_options_v2 options_it = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_JA NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_JA NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_JA NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_JA NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_JA NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_JA NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_JA NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_JA NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_JA NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_JA NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_JA NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_JA NULL
@@ -25706,20 +22485,6 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_JA,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_JA,
-        XENIA_RENDER_TARGET_PATH_INFO_0_JA,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_JA },
-            { "accuracy",    OPTION_VAL_ACCURACY_JA },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_JA,
@@ -26009,43 +22774,6 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_JA,
-        XENIA_ENABLE_XMP_LABEL_CAT_JA,
-        XENIA_ENABLE_XMP_INFO_0_JA,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_JA,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_JA,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_JA,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_JA },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_JA },
-            { "20",  OPTION_VAL_20_JA },
-            { "30",  OPTION_VAL_30_JA },
-            { "40",  OPTION_VAL_40_JA },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_JA },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_JA },
-            { "70",  OPTION_VAL_70_JA },
-            { "80",  OPTION_VAL_80_JA },
-            { "90",  OPTION_VAL_90_JA },
-            { "100", OPTION_VAL_100_JA },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -26227,34 +22955,6 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_JA,
-        XENIA_MOUNT_CACHE_LABEL_CAT_JA,
-        XENIA_MOUNT_CACHE_INFO_0_JA,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_JA,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_JA,
-        XENIA_MOUNT_SCRATCH_INFO_0_JA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_JA,
         XENIA_OCCLUSION_QUERY_LABEL_JA,
@@ -26373,34 +23073,6 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_JA,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_JA,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_JA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_JA,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_JA,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_JA,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_JA,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_JA,
@@ -26467,9 +23139,6 @@ struct retro_core_options_v2 options_ja = {
 #define CATEGORY_COMPATIBILITY_INFO_0_KO NULL
 #define CATEGORY_PATCHES_LABEL_KO NULL
 #define CATEGORY_PATCHES_INFO_0_KO NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_KO NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_KO NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_KO NULL
 #define OPTION_VAL_PERFORMANCE_KO "성능"
 #define OPTION_VAL_ACCURACY_KO NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_KO NULL
@@ -26567,12 +23236,6 @@ struct retro_core_options_v2 options_ja = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_KO NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_KO NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_KO NULL
-#define XENIA_ENABLE_XMP_LABEL_KO NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_KO NULL
-#define XENIA_ENABLE_XMP_INFO_0_KO NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_KO NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_KO NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_KO NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_KO NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_KO NULL
 #define OPTION_VAL_20_KO NULL
@@ -26653,12 +23316,6 @@ struct retro_core_options_v2 options_ja = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_KO NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_KO NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_KO NULL
-#define XENIA_MOUNT_CACHE_LABEL_KO NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_KO NULL
-#define XENIA_MOUNT_CACHE_INFO_0_KO NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_KO NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_KO NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_KO NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_KO NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_KO NULL
 #define OPTION_VAL_FAST_KO "빠르게"
@@ -26687,12 +23344,6 @@ struct retro_core_options_v2 options_ja = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_KO NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_KO NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_KO NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_KO NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_KO NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_KO NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_KO NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_KO NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_KO NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_KO NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_KO NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_KO NULL
@@ -26722,20 +23373,6 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_KO,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_KO,
-        XENIA_RENDER_TARGET_PATH_INFO_0_KO,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_KO },
-            { "accuracy",    OPTION_VAL_ACCURACY_KO },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_KO,
@@ -27025,43 +23662,6 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_KO,
-        XENIA_ENABLE_XMP_LABEL_CAT_KO,
-        XENIA_ENABLE_XMP_INFO_0_KO,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_KO,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_KO,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_KO,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_KO },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_KO },
-            { "20",  OPTION_VAL_20_KO },
-            { "30",  OPTION_VAL_30_KO },
-            { "40",  OPTION_VAL_40_KO },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_KO },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_KO },
-            { "70",  OPTION_VAL_70_KO },
-            { "80",  OPTION_VAL_80_KO },
-            { "90",  OPTION_VAL_90_KO },
-            { "100", OPTION_VAL_100_KO },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -27243,34 +23843,6 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_KO,
-        XENIA_MOUNT_CACHE_LABEL_CAT_KO,
-        XENIA_MOUNT_CACHE_INFO_0_KO,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_KO,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_KO,
-        XENIA_MOUNT_SCRATCH_INFO_0_KO,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_KO,
         XENIA_OCCLUSION_QUERY_LABEL_KO,
@@ -27389,34 +23961,6 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_KO,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_KO,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_KO,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_KO,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_KO,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_KO,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_KO,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_KO,
@@ -27483,9 +24027,6 @@ struct retro_core_options_v2 options_ko = {
 #define CATEGORY_COMPATIBILITY_INFO_0_NL NULL
 #define CATEGORY_PATCHES_LABEL_NL NULL
 #define CATEGORY_PATCHES_INFO_0_NL NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_NL NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_NL NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_NL NULL
 #define OPTION_VAL_PERFORMANCE_NL NULL
 #define OPTION_VAL_ACCURACY_NL NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_NL NULL
@@ -27583,12 +24124,6 @@ struct retro_core_options_v2 options_ko = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_NL NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_NL NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_NL NULL
-#define XENIA_ENABLE_XMP_LABEL_NL NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_NL NULL
-#define XENIA_ENABLE_XMP_INFO_0_NL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_NL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_NL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_NL NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_NL NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_NL NULL
 #define OPTION_VAL_20_NL NULL
@@ -27669,12 +24204,6 @@ struct retro_core_options_v2 options_ko = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_NL NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_NL NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_NL NULL
-#define XENIA_MOUNT_CACHE_LABEL_NL NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_NL NULL
-#define XENIA_MOUNT_CACHE_INFO_0_NL NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_NL NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_NL NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_NL NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_NL NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_NL NULL
 #define OPTION_VAL_FAST_NL "Snel"
@@ -27703,12 +24232,6 @@ struct retro_core_options_v2 options_ko = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_NL NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_NL NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_NL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_NL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_NL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_NL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_NL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_NL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_NL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_NL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_NL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_NL NULL
@@ -27738,20 +24261,6 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_NL,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_NL,
-        XENIA_RENDER_TARGET_PATH_INFO_0_NL,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_NL },
-            { "accuracy",    OPTION_VAL_ACCURACY_NL },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_NL,
@@ -28041,43 +24550,6 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_NL,
-        XENIA_ENABLE_XMP_LABEL_CAT_NL,
-        XENIA_ENABLE_XMP_INFO_0_NL,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_NL,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_NL,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_NL,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_NL },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_NL },
-            { "20",  OPTION_VAL_20_NL },
-            { "30",  OPTION_VAL_30_NL },
-            { "40",  OPTION_VAL_40_NL },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_NL },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_NL },
-            { "70",  OPTION_VAL_70_NL },
-            { "80",  OPTION_VAL_80_NL },
-            { "90",  OPTION_VAL_90_NL },
-            { "100", OPTION_VAL_100_NL },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -28259,34 +24731,6 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_NL,
-        XENIA_MOUNT_CACHE_LABEL_CAT_NL,
-        XENIA_MOUNT_CACHE_INFO_0_NL,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_NL,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_NL,
-        XENIA_MOUNT_SCRATCH_INFO_0_NL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_NL,
         XENIA_OCCLUSION_QUERY_LABEL_NL,
@@ -28405,34 +24849,6 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_NL,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_NL,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_NL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_NL,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_NL,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_NL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_NL,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_NL,
@@ -28499,9 +24915,6 @@ struct retro_core_options_v2 options_nl = {
 #define CATEGORY_COMPATIBILITY_INFO_0_NO NULL
 #define CATEGORY_PATCHES_LABEL_NO NULL
 #define CATEGORY_PATCHES_INFO_0_NO NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_NO NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_NO NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_NO NULL
 #define OPTION_VAL_PERFORMANCE_NO NULL
 #define OPTION_VAL_ACCURACY_NO NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_NO NULL
@@ -28599,12 +25012,6 @@ struct retro_core_options_v2 options_nl = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_NO NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_NO NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_NO NULL
-#define XENIA_ENABLE_XMP_LABEL_NO NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_NO NULL
-#define XENIA_ENABLE_XMP_INFO_0_NO NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_NO NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_NO NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_NO NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_NO NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_NO NULL
 #define OPTION_VAL_20_NO NULL
@@ -28685,12 +25092,6 @@ struct retro_core_options_v2 options_nl = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_NO NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_NO NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_NO NULL
-#define XENIA_MOUNT_CACHE_LABEL_NO NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_NO NULL
-#define XENIA_MOUNT_CACHE_INFO_0_NO NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_NO NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_NO NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_NO NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_NO NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_NO NULL
 #define OPTION_VAL_FAST_NO NULL
@@ -28719,12 +25120,6 @@ struct retro_core_options_v2 options_nl = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_NO NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_NO NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_NO NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_NO NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_NO NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_NO NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_NO NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_NO NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_NO NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_NO NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_NO NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_NO NULL
@@ -28754,20 +25149,6 @@ struct retro_core_option_v2_definition option_defs_no[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_NO,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_NO,
-        XENIA_RENDER_TARGET_PATH_INFO_0_NO,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_NO },
-            { "accuracy",    OPTION_VAL_ACCURACY_NO },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_NO,
@@ -29057,43 +25438,6 @@ struct retro_core_option_v2_definition option_defs_no[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_NO,
-        XENIA_ENABLE_XMP_LABEL_CAT_NO,
-        XENIA_ENABLE_XMP_INFO_0_NO,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_NO,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_NO,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_NO,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_NO },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_NO },
-            { "20",  OPTION_VAL_20_NO },
-            { "30",  OPTION_VAL_30_NO },
-            { "40",  OPTION_VAL_40_NO },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_NO },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_NO },
-            { "70",  OPTION_VAL_70_NO },
-            { "80",  OPTION_VAL_80_NO },
-            { "90",  OPTION_VAL_90_NO },
-            { "100", OPTION_VAL_100_NO },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -29275,34 +25619,6 @@ struct retro_core_option_v2_definition option_defs_no[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_NO,
-        XENIA_MOUNT_CACHE_LABEL_CAT_NO,
-        XENIA_MOUNT_CACHE_INFO_0_NO,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_NO,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_NO,
-        XENIA_MOUNT_SCRATCH_INFO_0_NO,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_NO,
         XENIA_OCCLUSION_QUERY_LABEL_NO,
@@ -29421,34 +25737,6 @@ struct retro_core_option_v2_definition option_defs_no[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_NO,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_NO,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_NO,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_NO,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_NO,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_NO,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_NO,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_NO,
@@ -29515,9 +25803,6 @@ struct retro_core_options_v2 options_no = {
 #define CATEGORY_COMPATIBILITY_INFO_0_OR NULL
 #define CATEGORY_PATCHES_LABEL_OR NULL
 #define CATEGORY_PATCHES_INFO_0_OR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_OR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_OR NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_OR NULL
 #define OPTION_VAL_PERFORMANCE_OR NULL
 #define OPTION_VAL_ACCURACY_OR NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_OR NULL
@@ -29615,12 +25900,6 @@ struct retro_core_options_v2 options_no = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_OR NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_OR NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_OR NULL
-#define XENIA_ENABLE_XMP_LABEL_OR NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_OR NULL
-#define XENIA_ENABLE_XMP_INFO_0_OR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_OR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_OR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_OR NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_OR NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_OR NULL
 #define OPTION_VAL_20_OR NULL
@@ -29701,12 +25980,6 @@ struct retro_core_options_v2 options_no = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_OR NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_OR NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_OR NULL
-#define XENIA_MOUNT_CACHE_LABEL_OR NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_OR NULL
-#define XENIA_MOUNT_CACHE_INFO_0_OR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_OR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_OR NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_OR NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_OR NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_OR NULL
 #define OPTION_VAL_FAST_OR NULL
@@ -29735,12 +26008,6 @@ struct retro_core_options_v2 options_no = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_OR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_OR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_OR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_OR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_OR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_OR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_OR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_OR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_OR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_OR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_OR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_OR NULL
@@ -29770,20 +26037,6 @@ struct retro_core_option_v2_definition option_defs_or[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_OR,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_OR,
-        XENIA_RENDER_TARGET_PATH_INFO_0_OR,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_OR },
-            { "accuracy",    OPTION_VAL_ACCURACY_OR },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_OR,
@@ -30073,43 +26326,6 @@ struct retro_core_option_v2_definition option_defs_or[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_OR,
-        XENIA_ENABLE_XMP_LABEL_CAT_OR,
-        XENIA_ENABLE_XMP_INFO_0_OR,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_OR,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_OR,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_OR,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_OR },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_OR },
-            { "20",  OPTION_VAL_20_OR },
-            { "30",  OPTION_VAL_30_OR },
-            { "40",  OPTION_VAL_40_OR },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_OR },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_OR },
-            { "70",  OPTION_VAL_70_OR },
-            { "80",  OPTION_VAL_80_OR },
-            { "90",  OPTION_VAL_90_OR },
-            { "100", OPTION_VAL_100_OR },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -30291,34 +26507,6 @@ struct retro_core_option_v2_definition option_defs_or[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_OR,
-        XENIA_MOUNT_CACHE_LABEL_CAT_OR,
-        XENIA_MOUNT_CACHE_INFO_0_OR,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_OR,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_OR,
-        XENIA_MOUNT_SCRATCH_INFO_0_OR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_OR,
         XENIA_OCCLUSION_QUERY_LABEL_OR,
@@ -30437,34 +26625,6 @@ struct retro_core_option_v2_definition option_defs_or[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_OR,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_OR,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_OR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_OR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_OR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_OR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_OR,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_OR,
@@ -30531,9 +26691,6 @@ struct retro_core_options_v2 options_or = {
 #define CATEGORY_COMPATIBILITY_INFO_0_PL NULL
 #define CATEGORY_PATCHES_LABEL_PL NULL
 #define CATEGORY_PATCHES_INFO_0_PL NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_PL NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_PL NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_PL NULL
 #define OPTION_VAL_PERFORMANCE_PL "Wydajność"
 #define OPTION_VAL_ACCURACY_PL NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_PL NULL
@@ -30631,12 +26788,6 @@ struct retro_core_options_v2 options_or = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_PL NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_PL NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_PL NULL
-#define XENIA_ENABLE_XMP_LABEL_PL NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_PL NULL
-#define XENIA_ENABLE_XMP_INFO_0_PL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_PL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_PL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_PL NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_PL NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_PL NULL
 #define OPTION_VAL_20_PL NULL
@@ -30717,12 +26868,6 @@ struct retro_core_options_v2 options_or = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_PL NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_PL NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_PL NULL
-#define XENIA_MOUNT_CACHE_LABEL_PL NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_PL NULL
-#define XENIA_MOUNT_CACHE_INFO_0_PL NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_PL NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_PL NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_PL NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_PL NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_PL NULL
 #define OPTION_VAL_FAST_PL "Szybko"
@@ -30751,12 +26896,6 @@ struct retro_core_options_v2 options_or = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_PL NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_PL NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_PL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_PL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_PL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_PL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_PL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_PL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_PL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_PL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_PL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_PL NULL
@@ -30786,20 +26925,6 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_PL,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_PL,
-        XENIA_RENDER_TARGET_PATH_INFO_0_PL,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_PL },
-            { "accuracy",    OPTION_VAL_ACCURACY_PL },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_PL,
@@ -31089,43 +27214,6 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_PL,
-        XENIA_ENABLE_XMP_LABEL_CAT_PL,
-        XENIA_ENABLE_XMP_INFO_0_PL,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_PL,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_PL,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_PL,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_PL },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_PL },
-            { "20",  OPTION_VAL_20_PL },
-            { "30",  OPTION_VAL_30_PL },
-            { "40",  OPTION_VAL_40_PL },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_PL },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_PL },
-            { "70",  OPTION_VAL_70_PL },
-            { "80",  OPTION_VAL_80_PL },
-            { "90",  OPTION_VAL_90_PL },
-            { "100", OPTION_VAL_100_PL },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -31307,34 +27395,6 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_PL,
-        XENIA_MOUNT_CACHE_LABEL_CAT_PL,
-        XENIA_MOUNT_CACHE_INFO_0_PL,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_PL,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_PL,
-        XENIA_MOUNT_SCRATCH_INFO_0_PL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_PL,
         XENIA_OCCLUSION_QUERY_LABEL_PL,
@@ -31453,34 +27513,6 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_PL,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_PL,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_PL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_PL,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_PL,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_PL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_PL,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_PL,
@@ -31547,9 +27579,6 @@ struct retro_core_options_v2 options_pl = {
 #define CATEGORY_COMPATIBILITY_INFO_0_PT_BR NULL
 #define CATEGORY_PATCHES_LABEL_PT_BR NULL
 #define CATEGORY_PATCHES_INFO_0_PT_BR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_PT_BR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_PT_BR NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_PT_BR NULL
 #define OPTION_VAL_PERFORMANCE_PT_BR "Desempenho"
 #define OPTION_VAL_ACCURACY_PT_BR NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_PT_BR NULL
@@ -31647,12 +27676,6 @@ struct retro_core_options_v2 options_pl = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_PT_BR NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_PT_BR NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_PT_BR NULL
-#define XENIA_ENABLE_XMP_LABEL_PT_BR NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_PT_BR NULL
-#define XENIA_ENABLE_XMP_INFO_0_PT_BR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_PT_BR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_PT_BR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_PT_BR NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_PT_BR NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_PT_BR NULL
 #define OPTION_VAL_20_PT_BR NULL
@@ -31733,12 +27756,6 @@ struct retro_core_options_v2 options_pl = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_PT_BR NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_PT_BR NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_PT_BR NULL
-#define XENIA_MOUNT_CACHE_LABEL_PT_BR NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_PT_BR NULL
-#define XENIA_MOUNT_CACHE_INFO_0_PT_BR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_PT_BR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_PT_BR NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_PT_BR NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_PT_BR NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_PT_BR NULL
 #define OPTION_VAL_FAST_PT_BR "Rápida"
@@ -31767,12 +27784,6 @@ struct retro_core_options_v2 options_pl = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_PT_BR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_PT_BR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_PT_BR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_PT_BR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_PT_BR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_PT_BR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_PT_BR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_PT_BR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_PT_BR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_PT_BR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_PT_BR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_PT_BR NULL
@@ -31802,20 +27813,6 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_PT_BR,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_PT_BR,
-        XENIA_RENDER_TARGET_PATH_INFO_0_PT_BR,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_PT_BR },
-            { "accuracy",    OPTION_VAL_ACCURACY_PT_BR },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_PT_BR,
@@ -32105,43 +28102,6 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_PT_BR,
-        XENIA_ENABLE_XMP_LABEL_CAT_PT_BR,
-        XENIA_ENABLE_XMP_INFO_0_PT_BR,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_PT_BR,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_PT_BR,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_PT_BR,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_PT_BR },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_PT_BR },
-            { "20",  OPTION_VAL_20_PT_BR },
-            { "30",  OPTION_VAL_30_PT_BR },
-            { "40",  OPTION_VAL_40_PT_BR },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_PT_BR },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_PT_BR },
-            { "70",  OPTION_VAL_70_PT_BR },
-            { "80",  OPTION_VAL_80_PT_BR },
-            { "90",  OPTION_VAL_90_PT_BR },
-            { "100", OPTION_VAL_100_PT_BR },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -32323,34 +28283,6 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_PT_BR,
-        XENIA_MOUNT_CACHE_LABEL_CAT_PT_BR,
-        XENIA_MOUNT_CACHE_INFO_0_PT_BR,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_PT_BR,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_PT_BR,
-        XENIA_MOUNT_SCRATCH_INFO_0_PT_BR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_PT_BR,
         XENIA_OCCLUSION_QUERY_LABEL_PT_BR,
@@ -32469,34 +28401,6 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_PT_BR,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_PT_BR,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_PT_BR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_PT_BR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_PT_BR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_PT_BR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_PT_BR,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_PT_BR,
@@ -32563,9 +28467,6 @@ struct retro_core_options_v2 options_pt_br = {
 #define CATEGORY_COMPATIBILITY_INFO_0_PT_PT NULL
 #define CATEGORY_PATCHES_LABEL_PT_PT NULL
 #define CATEGORY_PATCHES_INFO_0_PT_PT NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_PT_PT NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_PT_PT NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_PT_PT NULL
 #define OPTION_VAL_PERFORMANCE_PT_PT NULL
 #define OPTION_VAL_ACCURACY_PT_PT NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_PT_PT NULL
@@ -32663,12 +28564,6 @@ struct retro_core_options_v2 options_pt_br = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_PT_PT NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_PT_PT NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_PT_PT NULL
-#define XENIA_ENABLE_XMP_LABEL_PT_PT NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_PT_PT NULL
-#define XENIA_ENABLE_XMP_INFO_0_PT_PT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_PT_PT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_PT_PT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_PT_PT NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_PT_PT NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_PT_PT NULL
 #define OPTION_VAL_20_PT_PT NULL
@@ -32749,12 +28644,6 @@ struct retro_core_options_v2 options_pt_br = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_PT_PT NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_PT_PT NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_PT_PT NULL
-#define XENIA_MOUNT_CACHE_LABEL_PT_PT NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_PT_PT NULL
-#define XENIA_MOUNT_CACHE_INFO_0_PT_PT NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_PT_PT NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_PT_PT NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_PT_PT NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_PT_PT NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_PT_PT NULL
 #define OPTION_VAL_FAST_PT_PT NULL
@@ -32783,12 +28672,6 @@ struct retro_core_options_v2 options_pt_br = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_PT_PT NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_PT_PT NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_PT_PT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_PT_PT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_PT_PT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_PT_PT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_PT_PT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_PT_PT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_PT_PT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_PT_PT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_PT_PT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_PT_PT NULL
@@ -32818,20 +28701,6 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_PT_PT,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_PT_PT,
-        XENIA_RENDER_TARGET_PATH_INFO_0_PT_PT,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_PT_PT },
-            { "accuracy",    OPTION_VAL_ACCURACY_PT_PT },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_PT_PT,
@@ -33121,43 +28990,6 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_PT_PT,
-        XENIA_ENABLE_XMP_LABEL_CAT_PT_PT,
-        XENIA_ENABLE_XMP_INFO_0_PT_PT,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_PT_PT,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_PT_PT,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_PT_PT,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_PT_PT },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_PT_PT },
-            { "20",  OPTION_VAL_20_PT_PT },
-            { "30",  OPTION_VAL_30_PT_PT },
-            { "40",  OPTION_VAL_40_PT_PT },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_PT_PT },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_PT_PT },
-            { "70",  OPTION_VAL_70_PT_PT },
-            { "80",  OPTION_VAL_80_PT_PT },
-            { "90",  OPTION_VAL_90_PT_PT },
-            { "100", OPTION_VAL_100_PT_PT },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -33339,34 +29171,6 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_PT_PT,
-        XENIA_MOUNT_CACHE_LABEL_CAT_PT_PT,
-        XENIA_MOUNT_CACHE_INFO_0_PT_PT,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_PT_PT,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_PT_PT,
-        XENIA_MOUNT_SCRATCH_INFO_0_PT_PT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_PT_PT,
         XENIA_OCCLUSION_QUERY_LABEL_PT_PT,
@@ -33485,34 +29289,6 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_PT_PT,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_PT_PT,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_PT_PT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_PT_PT,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_PT_PT,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_PT_PT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_PT_PT,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_PT_PT,
@@ -33579,9 +29355,6 @@ struct retro_core_options_v2 options_pt_pt = {
 #define CATEGORY_COMPATIBILITY_INFO_0_RU NULL
 #define CATEGORY_PATCHES_LABEL_RU NULL
 #define CATEGORY_PATCHES_INFO_0_RU NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_RU NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_RU NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_RU NULL
 #define OPTION_VAL_PERFORMANCE_RU "Производительность"
 #define OPTION_VAL_ACCURACY_RU NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_RU NULL
@@ -33679,12 +29452,6 @@ struct retro_core_options_v2 options_pt_pt = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_RU NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_RU NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_RU NULL
-#define XENIA_ENABLE_XMP_LABEL_RU NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_RU NULL
-#define XENIA_ENABLE_XMP_INFO_0_RU NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_RU NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_RU NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_RU NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_RU NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_RU NULL
 #define OPTION_VAL_20_RU NULL
@@ -33765,12 +29532,6 @@ struct retro_core_options_v2 options_pt_pt = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_RU NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_RU NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_RU NULL
-#define XENIA_MOUNT_CACHE_LABEL_RU NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_RU NULL
-#define XENIA_MOUNT_CACHE_INFO_0_RU NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_RU NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_RU NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_RU NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_RU NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_RU NULL
 #define OPTION_VAL_FAST_RU "Быстро"
@@ -33799,12 +29560,6 @@ struct retro_core_options_v2 options_pt_pt = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_RU NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_RU NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_RU NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_RU NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_RU NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_RU NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_RU NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_RU NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_RU NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_RU NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_RU NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_RU NULL
@@ -33834,20 +29589,6 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_RU,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_RU,
-        XENIA_RENDER_TARGET_PATH_INFO_0_RU,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_RU },
-            { "accuracy",    OPTION_VAL_ACCURACY_RU },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_RU,
@@ -34137,43 +29878,6 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_RU,
-        XENIA_ENABLE_XMP_LABEL_CAT_RU,
-        XENIA_ENABLE_XMP_INFO_0_RU,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_RU,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_RU,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_RU,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_RU },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_RU },
-            { "20",  OPTION_VAL_20_RU },
-            { "30",  OPTION_VAL_30_RU },
-            { "40",  OPTION_VAL_40_RU },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_RU },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_RU },
-            { "70",  OPTION_VAL_70_RU },
-            { "80",  OPTION_VAL_80_RU },
-            { "90",  OPTION_VAL_90_RU },
-            { "100", OPTION_VAL_100_RU },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -34355,34 +30059,6 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_RU,
-        XENIA_MOUNT_CACHE_LABEL_CAT_RU,
-        XENIA_MOUNT_CACHE_INFO_0_RU,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_RU,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_RU,
-        XENIA_MOUNT_SCRATCH_INFO_0_RU,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_RU,
         XENIA_OCCLUSION_QUERY_LABEL_RU,
@@ -34501,34 +30177,6 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_RU,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_RU,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_RU,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_RU,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_RU,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_RU,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_RU,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_RU,
@@ -34595,9 +30243,6 @@ struct retro_core_options_v2 options_ru = {
 #define CATEGORY_COMPATIBILITY_INFO_0_SK "Hacky pre jednotlivé hry, pamäť, pripojenie oddielov cache/scratch."
 #define CATEGORY_PATCHES_LABEL_SK "Správca záplat"
 #define CATEGORY_PATCHES_INFO_0_SK "Záplaty hry z game-patches projektu Xenia Edge pre túto jej verziu. Zmena sa prejaví pri ďalšom spustení."
-#define XENIA_RENDER_TARGET_PATH_LABEL_SK "Cesta vykresľovacích cieľov (reštart)"
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_SK "Cesta RT (reštart)"
-#define XENIA_RENDER_TARGET_PATH_INFO_0_SK "Vyberte režim emulácie vykresľovacích cieľov.Výkon: vykresľovacie ciele hostiteľa s pevným miešaním.Presnosť: pixel shader interlock / rasterizer-ordered views."
 #define OPTION_VAL_PERFORMANCE_SK "Výkon"
 #define OPTION_VAL_ACCURACY_SK "Presnosť"
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_SK "Mierka rozlíšenia vykresľovania (reštart)"
@@ -34695,12 +30340,6 @@ struct retro_core_options_v2 options_ru = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_SK "Samostatné vlákno XMA (reštart)"
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_SK "Vlákno XMA (reštart)"
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_SK "Použije vyhradené vlákno na dekódovanie zvuku XMA. Môže zlepšiť výkon zvuku."
-#define XENIA_ENABLE_XMP_LABEL_SK "Prehrávač hudby (XMP)"
-#define XENIA_ENABLE_XMP_LABEL_CAT_SK NULL
-#define XENIA_ENABLE_XMP_INFO_0_SK "Zapne prehrávač hudby Xboxu na prehrávanie hudby na pozadí."
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_SK "Hlasitosť prehrávača hudby (reštart)"
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_SK "Hlasitosť XMP (reštart)"
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_SK "Predvolená hlasitosť hudby, ak ju hra nenastaví."
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_SK NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_SK NULL
 #define OPTION_VAL_20_SK NULL
@@ -34781,12 +30420,6 @@ struct retro_core_options_v2 options_ru = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_SK "Vypne optimalizáciu procesora povyšovaním kontextu. Môže byť potrebné pre niektoré športové hry, ale znižuje výkon."
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_SK "Vypnuté (normálne)"
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_SK "Zapnuté (oprava pre športové hry)"
-#define XENIA_MOUNT_CACHE_LABEL_SK "Pripojiť oddiel cache (reštart)"
-#define XENIA_MOUNT_CACHE_LABEL_CAT_SK "Pripojenie cache (reštart)"
-#define XENIA_MOUNT_CACHE_INFO_0_SK "Zapne pripojenie oddielu cache. Niektoré hry to vyžadujú."
-#define XENIA_MOUNT_SCRATCH_LABEL_SK "Pripojiť oddiel scratch (reštart)"
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_SK "Pripojenie scratch (reštart)"
-#define XENIA_MOUNT_SCRATCH_INFO_0_SK "Zapne pripojenie oddielu scratch. Niektoré hry to vyžadujú."
 #define XENIA_OCCLUSION_QUERY_LABEL_SK "Occlusion query (reštart)"
 #define XENIA_OCCLUSION_QUERY_INFO_0_SK "Ako sa odpovedá na occlusion query (odlesky šošovky, orezávanie, automatická expozícia). Rýchle (predvolené) sa pýta GPU bez čakania; Falošné zapíše vymyslený výsledok; Rýchle-alt drží nulové výsledky v cache; Prísne čaká na GPU, najpresnejšie."
 #define OPTION_VAL_FAST_SK "Rýchlo"
@@ -34815,12 +30448,6 @@ struct retro_core_options_v2 options_ru = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_SK "Gama vykresľovací cieľ ako UNORM16 (reštart)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_SK "Gama UNORM16 (reštart)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_SK "Emuluje gama vykresľovacie ciele so 16 bitmi na zložku tam, kde hostiteľ nevie 8-bitovú po častiach lineárnu gamu. Vypnite, ak farby v hre vyzerajú zle."
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_SK "Vynútiť depth clamp"
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_SK "Depth clamp"
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_SK "Použije depth clamping hostiteľa namiesto orezávania blízkou a vzdialenou rovinou."
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_SK "Ignorovať posun pri alokáciách s rozsahom"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_SK "Alokácie s rozsahom"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_SK "Ignoruje posun 4 KB pri fyzických alokáciách so zadaným rozsahom. Potrebuje to niekoľko hier."
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_SK "Zastaviť pri neimplementovaných inštrukciách (reštart)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_SK "Zastaviť pri neimplementovaných (reštart)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_SK "Zastaví, keď hra spustí inštrukciu procesora, ktorú Xenia neimplementuje. V jadre to ukončí RetroArch; vypnite, aby také hry mohli pokračovať."
@@ -34850,20 +30477,6 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_SK,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_SK,
-        XENIA_RENDER_TARGET_PATH_INFO_0_SK,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_SK },
-            { "accuracy",    OPTION_VAL_ACCURACY_SK },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_SK,
@@ -35153,43 +30766,6 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_SK,
-        XENIA_ENABLE_XMP_LABEL_CAT_SK,
-        XENIA_ENABLE_XMP_INFO_0_SK,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_SK,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_SK,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_SK,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_SK },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_SK },
-            { "20",  OPTION_VAL_20_SK },
-            { "30",  OPTION_VAL_30_SK },
-            { "40",  OPTION_VAL_40_SK },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_SK },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_SK },
-            { "70",  OPTION_VAL_70_SK },
-            { "80",  OPTION_VAL_80_SK },
-            { "90",  OPTION_VAL_90_SK },
-            { "100", OPTION_VAL_100_SK },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -35371,34 +30947,6 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_SK,
-        XENIA_MOUNT_CACHE_LABEL_CAT_SK,
-        XENIA_MOUNT_CACHE_INFO_0_SK,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_SK,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_SK,
-        XENIA_MOUNT_SCRATCH_INFO_0_SK,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_SK,
         XENIA_OCCLUSION_QUERY_LABEL_SK,
@@ -35517,34 +31065,6 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_SK,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_SK,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_SK,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_SK,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_SK,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_SK,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_SK,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_SK,
@@ -35611,9 +31131,6 @@ struct retro_core_options_v2 options_sk = {
 #define CATEGORY_COMPATIBILITY_INFO_0_SR NULL
 #define CATEGORY_PATCHES_LABEL_SR NULL
 #define CATEGORY_PATCHES_INFO_0_SR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_SR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_SR NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_SR NULL
 #define OPTION_VAL_PERFORMANCE_SR NULL
 #define OPTION_VAL_ACCURACY_SR NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_SR NULL
@@ -35711,12 +31228,6 @@ struct retro_core_options_v2 options_sk = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_SR NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_SR NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_SR NULL
-#define XENIA_ENABLE_XMP_LABEL_SR NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_SR NULL
-#define XENIA_ENABLE_XMP_INFO_0_SR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_SR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_SR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_SR NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_SR NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_SR NULL
 #define OPTION_VAL_20_SR NULL
@@ -35797,12 +31308,6 @@ struct retro_core_options_v2 options_sk = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_SR NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_SR NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_SR NULL
-#define XENIA_MOUNT_CACHE_LABEL_SR NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_SR NULL
-#define XENIA_MOUNT_CACHE_INFO_0_SR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_SR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_SR NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_SR NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_SR NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_SR NULL
 #define OPTION_VAL_FAST_SR NULL
@@ -35831,12 +31336,6 @@ struct retro_core_options_v2 options_sk = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_SR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_SR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_SR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_SR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_SR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_SR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_SR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_SR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_SR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_SR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_SR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_SR NULL
@@ -35866,20 +31365,6 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_SR,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_SR,
-        XENIA_RENDER_TARGET_PATH_INFO_0_SR,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_SR },
-            { "accuracy",    OPTION_VAL_ACCURACY_SR },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_SR,
@@ -36169,43 +31654,6 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_SR,
-        XENIA_ENABLE_XMP_LABEL_CAT_SR,
-        XENIA_ENABLE_XMP_INFO_0_SR,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_SR,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_SR,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_SR,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_SR },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_SR },
-            { "20",  OPTION_VAL_20_SR },
-            { "30",  OPTION_VAL_30_SR },
-            { "40",  OPTION_VAL_40_SR },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_SR },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_SR },
-            { "70",  OPTION_VAL_70_SR },
-            { "80",  OPTION_VAL_80_SR },
-            { "90",  OPTION_VAL_90_SR },
-            { "100", OPTION_VAL_100_SR },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -36387,34 +31835,6 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_SR,
-        XENIA_MOUNT_CACHE_LABEL_CAT_SR,
-        XENIA_MOUNT_CACHE_INFO_0_SR,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_SR,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_SR,
-        XENIA_MOUNT_SCRATCH_INFO_0_SR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_SR,
         XENIA_OCCLUSION_QUERY_LABEL_SR,
@@ -36533,34 +31953,6 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_SR,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_SR,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_SR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_SR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_SR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_SR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_SR,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_SR,
@@ -36627,9 +32019,6 @@ struct retro_core_options_v2 options_sr = {
 #define CATEGORY_COMPATIBILITY_INFO_0_SV "Spelspecifika speciallösningar, minne, montering av cache- och temporära partitioner."
 #define CATEGORY_PATCHES_LABEL_SV "Patchhanterare"
 #define CATEGORY_PATCHES_INFO_0_SV "Spelets patchar från Xenia Edges game-patches för den här versionen. En ändring börjar gälla vid nästa start."
-#define XENIA_RENDER_TARGET_PATH_LABEL_SV "Sökväg för renderingsmål (starta om)"
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_SV "RT-sökväg (starta om)"
-#define XENIA_RENDER_TARGET_PATH_INFO_0_SV "Välj emuleringsläge för renderingsmål.\nPrestanda: värdsystemets renderingsmål med blandning med fast funktion.\nNoggrannhet: pixelshaderlåsning eller rasteriserarordnade vyer."
 #define OPTION_VAL_PERFORMANCE_SV "Prestanda"
 #define OPTION_VAL_ACCURACY_SV "Noggrannhet"
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_SV "Renderingsupplösningsskala (omstart)"
@@ -36727,12 +32116,6 @@ struct retro_core_options_v2 options_sr = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_SV "Egen XMA-tråd (starta om)"
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_SV "XMA-tråd (starta om)"
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_SV "Använd en dedikerad tråd för XMA-ljudavkodning. Kan förbättra ljudprestandan."
-#define XENIA_ENABLE_XMP_LABEL_SV "Musikspelare (XMP)"
-#define XENIA_ENABLE_XMP_LABEL_CAT_SV NULL
-#define XENIA_ENABLE_XMP_INFO_0_SV "Aktivera Xbox-musikspelaren för uppspelning av bakgrundsmusik."
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_SV "Volym för musikspelaren (starta om)"
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_SV "XMP-volym (starta om)"
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_SV "Standardvolym för musik om spelet inte anger den."
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_SV "0 %"
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_SV "10 %"
 #define OPTION_VAL_20_SV NULL
@@ -36813,12 +32196,6 @@ struct retro_core_options_v2 options_sr = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_SV "Inaktivera CPU-optimeringen för kontextbefordran. Kan behövas för vissa sportspel men minskar prestandan."
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_SV "Inaktiverad (normal)"
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_SV "Aktiverad (rättning för sportspel)"
-#define XENIA_MOUNT_CACHE_LABEL_SV "Montera cachepartition (starta om)"
-#define XENIA_MOUNT_CACHE_LABEL_CAT_SV "Cachemontering (starta om)"
-#define XENIA_MOUNT_CACHE_INFO_0_SV "Aktivera montering av cachepartition. Krävs av vissa spel."
-#define XENIA_MOUNT_SCRATCH_LABEL_SV "Montera scratchpartition (starta om)"
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_SV "Scratchmontering (starta om)"
-#define XENIA_MOUNT_SCRATCH_INFO_0_SV "Aktivera montering av temporär partition. Krävs av vissa spel."
 #define XENIA_OCCLUSION_QUERY_LABEL_SV "Ocklusionsfråga (starta om)"
 #define XENIA_OCCLUSION_QUERY_INFO_0_SV "Så här besvaras ocklusionsfrågor (till exempel linsreflexer, bortsortering och automatisk exponering). Snabb, som är standard, frågar GPU:n utan att vänta. Falsk skriver ett påhittat resultat. Snabb-alt behåller cachade nollresultat. Strikt väntar på GPU:n och är mest noggrann."
 #define OPTION_VAL_FAST_SV "Snabb"
@@ -36847,12 +32224,6 @@ struct retro_core_options_v2 options_sr = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_SV "Gammarenderingsmål som UNORM16 (starta om)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_SV "Gamma UNORM16 (starta om)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_SV "Emulera gammarenderingsmål med 16 bitar per komponent när värdsystemet inte kan använda 8-bitars styckvis gamma. Inaktivera om färgerna ser fel ut i ett spel."
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_SV "Tvinga djupklämning"
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_SV "Djupklämning"
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_SV "Använd värdens djupklämning i stället för klippning vid nära och avlägsna plan."
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_SV "Ignorera förskjutning för intervallallokeringar"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_SV "Intervallallokeringar"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_SV "Ignorera förskjutningen på 4 KB för fysiska allokeringar med angivet intervall. Behövs av ett fåtal spel."
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_SV "Avbryt vid inte implementerade instruktioner (omstart)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_SV "Avbryt vid inte implementerade instruktioner (omstart)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_SV "Stoppa när ett spel kör en CPU-instruktion som Xenia inte har implementerat. I en kärna avslutas då RetroArch. Inaktivera för att låta sådana spel fortsätta."
@@ -36882,20 +32253,6 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_SV,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_SV,
-        XENIA_RENDER_TARGET_PATH_INFO_0_SV,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_SV },
-            { "accuracy",    OPTION_VAL_ACCURACY_SV },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_SV,
@@ -37185,43 +32542,6 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_SV,
-        XENIA_ENABLE_XMP_LABEL_CAT_SV,
-        XENIA_ENABLE_XMP_INFO_0_SV,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_SV,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_SV,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_SV,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_SV },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_SV },
-            { "20",  OPTION_VAL_20_SV },
-            { "30",  OPTION_VAL_30_SV },
-            { "40",  OPTION_VAL_40_SV },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_SV },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_SV },
-            { "70",  OPTION_VAL_70_SV },
-            { "80",  OPTION_VAL_80_SV },
-            { "90",  OPTION_VAL_90_SV },
-            { "100", OPTION_VAL_100_SV },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -37403,34 +32723,6 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_SV,
-        XENIA_MOUNT_CACHE_LABEL_CAT_SV,
-        XENIA_MOUNT_CACHE_INFO_0_SV,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_SV,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_SV,
-        XENIA_MOUNT_SCRATCH_INFO_0_SV,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_SV,
         XENIA_OCCLUSION_QUERY_LABEL_SV,
@@ -37549,34 +32841,6 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_SV,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_SV,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_SV,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_SV,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_SV,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_SV,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_SV,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_SV,
@@ -37643,9 +32907,6 @@ struct retro_core_options_v2 options_sv = {
 #define CATEGORY_COMPATIBILITY_INFO_0_TH NULL
 #define CATEGORY_PATCHES_LABEL_TH NULL
 #define CATEGORY_PATCHES_INFO_0_TH NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_TH NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_TH NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_TH NULL
 #define OPTION_VAL_PERFORMANCE_TH "ประสิทธิภาพ"
 #define OPTION_VAL_ACCURACY_TH NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_TH NULL
@@ -37743,12 +33004,6 @@ struct retro_core_options_v2 options_sv = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_TH NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_TH NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_TH NULL
-#define XENIA_ENABLE_XMP_LABEL_TH NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_TH NULL
-#define XENIA_ENABLE_XMP_INFO_0_TH NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_TH NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_TH NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_TH NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_TH NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_TH NULL
 #define OPTION_VAL_20_TH NULL
@@ -37829,12 +33084,6 @@ struct retro_core_options_v2 options_sv = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_TH NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_TH NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_TH NULL
-#define XENIA_MOUNT_CACHE_LABEL_TH NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_TH NULL
-#define XENIA_MOUNT_CACHE_INFO_0_TH NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_TH NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_TH NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_TH NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_TH NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_TH NULL
 #define OPTION_VAL_FAST_TH "เร็ว"
@@ -37863,12 +33112,6 @@ struct retro_core_options_v2 options_sv = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_TH NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_TH NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_TH NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_TH NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_TH NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_TH NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_TH NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_TH NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_TH NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_TH NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_TH NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_TH NULL
@@ -37898,20 +33141,6 @@ struct retro_core_option_v2_definition option_defs_th[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_TH,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_TH,
-        XENIA_RENDER_TARGET_PATH_INFO_0_TH,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_TH },
-            { "accuracy",    OPTION_VAL_ACCURACY_TH },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_TH,
@@ -38201,43 +33430,6 @@ struct retro_core_option_v2_definition option_defs_th[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_TH,
-        XENIA_ENABLE_XMP_LABEL_CAT_TH,
-        XENIA_ENABLE_XMP_INFO_0_TH,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_TH,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_TH,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_TH,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_TH },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_TH },
-            { "20",  OPTION_VAL_20_TH },
-            { "30",  OPTION_VAL_30_TH },
-            { "40",  OPTION_VAL_40_TH },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_TH },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_TH },
-            { "70",  OPTION_VAL_70_TH },
-            { "80",  OPTION_VAL_80_TH },
-            { "90",  OPTION_VAL_90_TH },
-            { "100", OPTION_VAL_100_TH },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -38419,34 +33611,6 @@ struct retro_core_option_v2_definition option_defs_th[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_TH,
-        XENIA_MOUNT_CACHE_LABEL_CAT_TH,
-        XENIA_MOUNT_CACHE_INFO_0_TH,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_TH,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_TH,
-        XENIA_MOUNT_SCRATCH_INFO_0_TH,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_TH,
         XENIA_OCCLUSION_QUERY_LABEL_TH,
@@ -38565,34 +33729,6 @@ struct retro_core_option_v2_definition option_defs_th[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_TH,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_TH,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_TH,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_TH,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_TH,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_TH,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_TH,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_TH,
@@ -38659,9 +33795,6 @@ struct retro_core_options_v2 options_th = {
 #define CATEGORY_COMPATIBILITY_INFO_0_TR NULL
 #define CATEGORY_PATCHES_LABEL_TR NULL
 #define CATEGORY_PATCHES_INFO_0_TR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_TR NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_TR NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_TR NULL
 #define OPTION_VAL_PERFORMANCE_TR "Performans"
 #define OPTION_VAL_ACCURACY_TR NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_TR NULL
@@ -38759,12 +33892,6 @@ struct retro_core_options_v2 options_th = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_TR NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_TR NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_TR NULL
-#define XENIA_ENABLE_XMP_LABEL_TR NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_TR NULL
-#define XENIA_ENABLE_XMP_INFO_0_TR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_TR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_TR NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_TR NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_TR NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_TR NULL
 #define OPTION_VAL_20_TR "%20"
@@ -38845,12 +33972,6 @@ struct retro_core_options_v2 options_th = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_TR NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_TR NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_TR NULL
-#define XENIA_MOUNT_CACHE_LABEL_TR NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_TR NULL
-#define XENIA_MOUNT_CACHE_INFO_0_TR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_TR NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_TR NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_TR NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_TR NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_TR NULL
 #define OPTION_VAL_FAST_TR "Hızlı"
@@ -38879,12 +34000,6 @@ struct retro_core_options_v2 options_th = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_TR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_TR NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_TR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_TR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_TR NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_TR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_TR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_TR NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_TR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_TR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_TR NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_TR NULL
@@ -38914,20 +34029,6 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_TR,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_TR,
-        XENIA_RENDER_TARGET_PATH_INFO_0_TR,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_TR },
-            { "accuracy",    OPTION_VAL_ACCURACY_TR },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_TR,
@@ -39217,43 +34318,6 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_TR,
-        XENIA_ENABLE_XMP_LABEL_CAT_TR,
-        XENIA_ENABLE_XMP_INFO_0_TR,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_TR,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_TR,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_TR,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_TR },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_TR },
-            { "20",  OPTION_VAL_20_TR },
-            { "30",  OPTION_VAL_30_TR },
-            { "40",  OPTION_VAL_40_TR },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_TR },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_TR },
-            { "70",  OPTION_VAL_70_TR },
-            { "80",  OPTION_VAL_80_TR },
-            { "90",  OPTION_VAL_90_TR },
-            { "100", OPTION_VAL_100_TR },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -39435,34 +34499,6 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_TR,
-        XENIA_MOUNT_CACHE_LABEL_CAT_TR,
-        XENIA_MOUNT_CACHE_INFO_0_TR,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_TR,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_TR,
-        XENIA_MOUNT_SCRATCH_INFO_0_TR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_TR,
         XENIA_OCCLUSION_QUERY_LABEL_TR,
@@ -39581,34 +34617,6 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_TR,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_TR,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_TR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_TR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_TR,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_TR,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_TR,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_TR,
@@ -39675,9 +34683,6 @@ struct retro_core_options_v2 options_tr = {
 #define CATEGORY_COMPATIBILITY_INFO_0_TT NULL
 #define CATEGORY_PATCHES_LABEL_TT NULL
 #define CATEGORY_PATCHES_INFO_0_TT NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_TT NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_TT NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_TT NULL
 #define OPTION_VAL_PERFORMANCE_TT NULL
 #define OPTION_VAL_ACCURACY_TT NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_TT NULL
@@ -39775,12 +34780,6 @@ struct retro_core_options_v2 options_tr = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_TT NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_TT NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_TT NULL
-#define XENIA_ENABLE_XMP_LABEL_TT NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_TT NULL
-#define XENIA_ENABLE_XMP_INFO_0_TT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_TT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_TT NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_TT NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_TT NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_TT NULL
 #define OPTION_VAL_20_TT NULL
@@ -39861,12 +34860,6 @@ struct retro_core_options_v2 options_tr = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_TT NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_TT NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_TT NULL
-#define XENIA_MOUNT_CACHE_LABEL_TT NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_TT NULL
-#define XENIA_MOUNT_CACHE_INFO_0_TT NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_TT NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_TT NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_TT NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_TT NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_TT NULL
 #define OPTION_VAL_FAST_TT NULL
@@ -39895,12 +34888,6 @@ struct retro_core_options_v2 options_tr = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_TT NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_TT NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_TT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_TT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_TT NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_TT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_TT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_TT NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_TT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_TT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_TT NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_TT NULL
@@ -39930,20 +34917,6 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_TT,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_TT,
-        XENIA_RENDER_TARGET_PATH_INFO_0_TT,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_TT },
-            { "accuracy",    OPTION_VAL_ACCURACY_TT },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_TT,
@@ -40233,43 +35206,6 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_TT,
-        XENIA_ENABLE_XMP_LABEL_CAT_TT,
-        XENIA_ENABLE_XMP_INFO_0_TT,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_TT,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_TT,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_TT,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_TT },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_TT },
-            { "20",  OPTION_VAL_20_TT },
-            { "30",  OPTION_VAL_30_TT },
-            { "40",  OPTION_VAL_40_TT },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_TT },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_TT },
-            { "70",  OPTION_VAL_70_TT },
-            { "80",  OPTION_VAL_80_TT },
-            { "90",  OPTION_VAL_90_TT },
-            { "100", OPTION_VAL_100_TT },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -40451,34 +35387,6 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_TT,
-        XENIA_MOUNT_CACHE_LABEL_CAT_TT,
-        XENIA_MOUNT_CACHE_INFO_0_TT,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_TT,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_TT,
-        XENIA_MOUNT_SCRATCH_INFO_0_TT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_TT,
         XENIA_OCCLUSION_QUERY_LABEL_TT,
@@ -40597,34 +35505,6 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_TT,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_TT,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_TT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_TT,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_TT,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_TT,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_TT,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_TT,
@@ -40691,9 +35571,6 @@ struct retro_core_options_v2 options_tt = {
 #define CATEGORY_COMPATIBILITY_INFO_0_UK NULL
 #define CATEGORY_PATCHES_LABEL_UK NULL
 #define CATEGORY_PATCHES_INFO_0_UK NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_UK NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_UK NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_UK NULL
 #define OPTION_VAL_PERFORMANCE_UK "Продуктивність"
 #define OPTION_VAL_ACCURACY_UK NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_UK NULL
@@ -40791,12 +35668,6 @@ struct retro_core_options_v2 options_tt = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_UK NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_UK NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_UK NULL
-#define XENIA_ENABLE_XMP_LABEL_UK NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_UK NULL
-#define XENIA_ENABLE_XMP_INFO_0_UK NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_UK NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_UK NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_UK NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_UK NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_UK NULL
 #define OPTION_VAL_20_UK NULL
@@ -40877,12 +35748,6 @@ struct retro_core_options_v2 options_tt = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_UK NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_UK NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_UK NULL
-#define XENIA_MOUNT_CACHE_LABEL_UK NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_UK NULL
-#define XENIA_MOUNT_CACHE_INFO_0_UK NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_UK NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_UK NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_UK NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_UK NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_UK NULL
 #define OPTION_VAL_FAST_UK "Швидко"
@@ -40911,12 +35776,6 @@ struct retro_core_options_v2 options_tt = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_UK NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_UK NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_UK NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_UK NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_UK NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_UK NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_UK NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_UK NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_UK NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_UK NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_UK NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_UK NULL
@@ -40946,20 +35805,6 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_UK,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_UK,
-        XENIA_RENDER_TARGET_PATH_INFO_0_UK,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_UK },
-            { "accuracy",    OPTION_VAL_ACCURACY_UK },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_UK,
@@ -41249,43 +36094,6 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_UK,
-        XENIA_ENABLE_XMP_LABEL_CAT_UK,
-        XENIA_ENABLE_XMP_INFO_0_UK,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_UK,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_UK,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_UK,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_UK },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_UK },
-            { "20",  OPTION_VAL_20_UK },
-            { "30",  OPTION_VAL_30_UK },
-            { "40",  OPTION_VAL_40_UK },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_UK },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_UK },
-            { "70",  OPTION_VAL_70_UK },
-            { "80",  OPTION_VAL_80_UK },
-            { "90",  OPTION_VAL_90_UK },
-            { "100", OPTION_VAL_100_UK },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -41467,34 +36275,6 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_UK,
-        XENIA_MOUNT_CACHE_LABEL_CAT_UK,
-        XENIA_MOUNT_CACHE_INFO_0_UK,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_UK,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_UK,
-        XENIA_MOUNT_SCRATCH_INFO_0_UK,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_UK,
         XENIA_OCCLUSION_QUERY_LABEL_UK,
@@ -41613,34 +36393,6 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_UK,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_UK,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_UK,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_UK,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_UK,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_UK,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_UK,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_UK,
@@ -41707,9 +36459,6 @@ struct retro_core_options_v2 options_uk = {
 #define CATEGORY_COMPATIBILITY_INFO_0_VAL NULL
 #define CATEGORY_PATCHES_LABEL_VAL NULL
 #define CATEGORY_PATCHES_INFO_0_VAL NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_VAL NULL
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_VAL NULL
-#define XENIA_RENDER_TARGET_PATH_INFO_0_VAL NULL
 #define OPTION_VAL_PERFORMANCE_VAL NULL
 #define OPTION_VAL_ACCURACY_VAL NULL
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_VAL NULL
@@ -41807,12 +36556,6 @@ struct retro_core_options_v2 options_uk = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_VAL NULL
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_VAL NULL
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_VAL NULL
-#define XENIA_ENABLE_XMP_LABEL_VAL NULL
-#define XENIA_ENABLE_XMP_LABEL_CAT_VAL NULL
-#define XENIA_ENABLE_XMP_INFO_0_VAL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_VAL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_VAL NULL
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_VAL NULL
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_VAL NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_VAL NULL
 #define OPTION_VAL_20_VAL NULL
@@ -41893,12 +36636,6 @@ struct retro_core_options_v2 options_uk = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_VAL NULL
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_VAL NULL
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_VAL NULL
-#define XENIA_MOUNT_CACHE_LABEL_VAL NULL
-#define XENIA_MOUNT_CACHE_LABEL_CAT_VAL NULL
-#define XENIA_MOUNT_CACHE_INFO_0_VAL NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_VAL NULL
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_VAL NULL
-#define XENIA_MOUNT_SCRATCH_INFO_0_VAL NULL
 #define XENIA_OCCLUSION_QUERY_LABEL_VAL NULL
 #define XENIA_OCCLUSION_QUERY_INFO_0_VAL NULL
 #define OPTION_VAL_FAST_VAL NULL
@@ -41927,12 +36664,6 @@ struct retro_core_options_v2 options_uk = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_VAL NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_VAL NULL
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_VAL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_VAL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_VAL NULL
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_VAL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_VAL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_VAL NULL
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_VAL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_VAL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_VAL NULL
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_VAL NULL
@@ -41962,20 +36693,6 @@ struct retro_core_option_v2_definition option_defs_val[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_VAL,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_VAL,
-        XENIA_RENDER_TARGET_PATH_INFO_0_VAL,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_VAL },
-            { "accuracy",    OPTION_VAL_ACCURACY_VAL },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_VAL,
@@ -42265,43 +36982,6 @@ struct retro_core_option_v2_definition option_defs_val[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_VAL,
-        XENIA_ENABLE_XMP_LABEL_CAT_VAL,
-        XENIA_ENABLE_XMP_INFO_0_VAL,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_VAL,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_VAL,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_VAL,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_VAL },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_VAL },
-            { "20",  OPTION_VAL_20_VAL },
-            { "30",  OPTION_VAL_30_VAL },
-            { "40",  OPTION_VAL_40_VAL },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_VAL },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_VAL },
-            { "70",  OPTION_VAL_70_VAL },
-            { "80",  OPTION_VAL_80_VAL },
-            { "90",  OPTION_VAL_90_VAL },
-            { "100", OPTION_VAL_100_VAL },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -42483,34 +37163,6 @@ struct retro_core_option_v2_definition option_defs_val[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_VAL,
-        XENIA_MOUNT_CACHE_LABEL_CAT_VAL,
-        XENIA_MOUNT_CACHE_INFO_0_VAL,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_VAL,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_VAL,
-        XENIA_MOUNT_SCRATCH_INFO_0_VAL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_VAL,
         XENIA_OCCLUSION_QUERY_LABEL_VAL,
@@ -42629,34 +37281,6 @@ struct retro_core_option_v2_definition option_defs_val[] = {
         "enabled"
     },
     {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_VAL,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_VAL,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_VAL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_VAL,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_VAL,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_VAL,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_break_on_unimplemented_instructions",
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_VAL,
         XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_VAL,
@@ -42723,9 +37347,6 @@ struct retro_core_options_v2 options_val = {
 #define CATEGORY_COMPATIBILITY_INFO_0_VN "Các chỉnh sửa riêng cho từng trò chơi, bộ nhớ, các vùng gắn bộ nhớ đệm/bộ nhớ tạm."
 #define CATEGORY_PATCHES_LABEL_VN "Trình quản lý bản vá"
 #define CATEGORY_PATCHES_INFO_0_VN "Các bản vá của trò chơi lấy từ bộ bản vá trò chơi của Xenia Edge, dành cho phiên bản này. Thay đổi sẽ có hiệu lực ở lần khởi động tiếp theo."
-#define XENIA_RENDER_TARGET_PATH_LABEL_VN "Đường dẫn đích Dựng hình (Cần khởi động lại)"
-#define XENIA_RENDER_TARGET_PATH_LABEL_CAT_VN "Đường dẫn Dựng hình (Cần khởi động lại)"
-#define XENIA_RENDER_TARGET_PATH_INFO_0_VN "Chọn chế độ mô phỏng vùng đích Dựng hình.\nHiệu năng: sử dụng vùng đích Dựng hình của máy chủ với chức năng trộn màu cố định.\nĐộ chính xác: đồng bộ loại trừ lẫn nhau trong bộ đổ bóng điểm ảnh / khung nhìn được sắp thứ tự theo bộ raster hóa."
 #define OPTION_VAL_PERFORMANCE_VN "Hiệu năng"
 #define OPTION_VAL_ACCURACY_VN "Độ chính xác"
 #define XENIA_DRAW_RESOLUTION_SCALE_LABEL_VN "Tỷ lệ độ phân giải Dựng hình (Cần khởi động lại)"
@@ -42823,12 +37444,6 @@ struct retro_core_options_v2 options_val = {
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_VN "Luồng XMA chuyên dụng (Cần khởi động lại)"
 #define XENIA_DEDICATED_XMA_THREAD_LABEL_CAT_VN "Luồng XMA (Cần khởi động lại)"
 #define XENIA_DEDICATED_XMA_THREAD_INFO_0_VN "Sử dụng một luồng xử lý riêng để giải mã âm thanh XMA. Có thể cải thiện hiệu suất âm thanh."
-#define XENIA_ENABLE_XMP_LABEL_VN "Trình phát nhạc (XMP)"
-#define XENIA_ENABLE_XMP_LABEL_CAT_VN NULL
-#define XENIA_ENABLE_XMP_INFO_0_VN "Bật trình phát nhạc Xbox để phát nhạc nền."
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_VN "Âm lượng trình phát nhạc (Cần khởi động lại)"
-#define XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_VN "Âm lượng XMP (Cần khởi động lại)"
-#define XENIA_XMP_DEFAULT_VOLUME_INFO_0_VN "Âm lượng nhạc mặc định nếu trò chơi không tự thiết lập."
 #define OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_VN NULL
 #define OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_VN NULL
 #define OPTION_VAL_20_VN NULL
@@ -42909,12 +37524,6 @@ struct retro_core_options_v2 options_val = {
 #define XENIA_DISABLE_CONTEXT_PROMOTION_INFO_0_VN "Tắt tối ưu hóa bộ xử lý trung tâm bằng cách chuyển ngữ cảnh. Có thể cần thiết đối với một số trò chơi thể thao, nhưng sẽ làm giảm hiệu năng."
 #define OPTION_VAL_DISABLED_XENIA_DISABLE_CONTEXT_PROMOTION_VN "Đã tắt (Bình thường)"
 #define OPTION_VAL_ENABLED_XENIA_DISABLE_CONTEXT_PROMOTION_VN "Đã bật (Sửa lỗi trò chơi thể thao)"
-#define XENIA_MOUNT_CACHE_LABEL_VN "Gắn phân vùng bộ nhớ đệm (Cần khởi động lại)"
-#define XENIA_MOUNT_CACHE_LABEL_CAT_VN "Gắn bộ nhớ đệm (Cần khởi động lại)"
-#define XENIA_MOUNT_CACHE_INFO_0_VN "Bật chức năng gắn phân vùng bộ nhớ đệm. Một số trò chơi yêu cầu tính năng này."
-#define XENIA_MOUNT_SCRATCH_LABEL_VN "Gắn phân vùng lưu trữ tạm (Cần khởi động lại)"
-#define XENIA_MOUNT_SCRATCH_LABEL_CAT_VN "Gắn vùng lưu trữ tạm (Cần khởi động lại)"
-#define XENIA_MOUNT_SCRATCH_INFO_0_VN "Bật chức năng gắn phân vùng bộ nhớ tạm. Một số trò chơi yêu cầu tính năng này."
 #define XENIA_OCCLUSION_QUERY_LABEL_VN "Truy vấn vật thể bị che (Cần khởi động lại)"
 #define XENIA_OCCLUSION_QUERY_INFO_0_VN "Cách xử lý kết quả kiểm tra vật thể bị che khuất (hiệu ứng lóe sáng của ống kính, loại bỏ vật thể không nhìn thấy, tự động điều chỉnh độ phơi sáng). Nhanh (mặc định) yêu cầu bộ xử lý đồ họa trả kết quả mà không chờ; Giả tạo ra kết quả giả; Nhanh thay thế giữ lại các kết quả bằng không đã lưu trong bộ nhớ đệm; Nghiêm ngặt chờ bộ xử lý đồ họa, cho độ chính xác cao nhất."
 #define OPTION_VAL_FAST_VN "Nhanh"
@@ -42943,12 +37552,6 @@ struct retro_core_options_v2 options_val = {
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_VN "Đích Dựng hình gamma dưới dạng UNORM16 (Cần khởi động lại)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_LABEL_CAT_VN "Gamma UNORM16 (Cần khởi động lại)"
 #define XENIA_GAMMA_RENDER_TARGET_AS_UNORM16_INFO_0_VN "Mô phỏng vùng đích Dựng hình gamma bằng 16 bit cho mỗi thành phần màu khi hệ thống chủ không hỗ trợ gamma từng đoạn 8 bit. Tắt nếu màu sắc trong trò chơi hiển thị sai."
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_VN "Buộc giới hạn độ sâu"
-#define XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_VN "Giới hạn độ sâu"
-#define XENIA_FORCE_DEPTH_CLAMP_INFO_0_VN "Sử dụng cơ chế giới hạn độ sâu của hệ thống chủ thay cho việc cắt bỏ theo mặt phẳng gần và xa."
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_VN "Bỏ qua độ lệch đối với các vùng cấp phát theo phạm vi"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_VN "Phân bổ bộ nhớ theo dải địa chỉ"
-#define XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_VN "Bỏ qua độ lệch 4 KB đối với các vùng bộ nhớ vật lý được cấp phát có chỉ định dải địa chỉ. Cần thiết cho một số ít trò chơi."
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_VN "Dừng khi gặp lệnh chưa được triển khai (Cần khởi động lại)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_LABEL_CAT_VN "Dừng khi gặp lệnh chưa được triển khai (Cần khởi động lại)"
 #define XENIA_BREAK_ON_UNIMPLEMENTED_INSTRUCTIONS_INFO_0_VN "Dừng khi trò chơi thực thi một lệnh CPU mà Xenia chưa hỗ trợ. Trong lõi, thao tác này sẽ khiến RetroArch kết thúc; hãy tắt để cho phép những trò chơi như vậy tiếp tục chạy."
@@ -42978,20 +37581,6 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_render_target_path",
-        XENIA_RENDER_TARGET_PATH_LABEL_VN,
-        XENIA_RENDER_TARGET_PATH_LABEL_CAT_VN,
-        XENIA_RENDER_TARGET_PATH_INFO_0_VN,
-        NULL,
-        "Graphics",
-        {
-            { "performance", OPTION_VAL_PERFORMANCE_VN },
-            { "accuracy",    OPTION_VAL_ACCURACY_VN },
-            { NULL, NULL }
-        },
-        "performance"
-    },
     {
         "xenia_draw_resolution_scale",
         XENIA_DRAW_RESOLUTION_SCALE_LABEL_VN,
@@ -43281,43 +37870,6 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
         },
         "disabled"
     },
-    {
-        "xenia_enable_xmp",
-        XENIA_ENABLE_XMP_LABEL_VN,
-        XENIA_ENABLE_XMP_LABEL_CAT_VN,
-        XENIA_ENABLE_XMP_INFO_0_VN,
-        NULL,
-        "Audio",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_xmp_default_volume",
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_VN,
-        XENIA_XMP_DEFAULT_VOLUME_LABEL_CAT_VN,
-        XENIA_XMP_DEFAULT_VOLUME_INFO_0_VN,
-        NULL,
-        "Audio",
-        {
-            { "0",   OPTION_VAL_0_XENIA_XMP_DEFAULT_VOLUME_VN },
-            { "10",  OPTION_VAL_10_XENIA_XMP_DEFAULT_VOLUME_VN },
-            { "20",  OPTION_VAL_20_VN },
-            { "30",  OPTION_VAL_30_VN },
-            { "40",  OPTION_VAL_40_VN },
-            { "50",  OPTION_VAL_50_XENIA_XMP_DEFAULT_VOLUME_VN },
-            { "60",  OPTION_VAL_60_XENIA_XMP_DEFAULT_VOLUME_VN },
-            { "70",  OPTION_VAL_70_VN },
-            { "80",  OPTION_VAL_80_VN },
-            { "90",  OPTION_VAL_90_VN },
-            { "100", OPTION_VAL_100_VN },
-            { NULL, NULL }
-        },
-        "70"
-    },
     /* ================================================================ */
     /* --- Emulation ---                                                 */
     /* ================================================================ */
@@ -43499,34 +38051,6 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
         "disabled"
     },
     {
-        "xenia_mount_cache",
-        XENIA_MOUNT_CACHE_LABEL_VN,
-        XENIA_MOUNT_CACHE_LABEL_CAT_VN,
-        XENIA_MOUNT_CACHE_INFO_0_VN,
-        NULL,
-        "Compatibility",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "enabled"
-    },
-    {
-        "xenia_mount_scratch",
-        XENIA_MOUNT_SCRATCH_LABEL_VN,
-        XENIA_MOUNT_SCRATCH_LABEL_CAT_VN,
-        XENIA_MOUNT_SCRATCH_INFO_0_VN,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_occlusion_query",
         XENIA_OCCLUSION_QUERY_LABEL_VN,
         XENIA_OCCLUSION_QUERY_LABEL_VN,
@@ -43643,34 +38167,6 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
             { NULL, NULL }
         },
         "enabled"
-    },
-    {
-        "xenia_force_depth_clamp",
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_VN,
-        XENIA_FORCE_DEPTH_CLAMP_LABEL_CAT_VN,
-        XENIA_FORCE_DEPTH_CLAMP_INFO_0_VN,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_ignore_offset_for_ranged_allocations",
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_VN,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_LABEL_CAT_VN,
-        XENIA_IGNORE_OFFSET_FOR_RANGED_ALLOCATIONS_INFO_0_VN,
-        NULL,
-        "Compatibility",
-        {
-            { "disabled", NULL },
-            { "enabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
     },
     {
         "xenia_break_on_unimplemented_instructions",
