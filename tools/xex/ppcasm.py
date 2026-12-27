@@ -89,6 +89,7 @@ class Assembler:
     def stw(self, rs, d, ra): self._dform(36, rs, ra, d)
     def stwu(self, rs, d, ra): self._dform(37, rs, ra, d)
     def stb(self, rs, d, ra): self._dform(38, rs, ra, d)
+    def lfs(self, frt, d, ra): self._dform(48, frt, ra, d)
 
     def cmpwi(self, ra, imm): self._dform(11, 0, ra, imm)
     def cmplwi(self, ra, imm): self._dform(10, 0, ra, imm, UNSIGNED)
@@ -124,6 +125,7 @@ class Assembler:
 
     def clrrwi(self, ra, rs, n): self.rlwinm(ra, rs, 0, 0, 31 - n)
 
+    def mftb(self, rt): self.word(0x7C0C42E6 | (rt << 21))
     def mtctr(self, rs): self.word(0x7C0903A6 | (rs << 21))
     def mflr(self, rt): self.word(0x7C0802A6 | (rt << 21))
     def mtlr(self, rs): self.word(0x7C0803A6 | (rs << 21))

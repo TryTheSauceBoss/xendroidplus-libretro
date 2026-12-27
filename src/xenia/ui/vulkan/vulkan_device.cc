@@ -192,7 +192,6 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
   bool ext_1_2_KHR_shader_float16_int8 = false;
   bool ext_1_1_KHR_maintenance1 = false;
   bool ext_1_2_KHR_shader_float_controls = false;
-  bool ext_EXT_fragment_shader_interlock = false;
   bool ext_1_3_EXT_shader_demote_to_helper_invocation = false;
   bool ext_1_3_KHR_dynamic_rendering = false;
   bool ext_EXT_non_seamless_cube_map = false;
@@ -204,6 +203,8 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
     // #15.
     XE_UI_VULKAN_LOCAL_PROMOTED_EXTENSION(KHR_sampler_mirror_clamp_to_edge, 1,
                                           2)
+    // #66.
+    XE_UI_VULKAN_STRUCT_EXTENSION(EXT_shader_subgroup_vote)
     // #70. Must be enabled for VK_KHR_sampler_ycbcr_conversion.
     XE_UI_VULKAN_LOCAL_PROMOTED_EXTENSION(KHR_maintenance1, 1, 1)
     // #141.
@@ -226,8 +227,6 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
       XE_UI_VULKAN_STRUCT_EXTENSION(EXT_depth_bias_control)
       // #456.
       XE_UI_VULKAN_STRUCT_EXTENSION(EXT_extended_dynamic_state3)
-      // #252.
-      XE_UI_VULKAN_LOCAL_EXTENSION(EXT_fragment_shader_interlock)
       // #55.
       XE_UI_VULKAN_LOCAL_PROMOTED_EXTENSION(KHR_dynamic_rendering, 1, 3)
       // #277.
@@ -394,10 +393,6 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
       properties_1_2_KHR_shader_float_controls = {
           VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES};
   VulkanFeatures<
-      VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT,
-      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT>
-      features_EXT_fragment_shader_interlock;
-  VulkanFeatures<
       VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT,
       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES_EXT>
       features_1_3_EXT_shader_demote_to_helper_invocation;
@@ -494,10 +489,6 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
     if (device->extensions_.ext_EXT_sample_locations) {
       properties_EXT_sample_locations.pNext = properties_2.pNext;
       properties_2.pNext = &properties_EXT_sample_locations;
-    }
-    if (ext_EXT_fragment_shader_interlock) {
-      features_EXT_fragment_shader_interlock.Link(supported_features_2,
-                                                  device_create_info);
     }
     if (ext_EXT_non_seamless_cube_map) {
       features_EXT_non_seamless_cube_map.Link(supported_features_2,
@@ -896,10 +887,12 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
   XE_UI_VULKAN_LIMIT(timestampPeriod)
   XE_UI_VULKAN_LIMIT(maxViewportDimensions[0])
   XE_UI_VULKAN_LIMIT(maxViewportDimensions[1])
+  XE_UI_VULKAN_LIMIT(viewportSubPixelBits)
   XE_UI_VULKAN_LIMIT(minUniformBufferOffsetAlignment)
   XE_UI_VULKAN_LIMIT(minStorageBufferOffsetAlignment)
   XE_UI_VULKAN_LIMIT(maxFramebufferWidth)
   XE_UI_VULKAN_LIMIT(maxFramebufferHeight)
+  XE_UI_VULKAN_LIMIT(maxColorAttachments)
   XE_UI_VULKAN_ENUM_LIMIT(framebufferColorSampleCounts, SampleCountFlags)
   XE_UI_VULKAN_ENUM_LIMIT(framebufferDepthSampleCounts, SampleCountFlags)
   XE_UI_VULKAN_ENUM_LIMIT(framebufferStencilSampleCounts, SampleCountFlags)
@@ -919,6 +912,7 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
     XE_UI_VULKAN_FEATURE(fullDrawIndexUint32)
     XE_UI_VULKAN_FEATURE(independentBlend)
     XE_UI_VULKAN_FEATURE(geometryShader)
+    XE_UI_VULKAN_FEATURE(dualSrcBlend)
     XE_UI_VULKAN_FEATURE(tessellationShader)
     XE_UI_VULKAN_FEATURE(sampleRateShading)
     XE_UI_VULKAN_FEATURE(depthClamp)
@@ -1033,15 +1027,6 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
         device->properties_.shaderRoundingModeRTZFloat32) {
       device->properties_.shaderRoundingModeRTZFloat32 = false;
       XELOGI("* Mali errata: no hardware round-toward-zero");
-    }
-  }
-
-  if (ext_EXT_fragment_shader_interlock) {
-    if (with_gpu_emulation) {
-      XE_UI_VULKAN_FEATURE_2(features_EXT_fragment_shader_interlock,
-                             fragmentShaderSampleInterlock)
-      XE_UI_VULKAN_FEATURE_2(features_EXT_fragment_shader_interlock,
-                             fragmentShaderPixelInterlock)
     }
   }
 

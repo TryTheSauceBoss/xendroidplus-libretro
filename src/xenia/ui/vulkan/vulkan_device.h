@@ -92,10 +92,12 @@ class VulkanDevice {
     // Nanoseconds per timestamp query tick; 0 if the device has no timestamps.
     float timestampPeriod = 0.0f;
     uint32_t maxViewportDimensions[2] = {4096, 4096};
+    uint32_t viewportSubPixelBits = 0;
     VkDeviceSize minUniformBufferOffsetAlignment = 256;
     VkDeviceSize minStorageBufferOffsetAlignment = 256;
     uint32_t maxFramebufferWidth = 4096;
     uint32_t maxFramebufferHeight = 4096;
+    uint32_t maxColorAttachments = 4;
     VkSampleCountFlags framebufferColorSampleCounts =
         VK_SAMPLE_COUNT_1_BIT | VK_SAMPLE_COUNT_4_BIT;
     VkSampleCountFlags framebufferDepthSampleCounts =
@@ -120,6 +122,7 @@ class VulkanDevice {
     bool fullDrawIndexUint32 = false;
     bool independentBlend = false;
     bool geometryShader = false;
+    bool dualSrcBlend = false;
     bool tessellationShader = false;
     bool sampleRateShading = false;
     bool depthClamp = false;
@@ -184,11 +187,6 @@ class VulkanDevice {
     bool shaderDenormFlushToZeroFloat32 = false;
     bool shaderRoundingModeRTEFloat32 = false;
     bool shaderRoundingModeRTZFloat32 = false;
-
-    // VK_EXT_fragment_shader_interlock (#252)
-
-    bool fragmentShaderSampleInterlock = false;
-    bool fragmentShaderPixelInterlock = false;
 
     // VK_EXT_sample_locations (#144)
 
@@ -266,6 +264,7 @@ class VulkanDevice {
   // `ext_major_minor_` prefix rather than `ext_`).
   struct Extensions {
     bool ext_KHR_swapchain = false;                     // #2
+    bool ext_EXT_shader_subgroup_vote = false;          // #66
     bool ext_1_1_KHR_dedicated_allocation = false;      // #128
     bool ext_EXT_shader_stencil_export = false;         // #141
     bool ext_EXT_sample_locations = false;              // #144

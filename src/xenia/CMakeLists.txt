@@ -31,8 +31,3 @@ add_subdirectory(patcher)
 add_subdirectory(ui)
 add_subdirectory(ui/vulkan)
 add_subdirectory(vfs)
-
-if(WIN32)
-  add_subdirectory(gpu/d3d12)
-  add_subdirectory(ui/d3d12)
-endif()

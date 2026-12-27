@@ -20,6 +20,7 @@
 #include "xenia/hid/input_system.h"
 #include "xenia/kernel/kernel_state.h"
 #include "xenia/kernel/util/crypto_utils.h"
+#include "xenia/kernel/xam/xam_live.h"
 #include "xenia/kernel/xam/xam_state.h"
 #include "xenia/kernel/xboxkrnl/xecrypt_sha.h"
 #include "xenia/vfs/devices/host_path_device.h"
@@ -322,13 +323,8 @@ std::vector<uint8_t> ProfileManager::GetAccountIcon(const uint64_t xuid) {
       XTileType::kPersonalGamerTileSmall, XTileType::kGamerTileSmall};
 
   if (const auto profile = GetProfile(xuid); profile) {
-    for (const XTileType tile_type : kIconTiles) {
-      const auto icon = profile->GetProfileIcon(tile_type);
-      if (!icon.empty()) {
-        return {icon.begin(), icon.end()};
-      }
-    }
-    return {};
+    const auto icon = profile->GetProfileIcon(XTileType::kPersonalGamerTile);
+    return {icon.begin(), icon.end()};
   }
 
   if (!accounts_.contains(xuid) || !MountProfile(xuid)) {
@@ -362,6 +358,10 @@ std::vector<uint8_t> ProfileManager::GetAccountIcon(const uint64_t xuid) {
   }
 
   DismountProfile(xuid);
+  if (icon_data.empty()) {
+    const auto icon = DefaultProfileIcon(false);
+    icon_data.assign(icon.begin(), icon.end());
+  }
   return icon_data;
 }
 
@@ -454,6 +454,7 @@ void ProfileManager::Login(const uint64_t xuid, const uint8_t user_index,
 void ProfileManager::NotifySignInChanged() {
   kernel_state_->BroadcastNotification(kXNotificationSystemSignInChanged,
                                        GetUsedUserSlots().to_ulong());
+  UpdateLiveConnection(kernel_state_);
   kernel_state_->emulator()->on_signin_changed();
 }
 
@@ -665,6 +666,9 @@ bool ProfileManager::CreateAccount(const uint64_t xuid,
 
   string_util::copy_and_swap_truncating(account.gamertag, gamertag_u16,
                                         xe::countof(account.gamertag));
+  // Live sessions need a Live profile, so new ones are.
+  account.ToggleLiveFlag(true);
+  SetLiveDefaults(&account);
 
   const bool result = WriteAccount(xuid, &account);
   DismountProfile(xuid);

@@ -31,13 +31,6 @@ DEFINE_bool(vulkan_sparse_shared_memory, true,
             "work.",
             "Vulkan");
 
-DEFINE_bool(vulkan_hoist_shmem_uploads, true,
-            "Record shared memory uploads of pages not invalidated since the "
-            "current submission opened at the start of the submission's "
-            "command buffer instead of ending the current render pass "
-            "(expensive on tile-based GPUs). From Xendroid+.",
-            "Vulkan");
-
 namespace xe {
 namespace gpu {
 namespace vulkan {
@@ -75,6 +68,9 @@ bool VulkanSharedMemory::Initialize() {
                   size_t(1) << page_size_log2()));
     return true;
   }
+
+  // Zero-copy has no uploads to order.
+  TrackSubmissionUsedPages();
 
   const VkBufferCreateFlags sparse_flags =
       VK_BUFFER_CREATE_SPARSE_BINDING_BIT |
@@ -447,7 +443,33 @@ void VulkanSharedMemory::CompletedSubmissionUpdated() {
   upload_buffer_pool_->Reclaim(command_processor_.GetCompletedSubmission());
 }
 
-void VulkanSharedMemory::EndSubmission() { upload_buffer_pool_->FlushWrites(); }
+void VulkanSharedMemory::EndSubmission() {
+  if (early_uploads_recorded_) {
+    early_uploads_recorded_ = false;
+    RecordEarlyUploadBarrier(Usage::kTransferDestination,
+                             submission_start_usage_);
+  }
+  submission_start_usage_ = last_usage_;
+  upload_buffer_pool_->FlushWrites();
+  ClearSubmissionUsedPages();
+}
+
+void VulkanSharedMemory::RecordEarlyUploadBarrier(Usage old_usage,
+                                                  Usage new_usage) {
+  VkPipelineStageFlags src_stage_mask, dst_stage_mask;
+  VkBufferMemoryBarrier barrier;
+  barrier.sType = VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER;
+  barrier.pNext = nullptr;
+  GetUsageMasks(old_usage, src_stage_mask, barrier.srcAccessMask);
+  GetUsageMasks(new_usage, dst_stage_mask, barrier.dstAccessMask);
+  barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+  barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+  barrier.buffer = buffer_;
+  barrier.offset = 0;
+  barrier.size = VK_WHOLE_SIZE;
+  command_processor_.early_upload_command_buffer().CmdVkPipelineBarrier(
+      src_stage_mask, dst_stage_mask, 0, 0, nullptr, 1, &barrier, 0, nullptr);
+}
 
 void VulkanSharedMemory::Use(Usage usage,
                              std::pair<uint32_t, uint32_t> written_range) {
@@ -731,6 +753,8 @@ bool VulkanSharedMemory::UploadRanges(
     uint32_t range_size = upload_page_ranges[i].second << page_size_log2();
     if (command_processor_.EnsureMemexportRangeInDeviceBuffer(
             range_base, range_size, true)) {
+      // Guest RAM the GPU copies from, which a trace records like any upload.
+      trace_writer_.WriteMemoryRead(range_base, range_size);
       MakeRangeValid(range_base, range_size, false);
       continue;
     }
@@ -739,21 +763,23 @@ bool VulkanSharedMemory::UploadRanges(
   if (cpu_upload_ranges_.empty()) {
     return true;
   }
+  // Ranges refreshed from memexport output were copied in order. What is left
+  // has to follow them.
+  const bool early = !upload_pages_used_in_submission() &&
+                     cpu_upload_ranges_.size() == num_upload_ranges;
   upload_page_ranges = cpu_upload_ranges_.data();
   num_upload_ranges = uint32_t(cpu_upload_ranges_.size());
 
   auto& range_front = upload_page_ranges[0];
   auto& range_back = upload_page_ranges[num_upload_ranges - 1];
 
-  // Copies of pages not invalidated while this submission was recording can't
-  // have been read by an already-recorded command, so they can execute at the
-  // head of the submission's command buffer without ending the current render
-  // pass, expensive on tile-based GPUs (from Xendroid+).
-  const bool hoist = cvars::vulkan_hoist_shmem_uploads &&
-                     !AnyPageInvalidatedSinceSubmissionOpen(upload_page_ranges,
-                                                            num_upload_ranges);
-
-  if (!hoist) {
+  if (early) {
+    if (!early_uploads_recorded_) {
+      early_uploads_recorded_ = true;
+      RecordEarlyUploadBarrier(submission_start_usage_,
+                               Usage::kTransferDestination);
+    }
+  } else {
     // upload_page_ranges are sorted, use them to determine the range for the
     // ordering barrier.
     Use(Usage::kTransferDestination,
@@ -776,20 +802,8 @@ bool VulkanSharedMemory::UploadRanges(
         total_upload_bytes / 1024, num_upload_ranges);
   }
   DeferredCommandBuffer& command_buffer =
-      hoist ? command_processor_.deferred_setup_command_buffer()
+      early ? command_processor_.early_upload_command_buffer()
             : command_processor_.deferred_command_buffer();
-  if (hoist && command_buffer.empty()) {
-    // Once per submission: order the head copies after shared memory writes
-    // of previous submissions.
-    VkMemoryBarrier barrier;
-    barrier.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    barrier.pNext = nullptr;
-    barrier.srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
-    barrier.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
-    command_buffer.CmdVkPipelineBarrier(VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
-                                        VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 1,
-                                        &barrier, 0, nullptr, 0, nullptr);
-  }
   uint64_t submission_current = command_processor_.GetCurrentSubmission();
   bool successful = true;
   upload_regions_.clear();
@@ -881,7 +895,7 @@ bool VulkanSharedMemory::UploadRanges(
                                    upload_regions_.data());
     upload_regions_.clear();
   }
-  if (!hoist) {
+  if (!early) {
     command_processor_.PopDebugMarker();
   }
   return successful;

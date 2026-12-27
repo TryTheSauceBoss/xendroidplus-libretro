@@ -9,13 +9,10 @@
 
 #include "xenia/gpu/shared_memory.h"
 
-#include <algorithm>
-
 #include "xenia/base/assert.h"
 #include "xenia/base/bit_range.h"
 #include "xenia/base/logging.h"
 #include "xenia/base/profiling.h"
-#include "xenia/gpu/gpu_flags.h"
 
 namespace xe {
 namespace gpu {
@@ -31,10 +28,9 @@ bool SharedMemory::InitializeCommon() {
       ((kBufferSize >> page_size_log2_) + 63) / 64;
   num_system_page_flags_ = static_cast<uint32_t>(num_system_page_flags_entries);
 
-  // Three flag arrays (valid, valid_and_gpu_written,
-  // invalidated_in_submission), 8 bytes per 64-page entry.
+  // Two flag arrays (valid, valid_and_gpu_written), 8 bytes per 64-page entry.
   uint64_t* system_page_flags_base = (uint64_t*)memory::AllocFixed(
-      nullptr, num_system_page_flags_ * 3 * sizeof(uint64_t),
+      nullptr, num_system_page_flags_ * 2 * sizeof(uint64_t),
       memory::AllocationType::kReserveCommit, memory::PageAccess::kReadWrite);
 
   if (!system_page_flags_base) {
@@ -45,14 +41,8 @@ bool SharedMemory::InitializeCommon() {
   system_page_flags_valid_ = system_page_flags_base;
   system_page_flags_valid_and_gpu_written_ =
       system_page_flags_base + num_system_page_flags_;
-  system_page_flags_invalidated_in_submission_ =
-      system_page_flags_base + 2 * num_system_page_flags_;
 
   memset(system_page_flags_valid_, 0, 8 * num_system_page_flags_entries);
-  // Nothing is valid yet, so nothing can be hoisted before the first
-  // submission opens.
-  memset(system_page_flags_invalidated_in_submission_, 0xFF,
-         8 * num_system_page_flags_entries);
   memset(system_page_flags_valid_and_gpu_written_, 0,
          8 * num_system_page_flags_entries);
 
@@ -110,7 +100,7 @@ void SharedMemory::ShutdownCommon() {
   host_gpu_memory_sparse_allocated_.shrink_to_fit();
   host_gpu_memory_sparse_granularity_log2_ = UINT32_MAX;
 
-  // One AllocFixed backs all flag arrays; valid_ is its base pointer.
+  // One AllocFixed backs both flag arrays; valid_ is its base pointer.
   if (system_page_flags_valid_) {
     memory::DeallocFixed(system_page_flags_valid_, 0,
                          memory::DeallocationType::kRelease);
@@ -118,7 +108,6 @@ void SharedMemory::ShutdownCommon() {
   }
 
   system_page_flags_valid_and_gpu_written_ = nullptr;
-  system_page_flags_invalidated_in_submission_ = nullptr;
   num_system_page_flags_ = 0;
 }
 
@@ -129,52 +118,15 @@ void SharedMemory::InvalidateAllPages() {
               num_system_page_flags_ * sizeof(uint64_t));
   std::memset(system_page_flags_valid_and_gpu_written_, 0,
               num_system_page_flags_ * sizeof(uint64_t));
-  std::memset(system_page_flags_invalidated_in_submission_, 0xFF,
-              num_system_page_flags_ * sizeof(uint64_t));
 
   // Mark all chunks dirty so the next copy refreshes everything.
   dirty_blocks_ = 0xFFFFFFFF;
   gpu_written_data_dirty_ = true;
 }
 
-void SharedMemory::OnGpuSubmissionOpened() {
-  if (!system_page_flags_invalidated_in_submission_) {
-    return;
-  }
-  auto global_lock = global_critical_region_.Acquire();
-  std::memset(system_page_flags_invalidated_in_submission_, 0,
-              num_system_page_flags_ * sizeof(uint64_t));
-}
-
-bool SharedMemory::AnyPageInvalidatedSinceSubmissionOpen(
-    const std::pair<uint32_t, uint32_t>* page_ranges, uint32_t count) const {
-  auto global_lock = global_critical_region_.Acquire();
-  for (uint32_t i = 0; i < count; ++i) {
-    if (!page_ranges[i].second) {
-      continue;
-    }
-    uint32_t page_first = page_ranges[i].first;
-    uint32_t page_last = page_first + page_ranges[i].second - 1;
-    uint32_t block_first = page_first >> 6;
-    uint32_t block_last = page_last >> 6;
-    for (uint32_t b = block_first; b <= block_last; ++b) {
-      uint64_t mask = UINT64_MAX;
-      if (b == block_first) {
-        mask &= ~((uint64_t(1) << (page_first & 63)) - 1);
-      }
-      if (b == block_last && (page_last & 63) != 63) {
-        mask &= (uint64_t(1) << ((page_last & 63) + 1)) - 1;
-      }
-      if (system_page_flags_invalidated_in_submission_[b] & mask) {
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
 void SharedMemory::ClearCache() {
   // Keeping GPU-written data, so "invalidated by GPU".
+  RecordGpuWrite(0, (kBufferSize - 1) >> page_size_log2_);
   FireWatches(0, (kBufferSize - 1) >> page_size_log2_, true);
   // No watches now, so no references to the pools accessible by guest threads -
   // safe not to enter the global critical region.
@@ -206,16 +158,10 @@ void SharedMemory::SetSystemPageBlocksValidWithGpuDataWritten() {
 
     // Past ~50% dirty the per-chunk bookkeeping costs more than a straight
     // copy.
-    // Valid pages the GPU didn't write become invalid here, which the
-    // submission's invalidation record has to get too.
     if (dirty_count == 0 || dirty_count > 16) {
-      for (uint32_t i = 0; i < num_system_page_flags_; ++i) {
-        const uint64_t gpu_written_block =
-            system_page_flags_valid_and_gpu_written_[i];
-        system_page_flags_invalidated_in_submission_[i] |=
-            system_page_flags_valid_[i] & ~gpu_written_block;
-        system_page_flags_valid_[i] = gpu_written_block;
-      }
+      std::memcpy(system_page_flags_valid_,
+                  system_page_flags_valid_and_gpu_written_,
+                  num_system_page_flags_ * sizeof(uint64_t));
     } else {
       while (dirty_mask) {
         uint32_t block_index;
@@ -224,13 +170,9 @@ void SharedMemory::SetSystemPageBlocksValidWithGpuDataWritten() {
 
         // Each chunk is 64 entries of 8 bytes.
         uint32_t entry_offset = block_index * 64;
-        for (uint32_t i = entry_offset; i < entry_offset + 64; ++i) {
-          const uint64_t gpu_written_block =
-              system_page_flags_valid_and_gpu_written_[i];
-          system_page_flags_invalidated_in_submission_[i] |=
-              system_page_flags_valid_[i] & ~gpu_written_block;
-          system_page_flags_valid_[i] = gpu_written_block;
-        }
+        std::memcpy(&system_page_flags_valid_[entry_offset],
+                    &system_page_flags_valid_and_gpu_written_[entry_offset],
+                    64 * sizeof(uint64_t));
       }
     }
   }
@@ -392,6 +334,12 @@ void SharedMemory::RangeWrittenByGpu(uint32_t start, uint32_t length,
   uint32_t page_first = start >> page_size_log2_;
   uint32_t page_last = end >> page_size_log2_;
 
+  if (!submission_used_pages_.empty()) {
+    MarkSubmissionPagesUsed(page_first, page_last);
+  }
+
+  RecordGpuWrite(page_first, page_last);
+
   // Trigger modification callbacks so, for instance, resolved data is loaded to
   // the texture.
   FireWatches(page_first, page_last, true);
@@ -528,6 +476,9 @@ bool SharedMemory::RequestRange(uint32_t start, uint32_t length) {
     }
     if (all_valid) {
       // All pages already valid, nothing to upload
+      if (!submission_used_pages_.empty()) {
+        MarkSubmissionPagesUsed(page_first, page_last);
+      }
       return true;
     }
   }
@@ -549,11 +500,67 @@ bool SharedMemory::RequestRange(uint32_t start, uint32_t length) {
     uploads[current_upload_range++] =
         (std::make_pair(range_start, page_last + 1 - range_start));
   }
+  if (!submission_used_pages_.empty()) {
+    upload_pages_used_in_submission_ = false;
+    for (unsigned int i = 0; i < current_upload_range; ++i) {
+      if (AnySubmissionPageUsed(uploads[i].first,
+                                uploads[i].first + uploads[i].second - 1)) {
+        upload_pages_used_in_submission_ = true;
+        break;
+      }
+    }
+    MarkSubmissionPagesUsed(page_first, page_last);
+  }
   if (!current_upload_range) {
     return true;
   }
 
   return UploadRanges(uploads, current_upload_range);
+}
+
+void SharedMemory::TrackSubmissionUsedPages() {
+  submission_used_pages_.assign(((kBufferSize >> page_size_log2_) + 63) / 64,
+                                0);
+}
+
+void SharedMemory::ClearSubmissionUsedPages() {
+  std::fill(submission_used_pages_.begin(), submission_used_pages_.end(),
+            uint64_t(0));
+}
+
+bool SharedMemory::AnySubmissionPageUsed(uint32_t page_first,
+                                         uint32_t page_last) const {
+  uint32_t block_first = page_first >> 6;
+  uint32_t block_last = page_last >> 6;
+  for (uint32_t i = block_first; i <= block_last; ++i) {
+    uint64_t mask = UINT64_MAX;
+    if (i == block_first) {
+      mask &= ~((uint64_t(1) << (page_first & 63)) - 1);
+    }
+    if (i == block_last && (page_last & 63) != 63) {
+      mask &= (uint64_t(1) << ((page_last & 63) + 1)) - 1;
+    }
+    if (submission_used_pages_[i] & mask) {
+      return true;
+    }
+  }
+  return false;
+}
+
+void SharedMemory::MarkSubmissionPagesUsed(uint32_t page_first,
+                                           uint32_t page_last) {
+  uint32_t block_first = page_first >> 6;
+  uint32_t block_last = page_last >> 6;
+  for (uint32_t i = block_first; i <= block_last; ++i) {
+    uint64_t mask = UINT64_MAX;
+    if (i == block_first) {
+      mask &= ~((uint64_t(1) << (page_first & 63)) - 1);
+    }
+    if (i == block_last && (page_last & 63) != 63) {
+      mask &= (uint64_t(1) << ((page_last & 63) + 1)) - 1;
+    }
+    submission_used_pages_[i] |= mask;
+  }
 }
 
 bool SharedMemory::IsRangeValid(uint32_t start, uint32_t length) const {
@@ -582,6 +589,54 @@ bool SharedMemory::IsRangeValid(uint32_t start, uint32_t length) const {
     }
   }
   return true;
+}
+
+bool SharedMemory::IsRangeGpuWritten(uint32_t start, uint32_t length) const {
+  if (!length || start >= kBufferSize) {
+    return false;
+  }
+  length = std::min(length, kBufferSize - start);
+
+  const uint32_t page_first = start >> page_size_log2_;
+  const uint32_t page_last = (start + length - 1) >> page_size_log2_;
+  const uint32_t block_first = page_first >> 6;
+  const uint32_t block_last = page_last >> 6;
+
+  for (uint32_t i = block_first; i <= block_last; ++i) {
+    uint64_t mask = UINT64_MAX;
+    if (i == block_first) {
+      mask &= ~((uint64_t(1) << (page_first & 63)) - 1);
+    }
+    if (i == block_last && (page_last & 63) != 63) {
+      mask &= (uint64_t(1) << ((page_last & 63) + 1)) - 1;
+    }
+    if (system_page_flags_valid_and_gpu_written_[i] & mask) {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool SharedMemory::WasRangeWrittenByGpuSince(uint64_t write_count,
+                                             uint32_t start,
+                                             uint32_t length) const {
+  if (!length || start >= kBufferSize) {
+    return false;
+  }
+  if (gpu_write_count_ - write_count > kGpuWriteHistorySize) {
+    return true;
+  }
+  length = std::min(length, kBufferSize - start);
+  const uint32_t page_first = start >> page_size_log2_;
+  const uint32_t page_last = (start + length - 1) >> page_size_log2_;
+  for (uint64_t i = write_count; i < gpu_write_count_; ++i) {
+    const std::pair<uint32_t, uint32_t>& pages =
+        gpu_write_history_[i % kGpuWriteHistorySize];
+    if (page_first <= pages.second && page_last >= pages.first) {
+      return true;
+    }
+  }
+  return false;
 }
 
 template <typename T>
@@ -680,7 +735,8 @@ std::pair<uint32_t, uint32_t> SharedMemory::MemoryInvalidationCallbackThunk(
 }
 
 std::pair<uint32_t, uint32_t> SharedMemory::MemoryInvalidationCallback(
-    uint32_t physical_address_start, uint32_t length, bool exact_range) {
+    uint32_t physical_address_start, uint32_t length,
+    [[maybe_unused]] bool exact_range) {
   if (length == 0 || physical_address_start >= kBufferSize) {
     return std::make_pair(uint32_t(0), UINT32_MAX);
   }
@@ -694,60 +750,6 @@ std::pair<uint32_t, uint32_t> SharedMemory::MemoryInvalidationCallback(
 
   auto global_lock = global_critical_region_.Acquire();
 
-  if (!exact_range) {
-    // Check if a somewhat wider range (up to 256 KB with 4 KB pages) can be
-    // invalidated - if no GPU-written data nearby that was not intended to be
-    // invalidated since it's not in sync with CPU memory and can't be
-    // reuploaded. It's a lot cheaper to upload some excess data than to catch
-    // access violations - with 4 KB callbacks, 58410824 (being a
-    // software-rendered game) runs at 4 FPS on Intel Core i7-3770, with 64 KB,
-    // the CPU game code takes 3 ms to run per frame, but with 256 KB, it's
-    // 0.7 ms.
-    // shm_coalesce_writewatch_pages (from Xendroid+): an aligned 64 KB block
-    // instead, so a guest write to a watched page makes less excess data be
-    // uploaded again.
-    if (cvars::shm_coalesce_writewatch_pages) {
-      const uint32_t subblock_pages = std::clamp<uint32_t>(
-          uint32_t(64 * 1024) >> page_size_log2_, 1u, 64u);
-      const uint32_t subblock_mask = subblock_pages - 1;
-      const uint32_t offset_in_subblock = page_first & subblock_mask;
-      if (offset_in_subblock != 0) {
-        const uint32_t subblock_base_in_word =
-            (page_first & 63) & ~subblock_mask;
-        const uint64_t gpu_written_before =
-            (system_page_flags_valid_and_gpu_written_[block_first] >>
-             subblock_base_in_word) &
-            ((uint64_t(1) << offset_in_subblock) - 1);
-        page_first = (page_first & ~uint32_t(63)) + subblock_base_in_word +
-                     (64 - xe::lzcnt(gpu_written_before));
-      }
-      const uint32_t offset_last = page_last & subblock_mask;
-      if (offset_last != subblock_mask) {
-        const uint32_t rem = subblock_mask - offset_last;
-        uint64_t gpu_written_after =
-            system_page_flags_valid_and_gpu_written_[block_last] >>
-            ((page_last & 63) + 1);
-        gpu_written_after |= uint64_t(1) << rem;
-        page_last += uint32_t(xe::tzcnt(gpu_written_after));
-      }
-    } else {
-      if (page_first & 63) {
-        uint64_t gpu_written_start =
-            system_page_flags_valid_and_gpu_written_[block_first];
-        gpu_written_start &= (uint64_t(1) << (page_first & 63)) - 1;
-        page_first =
-            (page_first & ~uint32_t(63)) + (64 - xe::lzcnt(gpu_written_start));
-      }
-      if ((page_last & 63) != 63) {
-        uint64_t gpu_written_end =
-            system_page_flags_valid_and_gpu_written_[block_last];
-        gpu_written_end &= ~((uint64_t(1) << ((page_last & 63) + 1)) - 1);
-        page_last = (page_last & ~uint32_t(63)) +
-                    (std::max(xe::tzcnt(gpu_written_end), uint8_t(1)) - 1);
-      }
-    }
-  }
-
   uint32_t dirty_blocks_mask = 0;
   for (uint32_t i = block_first; i <= block_last; ++i) {
     uint64_t invalidate_bits = UINT64_MAX;
@@ -759,7 +761,6 @@ std::pair<uint32_t, uint32_t> SharedMemory::MemoryInvalidationCallback(
     }
     system_page_flags_valid_[i] &= ~invalidate_bits;
     system_page_flags_valid_and_gpu_written_[i] &= ~invalidate_bits;
-    system_page_flags_invalidated_in_submission_[i] |= invalidate_bits;
     // Track which chunks changed for partial copying.
     dirty_blocks_mask |= (1u << (i >> 6));
   }
@@ -794,7 +795,6 @@ void SharedMemory::PrepareForTraceDownload() {
 
     // Fire watches on the invalidated pages.
     uint64_t fire_watches_block = previously_valid_block & ~gpu_written_block;
-    system_page_flags_invalidated_in_submission_[i] |= fire_watches_block;
     uint64_t fire_watches_break_block = ~fire_watches_block;
     while (true) {
       uint32_t fire_watches_block_page;

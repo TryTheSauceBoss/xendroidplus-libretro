@@ -109,3 +109,10 @@ src/xenia/ui/system_files_installer_wx.cc
 src/xenia/ui/system_files_installer_wx.h
 assets/xdb
 tools/xdb-index.py
+.github/apt-keys
+.github/scripts
+.github/workflows/relays.yml
+.github/workflows/retry.yml
+.github/workflows/sessions-page.yml
+src/xenia/ui/app_update_wx.cc
+src/xenia/ui/app_update_wx.h

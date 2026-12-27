@@ -51,10 +51,6 @@ extern "C" {
 #define CATEGORY_COMPATIBILITY_INFO_0_AR NULL
 #define CATEGORY_PATCHES_LABEL_AR NULL
 #define CATEGORY_PATCHES_INFO_0_AR NULL
-#define XENIA_GRAPHICS_API_LABEL_AR NULL
-#define XENIA_GRAPHICS_API_INFO_0_AR NULL
-#define OPTION_VAL_VULKAN_AR NULL
-#define OPTION_VAL_D3D12_AR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_AR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_AR NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_AR NULL
@@ -310,22 +306,6 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_AR,
-        XENIA_GRAPHICS_API_LABEL_AR,
-        XENIA_GRAPHICS_API_INFO_0_AR,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_AR },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_AR },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_AR,
@@ -1087,10 +1067,6 @@ struct retro_core_options_v2 options_ar = {
 #define CATEGORY_COMPATIBILITY_INFO_0_AST NULL
 #define CATEGORY_PATCHES_LABEL_AST NULL
 #define CATEGORY_PATCHES_INFO_0_AST NULL
-#define XENIA_GRAPHICS_API_LABEL_AST NULL
-#define XENIA_GRAPHICS_API_INFO_0_AST NULL
-#define OPTION_VAL_VULKAN_AST NULL
-#define OPTION_VAL_D3D12_AST NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_AST NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_AST NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_AST NULL
@@ -1346,22 +1322,6 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_AST,
-        XENIA_GRAPHICS_API_LABEL_AST,
-        XENIA_GRAPHICS_API_INFO_0_AST,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_AST },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_AST },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_AST,
@@ -2123,10 +2083,6 @@ struct retro_core_options_v2 options_ast = {
 #define CATEGORY_COMPATIBILITY_INFO_0_BE NULL
 #define CATEGORY_PATCHES_LABEL_BE NULL
 #define CATEGORY_PATCHES_INFO_0_BE NULL
-#define XENIA_GRAPHICS_API_LABEL_BE NULL
-#define XENIA_GRAPHICS_API_INFO_0_BE NULL
-#define OPTION_VAL_VULKAN_BE NULL
-#define OPTION_VAL_D3D12_BE NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_BE NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_BE NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_BE NULL
@@ -2382,22 +2338,6 @@ struct retro_core_option_v2_definition option_defs_be[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_BE,
-        XENIA_GRAPHICS_API_LABEL_BE,
-        XENIA_GRAPHICS_API_INFO_0_BE,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_BE },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_BE },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_BE,
@@ -3159,10 +3099,6 @@ struct retro_core_options_v2 options_be = {
 #define CATEGORY_COMPATIBILITY_INFO_0_BG NULL
 #define CATEGORY_PATCHES_LABEL_BG NULL
 #define CATEGORY_PATCHES_INFO_0_BG NULL
-#define XENIA_GRAPHICS_API_LABEL_BG NULL
-#define XENIA_GRAPHICS_API_INFO_0_BG NULL
-#define OPTION_VAL_VULKAN_BG NULL
-#define OPTION_VAL_D3D12_BG NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_BG NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_BG NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_BG NULL
@@ -3418,22 +3354,6 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_BG,
-        XENIA_GRAPHICS_API_LABEL_BG,
-        XENIA_GRAPHICS_API_INFO_0_BG,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_BG },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_BG },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_BG,
@@ -4195,10 +4115,6 @@ struct retro_core_options_v2 options_bg = {
 #define CATEGORY_COMPATIBILITY_INFO_0_CA "Correccions per cada joc, memòria, memòria cau/espai temporal. "
 #define CATEGORY_PATCHES_LABEL_CA "Administrador de correccions"
 #define CATEGORY_PATCHES_INFO_0_CA "Els pedassos per al joc, provinents de «Xenia Edge's game-patches», per a aquesta versió en concret. Els canvis s'aplicaran en la propera execució."
-#define XENIA_GRAPHICS_API_LABEL_CA "API de gràfics (Cal reiniciar)"
-#define XENIA_GRAPHICS_API_INFO_0_CA "El *backend* de GPU de Xenia emula la GPU de l'Xbox 360, i el nucli sol·licita el context corresponent a RetroArch; RetroArch canvia el seu controlador de vídeo per adaptar-s'hi, sempre que sigui possible (Configuració > Vídeo > Sortida). Aquest canvi s'aplica quan es torna a carregar el contingut."
-#define OPTION_VAL_VULKAN_CA NULL
-#define OPTION_VAL_D3D12_CA NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CA "Ruta de destinació del renderitzat (Cal reiniciar)"
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_CA "RT Path (Cal reiniciar)"
 #define XENIA_RENDER_TARGET_PATH_INFO_0_CA "Seleccioneu el mode d'emulació de destinacions de renderització.\nRendiment: destinacions de renderització de l'amfitrió amb mescla de funció fixa.\nPrecisió: bloqueig de *pixel shaders* / vistes ordenades pel rasteritzador."
@@ -4454,22 +4370,6 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_CA,
-        XENIA_GRAPHICS_API_LABEL_CA,
-        XENIA_GRAPHICS_API_INFO_0_CA,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_CA },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_CA },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_CA,
@@ -5231,10 +5131,6 @@ struct retro_core_options_v2 options_ca = {
 #define CATEGORY_COMPATIBILITY_INFO_0_CHS "针对特定游戏的 Hack 修复、内存及缓存/暂存挂载。"
 #define CATEGORY_PATCHES_LABEL_CHS "补丁管理器"
 #define CATEGORY_PATCHES_INFO_0_CHS "来自 Xenia Edge 数据库的该版本游戏专用补丁。修改将在下次启动时生效。"
-#define XENIA_GRAPHICS_API_LABEL_CHS "图形 API (需重启)"
-#define XENIA_GRAPHICS_API_INFO_0_CHS "Xenia 用于模拟 Xbox 360 GPU 的图形后端，以及核心向 RetroArch 请求的渲染上下文：在允许的情况下，RetroArch 会自动切换视频驱动以匹配此设置（设置 > 视频 > 输出）。重新加载游戏内容时生效。"
-#define OPTION_VAL_VULKAN_CHS NULL
-#define OPTION_VAL_D3D12_CHS NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CHS "渲染目标路径 (需重启)"
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_CHS "渲染目标路径 (需重启)"
 #define XENIA_RENDER_TARGET_PATH_INFO_0_CHS "选择渲染目标模拟模式。\n性能：使用带有固定功能混合的宿主渲染目标。\n精确：使用像素着色器互锁 / 光栅化器顺序视图 (ROV)。"
@@ -5490,22 +5386,6 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_CHS,
-        XENIA_GRAPHICS_API_LABEL_CHS,
-        XENIA_GRAPHICS_API_INFO_0_CHS,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_CHS },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_CHS },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_CHS,
@@ -6267,10 +6147,6 @@ struct retro_core_options_v2 options_chs = {
 #define CATEGORY_COMPATIBILITY_INFO_0_CHT NULL
 #define CATEGORY_PATCHES_LABEL_CHT NULL
 #define CATEGORY_PATCHES_INFO_0_CHT NULL
-#define XENIA_GRAPHICS_API_LABEL_CHT NULL
-#define XENIA_GRAPHICS_API_INFO_0_CHT NULL
-#define OPTION_VAL_VULKAN_CHT NULL
-#define OPTION_VAL_D3D12_CHT NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CHT NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_CHT NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_CHT NULL
@@ -6526,22 +6402,6 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_CHT,
-        XENIA_GRAPHICS_API_LABEL_CHT,
-        XENIA_GRAPHICS_API_INFO_0_CHT,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_CHT },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_CHT },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_CHT,
@@ -7303,10 +7163,6 @@ struct retro_core_options_v2 options_cht = {
 #define CATEGORY_COMPATIBILITY_INFO_0_CS NULL
 #define CATEGORY_PATCHES_LABEL_CS NULL
 #define CATEGORY_PATCHES_INFO_0_CS NULL
-#define XENIA_GRAPHICS_API_LABEL_CS NULL
-#define XENIA_GRAPHICS_API_INFO_0_CS NULL
-#define OPTION_VAL_VULKAN_CS NULL
-#define OPTION_VAL_D3D12_CS NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CS NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_CS NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_CS NULL
@@ -7562,22 +7418,6 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_CS,
-        XENIA_GRAPHICS_API_LABEL_CS,
-        XENIA_GRAPHICS_API_INFO_0_CS,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_CS },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_CS },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_CS,
@@ -8339,10 +8179,6 @@ struct retro_core_options_v2 options_cs = {
 #define CATEGORY_COMPATIBILITY_INFO_0_CY NULL
 #define CATEGORY_PATCHES_LABEL_CY NULL
 #define CATEGORY_PATCHES_INFO_0_CY NULL
-#define XENIA_GRAPHICS_API_LABEL_CY NULL
-#define XENIA_GRAPHICS_API_INFO_0_CY NULL
-#define OPTION_VAL_VULKAN_CY NULL
-#define OPTION_VAL_D3D12_CY NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CY NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_CY NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_CY NULL
@@ -8598,22 +8434,6 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_CY,
-        XENIA_GRAPHICS_API_LABEL_CY,
-        XENIA_GRAPHICS_API_INFO_0_CY,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_CY },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_CY },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_CY,
@@ -9375,10 +9195,6 @@ struct retro_core_options_v2 options_cy = {
 #define CATEGORY_COMPATIBILITY_INFO_0_DA NULL
 #define CATEGORY_PATCHES_LABEL_DA NULL
 #define CATEGORY_PATCHES_INFO_0_DA NULL
-#define XENIA_GRAPHICS_API_LABEL_DA NULL
-#define XENIA_GRAPHICS_API_INFO_0_DA NULL
-#define OPTION_VAL_VULKAN_DA NULL
-#define OPTION_VAL_D3D12_DA NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_DA NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_DA NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_DA NULL
@@ -9634,22 +9450,6 @@ struct retro_core_option_v2_definition option_defs_da[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_DA,
-        XENIA_GRAPHICS_API_LABEL_DA,
-        XENIA_GRAPHICS_API_INFO_0_DA,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_DA },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_DA },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_DA,
@@ -10411,10 +10211,6 @@ struct retro_core_options_v2 options_da = {
 #define CATEGORY_COMPATIBILITY_INFO_0_DE "Spielbezogene Hacks, Speicher, Cache-/Scratch-Mounts."
 #define CATEGORY_PATCHES_LABEL_DE "Patch-Verwaltung"
 #define CATEGORY_PATCHES_INFO_0_DE "Patches für diese Spielversion aus Xenia Edges Game-Patches. Änderungen werden beim nächsten Start übernommen."
-#define XENIA_GRAPHICS_API_LABEL_DE "Grafik-API (Neustart)"
-#define XENIA_GRAPHICS_API_INFO_0_DE "GPU-Backend, mit dem Xenia die Xbox-360-GPU emuliert, und Kontext, den der Core bei RetroArch anfordert: RetroArch passt den Videotreiber entsprechend an, sofern dies zulässig ist (Einstellungen > Video > Ausgabe). Wird beim erneuten Laden des Inhalts wirksam."
-#define OPTION_VAL_VULKAN_DE NULL
-#define OPTION_VAL_D3D12_DE NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_DE "Renderzielpfad (Neustart)"
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_DE "RT-Pfad (Neustart)"
 #define XENIA_RENDER_TARGET_PATH_INFO_0_DE "Renderziel-Emulationsmodus auswählen.\nLeistung: Host-Renderziele mit Fixed-Function-Blending.\nGenauigkeit: Synchronisierung im Pixelshader / geordnete Rasterizeransichten."
@@ -10670,22 +10466,6 @@ struct retro_core_option_v2_definition option_defs_de[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_DE,
-        XENIA_GRAPHICS_API_LABEL_DE,
-        XENIA_GRAPHICS_API_INFO_0_DE,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_DE },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_DE },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_DE,
@@ -11447,10 +11227,6 @@ struct retro_core_options_v2 options_de = {
 #define CATEGORY_COMPATIBILITY_INFO_0_EL NULL
 #define CATEGORY_PATCHES_LABEL_EL NULL
 #define CATEGORY_PATCHES_INFO_0_EL NULL
-#define XENIA_GRAPHICS_API_LABEL_EL NULL
-#define XENIA_GRAPHICS_API_INFO_0_EL NULL
-#define OPTION_VAL_VULKAN_EL NULL
-#define OPTION_VAL_D3D12_EL NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_EL NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_EL NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_EL NULL
@@ -11706,22 +11482,6 @@ struct retro_core_option_v2_definition option_defs_el[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_EL,
-        XENIA_GRAPHICS_API_LABEL_EL,
-        XENIA_GRAPHICS_API_INFO_0_EL,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_EL },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_EL },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_EL,
@@ -12483,10 +12243,6 @@ struct retro_core_options_v2 options_el = {
 #define CATEGORY_COMPATIBILITY_INFO_0_EN NULL
 #define CATEGORY_PATCHES_LABEL_EN NULL
 #define CATEGORY_PATCHES_INFO_0_EN NULL
-#define XENIA_GRAPHICS_API_LABEL_EN NULL
-#define XENIA_GRAPHICS_API_INFO_0_EN NULL
-#define OPTION_VAL_VULKAN_EN NULL
-#define OPTION_VAL_D3D12_EN NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_EN NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_EN NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_EN NULL
@@ -12742,22 +12498,6 @@ struct retro_core_option_v2_definition option_defs_en[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_EN,
-        XENIA_GRAPHICS_API_LABEL_EN,
-        XENIA_GRAPHICS_API_INFO_0_EN,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_EN },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_EN },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_EN,
@@ -13519,10 +13259,6 @@ struct retro_core_options_v2 options_en = {
 #define CATEGORY_COMPATIBILITY_INFO_0_EO NULL
 #define CATEGORY_PATCHES_LABEL_EO NULL
 #define CATEGORY_PATCHES_INFO_0_EO NULL
-#define XENIA_GRAPHICS_API_LABEL_EO NULL
-#define XENIA_GRAPHICS_API_INFO_0_EO NULL
-#define OPTION_VAL_VULKAN_EO NULL
-#define OPTION_VAL_D3D12_EO NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_EO NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_EO NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_EO NULL
@@ -13778,22 +13514,6 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_EO,
-        XENIA_GRAPHICS_API_LABEL_EO,
-        XENIA_GRAPHICS_API_INFO_0_EO,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_EO },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_EO },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_EO,
@@ -14555,10 +14275,6 @@ struct retro_core_options_v2 options_eo = {
 #define CATEGORY_COMPATIBILITY_INFO_0_ES "Hacks para juegos, memoria, montado de caché y \"scratch\"."
 #define CATEGORY_PATCHES_LABEL_ES "Administrador de parches"
 #define CATEGORY_PATCHES_INFO_0_ES "Los parches para juegos tomados de Xenia Edge para esta versión concreta. Los cambios se aplicarán en el siguiente arranque."
-#define XENIA_GRAPHICS_API_LABEL_ES "API de gráficos (es necesario reiniciar)"
-#define XENIA_GRAPHICS_API_INFO_0_ES "Selecciona el back-end de la GPU con el que Xenia emulará la GPU de Xbox 360 y el contexto que solicitará el núcleo a RetroArch: este último cambiará su controlador de vídeo al seleccionado aquí si se le permite (Ajustes > Vídeo > Salida). Los cambios se aplicarán al volver a cargar un contenido."
-#define OPTION_VAL_VULKAN_ES NULL
-#define OPTION_VAL_D3D12_ES NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_ES "Ruta de objetivo de renderizado (RT, es necesario reiniciar)"
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_ES "Ruta de RT (es necesario reiniciar)"
 #define XENIA_RENDER_TARGET_PATH_INFO_0_ES "Selecciona el modo de emulación de los objetivos de renderizado.\nRendimiento: aloja los objetivos de renderizado usando mezclas de funciones fijas.\nPrecisión: conexión de pixel shaders y vistas ordenadas según rasterizador."
@@ -14814,22 +14530,6 @@ struct retro_core_option_v2_definition option_defs_es[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_ES,
-        XENIA_GRAPHICS_API_LABEL_ES,
-        XENIA_GRAPHICS_API_INFO_0_ES,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_ES },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_ES },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_ES,
@@ -15591,10 +15291,6 @@ struct retro_core_options_v2 options_es = {
 #define CATEGORY_COMPATIBILITY_INFO_0_FA NULL
 #define CATEGORY_PATCHES_LABEL_FA NULL
 #define CATEGORY_PATCHES_INFO_0_FA NULL
-#define XENIA_GRAPHICS_API_LABEL_FA NULL
-#define XENIA_GRAPHICS_API_INFO_0_FA NULL
-#define OPTION_VAL_VULKAN_FA NULL
-#define OPTION_VAL_D3D12_FA NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_FA NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_FA NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_FA NULL
@@ -15850,22 +15546,6 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_FA,
-        XENIA_GRAPHICS_API_LABEL_FA,
-        XENIA_GRAPHICS_API_INFO_0_FA,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_FA },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_FA },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_FA,
@@ -16627,10 +16307,6 @@ struct retro_core_options_v2 options_fa = {
 #define CATEGORY_COMPATIBILITY_INFO_0_FI NULL
 #define CATEGORY_PATCHES_LABEL_FI NULL
 #define CATEGORY_PATCHES_INFO_0_FI NULL
-#define XENIA_GRAPHICS_API_LABEL_FI NULL
-#define XENIA_GRAPHICS_API_INFO_0_FI NULL
-#define OPTION_VAL_VULKAN_FI NULL
-#define OPTION_VAL_D3D12_FI NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_FI NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_FI NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_FI NULL
@@ -16886,22 +16562,6 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_FI,
-        XENIA_GRAPHICS_API_LABEL_FI,
-        XENIA_GRAPHICS_API_INFO_0_FI,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_FI },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_FI },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_FI,
@@ -17663,10 +17323,6 @@ struct retro_core_options_v2 options_fi = {
 #define CATEGORY_COMPATIBILITY_INFO_0_FR "Hacks de jeux, mémoire, points de montage pour cache/fichiers temporaires."
 #define CATEGORY_PATCHES_LABEL_FR "Gestionnaire de correctifs"
 #define CATEGORY_PATCHES_INFO_0_FR "Les correctifs issus de Xenia Edge's game-patches pour cette version du jeu. La modification prend effet au prochain lancement."
-#define XENIA_GRAPHICS_API_LABEL_FR "API graphique (redémarrage)"
-#define XENIA_GRAPHICS_API_INFO_0_FR "Le moteur de rendu processeur graphique utilisé par Xenia pour émuler le processeur graphique de la Xbox 360, ainsi que le contexte que le cœur réclame à RetroArch : RetroArch adapte son pilote vidéo en conséquence lorsque cela est possible (Réglages > Vidéo > Sortie). Ce changement s'applique lors du rechargement du contenu."
-#define OPTION_VAL_VULKAN_FR NULL
-#define OPTION_VAL_D3D12_FR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_FR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_FR NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_FR "Sélectionner le mode d'émulation de la cible de rendu.\nPerformances : cibles de rendu de l'hôte avec fusion à fonction fixe.\nPrécision : verrouillage de nuanceur de pixels / vues ordonnées par le rastériseur."
@@ -17922,22 +17578,6 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_FR,
-        XENIA_GRAPHICS_API_LABEL_FR,
-        XENIA_GRAPHICS_API_INFO_0_FR,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_FR },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_FR },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_FR,
@@ -18699,10 +18339,6 @@ struct retro_core_options_v2 options_fr = {
 #define CATEGORY_COMPATIBILITY_INFO_0_GA "Hacks in aghaidh an chluiche, cuimhne, agus pointí gléasta taisce nó cuimhne shealadaí."
 #define CATEGORY_PATCHES_LABEL_GA "Bainisteoir Paistí"
 #define CATEGORY_PATCHES_INFO_0_GA "Is iad seo paistí an chluiche ó bhailiúchán Xenia Edge, don leagan seo den chluiche. Cuirfear an t-athrú i bhfeidhm an chéad uair eile a sheoltar an cluiche."
-#define XENIA_GRAPHICS_API_LABEL_GA "API Grafaice (Atosaigh)"
-#define XENIA_GRAPHICS_API_INFO_0_GA "Seo an cúlsraith GPU a úsáideann Xenia chun GPU an Xbox 360 a aithris, agus an comhthéacs a iarrann an croíleacán ar RetroArch: athraíonn RetroArch a thiománaí físe chun teacht leis sin nuair a cheadaítear é (Socruithe > Físeán > Aschur). Cuirtear i bhfeidhm é nuair a luchtófar an t-ábhar arís."
-#define OPTION_VAL_VULKAN_GA NULL
-#define OPTION_VAL_D3D12_GA NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_GA "Conair Sprioc-rindreála (Atosaigh)"
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_GA "Conair Athshocraithe (Athshocrú)"
 #define XENIA_RENDER_TARGET_PATH_INFO_0_GA "Roghnaigh mód insamhalta na sprice rindreála.\nFeidhmíocht: spriocanna rindreála óstacha le cumasc feidhme seasta.\nCruinneas: glasáil idir scáthóirí picteilíní / radhairc ordaithe ag an rasteraitheoir."
@@ -18958,22 +18594,6 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_GA,
-        XENIA_GRAPHICS_API_LABEL_GA,
-        XENIA_GRAPHICS_API_INFO_0_GA,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_GA },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_GA },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_GA,
@@ -19735,10 +19355,6 @@ struct retro_core_options_v2 options_ga = {
 #define CATEGORY_COMPATIBILITY_INFO_0_GL NULL
 #define CATEGORY_PATCHES_LABEL_GL NULL
 #define CATEGORY_PATCHES_INFO_0_GL NULL
-#define XENIA_GRAPHICS_API_LABEL_GL NULL
-#define XENIA_GRAPHICS_API_INFO_0_GL NULL
-#define OPTION_VAL_VULKAN_GL NULL
-#define OPTION_VAL_D3D12_GL NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_GL NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_GL NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_GL NULL
@@ -19994,22 +19610,6 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_GL,
-        XENIA_GRAPHICS_API_LABEL_GL,
-        XENIA_GRAPHICS_API_INFO_0_GL,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_GL },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_GL },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_GL,
@@ -20771,10 +20371,6 @@ struct retro_core_options_v2 options_gl = {
 #define CATEGORY_COMPATIBILITY_INFO_0_HE NULL
 #define CATEGORY_PATCHES_LABEL_HE NULL
 #define CATEGORY_PATCHES_INFO_0_HE NULL
-#define XENIA_GRAPHICS_API_LABEL_HE NULL
-#define XENIA_GRAPHICS_API_INFO_0_HE NULL
-#define OPTION_VAL_VULKAN_HE NULL
-#define OPTION_VAL_D3D12_HE NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_HE NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_HE NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_HE NULL
@@ -21030,22 +20626,6 @@ struct retro_core_option_v2_definition option_defs_he[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_HE,
-        XENIA_GRAPHICS_API_LABEL_HE,
-        XENIA_GRAPHICS_API_INFO_0_HE,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_HE },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_HE },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_HE,
@@ -21807,10 +21387,6 @@ struct retro_core_options_v2 options_he = {
 #define CATEGORY_COMPATIBILITY_INFO_0_HR NULL
 #define CATEGORY_PATCHES_LABEL_HR NULL
 #define CATEGORY_PATCHES_INFO_0_HR NULL
-#define XENIA_GRAPHICS_API_LABEL_HR NULL
-#define XENIA_GRAPHICS_API_INFO_0_HR NULL
-#define OPTION_VAL_VULKAN_HR NULL
-#define OPTION_VAL_D3D12_HR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_HR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_HR NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_HR NULL
@@ -22066,22 +21642,6 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_HR,
-        XENIA_GRAPHICS_API_LABEL_HR,
-        XENIA_GRAPHICS_API_INFO_0_HR,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_HR },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_HR },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_HR,
@@ -22843,10 +22403,6 @@ struct retro_core_options_v2 options_hr = {
 #define CATEGORY_COMPATIBILITY_INFO_0_HU NULL
 #define CATEGORY_PATCHES_LABEL_HU NULL
 #define CATEGORY_PATCHES_INFO_0_HU NULL
-#define XENIA_GRAPHICS_API_LABEL_HU NULL
-#define XENIA_GRAPHICS_API_INFO_0_HU NULL
-#define OPTION_VAL_VULKAN_HU NULL
-#define OPTION_VAL_D3D12_HU NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_HU NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_HU NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_HU NULL
@@ -23102,22 +22658,6 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_HU,
-        XENIA_GRAPHICS_API_LABEL_HU,
-        XENIA_GRAPHICS_API_INFO_0_HU,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_HU },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_HU },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_HU,
@@ -23879,10 +23419,6 @@ struct retro_core_options_v2 options_hu = {
 #define CATEGORY_COMPATIBILITY_INFO_0_ID NULL
 #define CATEGORY_PATCHES_LABEL_ID NULL
 #define CATEGORY_PATCHES_INFO_0_ID NULL
-#define XENIA_GRAPHICS_API_LABEL_ID NULL
-#define XENIA_GRAPHICS_API_INFO_0_ID NULL
-#define OPTION_VAL_VULKAN_ID NULL
-#define OPTION_VAL_D3D12_ID NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_ID NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_ID NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_ID NULL
@@ -24138,22 +23674,6 @@ struct retro_core_option_v2_definition option_defs_id[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_ID,
-        XENIA_GRAPHICS_API_LABEL_ID,
-        XENIA_GRAPHICS_API_INFO_0_ID,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_ID },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_ID },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_ID,
@@ -24915,10 +24435,6 @@ struct retro_core_options_v2 options_id = {
 #define CATEGORY_COMPATIBILITY_INFO_0_IT NULL
 #define CATEGORY_PATCHES_LABEL_IT NULL
 #define CATEGORY_PATCHES_INFO_0_IT NULL
-#define XENIA_GRAPHICS_API_LABEL_IT NULL
-#define XENIA_GRAPHICS_API_INFO_0_IT NULL
-#define OPTION_VAL_VULKAN_IT NULL
-#define OPTION_VAL_D3D12_IT NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_IT NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_IT NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_IT NULL
@@ -25174,22 +24690,6 @@ struct retro_core_option_v2_definition option_defs_it[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_IT,
-        XENIA_GRAPHICS_API_LABEL_IT,
-        XENIA_GRAPHICS_API_INFO_0_IT,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_IT },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_IT },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_IT,
@@ -25951,10 +25451,6 @@ struct retro_core_options_v2 options_it = {
 #define CATEGORY_COMPATIBILITY_INFO_0_JA NULL
 #define CATEGORY_PATCHES_LABEL_JA NULL
 #define CATEGORY_PATCHES_INFO_0_JA NULL
-#define XENIA_GRAPHICS_API_LABEL_JA NULL
-#define XENIA_GRAPHICS_API_INFO_0_JA NULL
-#define OPTION_VAL_VULKAN_JA NULL
-#define OPTION_VAL_D3D12_JA NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_JA NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_JA NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_JA NULL
@@ -26210,22 +25706,6 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_JA,
-        XENIA_GRAPHICS_API_LABEL_JA,
-        XENIA_GRAPHICS_API_INFO_0_JA,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_JA },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_JA },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_JA,
@@ -26987,10 +26467,6 @@ struct retro_core_options_v2 options_ja = {
 #define CATEGORY_COMPATIBILITY_INFO_0_KO NULL
 #define CATEGORY_PATCHES_LABEL_KO NULL
 #define CATEGORY_PATCHES_INFO_0_KO NULL
-#define XENIA_GRAPHICS_API_LABEL_KO NULL
-#define XENIA_GRAPHICS_API_INFO_0_KO NULL
-#define OPTION_VAL_VULKAN_KO NULL
-#define OPTION_VAL_D3D12_KO NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_KO NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_KO NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_KO NULL
@@ -27246,22 +26722,6 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_KO,
-        XENIA_GRAPHICS_API_LABEL_KO,
-        XENIA_GRAPHICS_API_INFO_0_KO,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_KO },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_KO },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_KO,
@@ -28023,10 +27483,6 @@ struct retro_core_options_v2 options_ko = {
 #define CATEGORY_COMPATIBILITY_INFO_0_NL NULL
 #define CATEGORY_PATCHES_LABEL_NL NULL
 #define CATEGORY_PATCHES_INFO_0_NL NULL
-#define XENIA_GRAPHICS_API_LABEL_NL NULL
-#define XENIA_GRAPHICS_API_INFO_0_NL NULL
-#define OPTION_VAL_VULKAN_NL NULL
-#define OPTION_VAL_D3D12_NL NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_NL NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_NL NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_NL NULL
@@ -28282,22 +27738,6 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_NL,
-        XENIA_GRAPHICS_API_LABEL_NL,
-        XENIA_GRAPHICS_API_INFO_0_NL,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_NL },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_NL },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_NL,
@@ -29059,10 +28499,6 @@ struct retro_core_options_v2 options_nl = {
 #define CATEGORY_COMPATIBILITY_INFO_0_NO NULL
 #define CATEGORY_PATCHES_LABEL_NO NULL
 #define CATEGORY_PATCHES_INFO_0_NO NULL
-#define XENIA_GRAPHICS_API_LABEL_NO NULL
-#define XENIA_GRAPHICS_API_INFO_0_NO NULL
-#define OPTION_VAL_VULKAN_NO NULL
-#define OPTION_VAL_D3D12_NO NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_NO NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_NO NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_NO NULL
@@ -29318,22 +28754,6 @@ struct retro_core_option_v2_definition option_defs_no[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_NO,
-        XENIA_GRAPHICS_API_LABEL_NO,
-        XENIA_GRAPHICS_API_INFO_0_NO,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_NO },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_NO },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_NO,
@@ -30095,10 +29515,6 @@ struct retro_core_options_v2 options_no = {
 #define CATEGORY_COMPATIBILITY_INFO_0_OR NULL
 #define CATEGORY_PATCHES_LABEL_OR NULL
 #define CATEGORY_PATCHES_INFO_0_OR NULL
-#define XENIA_GRAPHICS_API_LABEL_OR NULL
-#define XENIA_GRAPHICS_API_INFO_0_OR NULL
-#define OPTION_VAL_VULKAN_OR NULL
-#define OPTION_VAL_D3D12_OR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_OR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_OR NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_OR NULL
@@ -30354,22 +29770,6 @@ struct retro_core_option_v2_definition option_defs_or[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_OR,
-        XENIA_GRAPHICS_API_LABEL_OR,
-        XENIA_GRAPHICS_API_INFO_0_OR,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_OR },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_OR },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_OR,
@@ -31131,10 +30531,6 @@ struct retro_core_options_v2 options_or = {
 #define CATEGORY_COMPATIBILITY_INFO_0_PL NULL
 #define CATEGORY_PATCHES_LABEL_PL NULL
 #define CATEGORY_PATCHES_INFO_0_PL NULL
-#define XENIA_GRAPHICS_API_LABEL_PL NULL
-#define XENIA_GRAPHICS_API_INFO_0_PL NULL
-#define OPTION_VAL_VULKAN_PL NULL
-#define OPTION_VAL_D3D12_PL NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_PL NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_PL NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_PL NULL
@@ -31390,22 +30786,6 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_PL,
-        XENIA_GRAPHICS_API_LABEL_PL,
-        XENIA_GRAPHICS_API_INFO_0_PL,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_PL },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_PL },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_PL,
@@ -32167,10 +31547,6 @@ struct retro_core_options_v2 options_pl = {
 #define CATEGORY_COMPATIBILITY_INFO_0_PT_BR NULL
 #define CATEGORY_PATCHES_LABEL_PT_BR NULL
 #define CATEGORY_PATCHES_INFO_0_PT_BR NULL
-#define XENIA_GRAPHICS_API_LABEL_PT_BR NULL
-#define XENIA_GRAPHICS_API_INFO_0_PT_BR NULL
-#define OPTION_VAL_VULKAN_PT_BR NULL
-#define OPTION_VAL_D3D12_PT_BR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_PT_BR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_PT_BR NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_PT_BR NULL
@@ -32426,22 +31802,6 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_PT_BR,
-        XENIA_GRAPHICS_API_LABEL_PT_BR,
-        XENIA_GRAPHICS_API_INFO_0_PT_BR,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_PT_BR },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_PT_BR },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_PT_BR,
@@ -33203,10 +32563,6 @@ struct retro_core_options_v2 options_pt_br = {
 #define CATEGORY_COMPATIBILITY_INFO_0_PT_PT NULL
 #define CATEGORY_PATCHES_LABEL_PT_PT NULL
 #define CATEGORY_PATCHES_INFO_0_PT_PT NULL
-#define XENIA_GRAPHICS_API_LABEL_PT_PT NULL
-#define XENIA_GRAPHICS_API_INFO_0_PT_PT NULL
-#define OPTION_VAL_VULKAN_PT_PT NULL
-#define OPTION_VAL_D3D12_PT_PT NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_PT_PT NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_PT_PT NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_PT_PT NULL
@@ -33462,22 +32818,6 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_PT_PT,
-        XENIA_GRAPHICS_API_LABEL_PT_PT,
-        XENIA_GRAPHICS_API_INFO_0_PT_PT,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_PT_PT },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_PT_PT },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_PT_PT,
@@ -34239,10 +33579,6 @@ struct retro_core_options_v2 options_pt_pt = {
 #define CATEGORY_COMPATIBILITY_INFO_0_RU NULL
 #define CATEGORY_PATCHES_LABEL_RU NULL
 #define CATEGORY_PATCHES_INFO_0_RU NULL
-#define XENIA_GRAPHICS_API_LABEL_RU NULL
-#define XENIA_GRAPHICS_API_INFO_0_RU NULL
-#define OPTION_VAL_VULKAN_RU NULL
-#define OPTION_VAL_D3D12_RU NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_RU NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_RU NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_RU NULL
@@ -34498,22 +33834,6 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_RU,
-        XENIA_GRAPHICS_API_LABEL_RU,
-        XENIA_GRAPHICS_API_INFO_0_RU,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_RU },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_RU },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_RU,
@@ -35275,10 +34595,6 @@ struct retro_core_options_v2 options_ru = {
 #define CATEGORY_COMPATIBILITY_INFO_0_SK "Hacky pre jednotlivé hry, pamäť, pripojenie oddielov cache/scratch."
 #define CATEGORY_PATCHES_LABEL_SK "Správca záplat"
 #define CATEGORY_PATCHES_INFO_0_SK "Záplaty hry z game-patches projektu Xenia Edge pre túto jej verziu. Zmena sa prejaví pri ďalšom spustení."
-#define XENIA_GRAPHICS_API_LABEL_SK "Grafické API (reštart)"
-#define XENIA_GRAPHICS_API_INFO_0_SK "Backend GPU, ktorým Xenia emuluje GPU konzoly Xbox 360, a kontext, o ktorý jadro žiada RetroArch: RetroArch podľa toho zmení svoj ovládač videa, ak to má povolené (Nastavenia > Video > Výstup). Prejaví sa pri opätovnom načítaní obsahu."
-#define OPTION_VAL_VULKAN_SK NULL
-#define OPTION_VAL_D3D12_SK NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_SK "Cesta vykresľovacích cieľov (reštart)"
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_SK "Cesta RT (reštart)"
 #define XENIA_RENDER_TARGET_PATH_INFO_0_SK "Vyberte režim emulácie vykresľovacích cieľov.Výkon: vykresľovacie ciele hostiteľa s pevným miešaním.Presnosť: pixel shader interlock / rasterizer-ordered views."
@@ -35534,22 +34850,6 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_SK,
-        XENIA_GRAPHICS_API_LABEL_SK,
-        XENIA_GRAPHICS_API_INFO_0_SK,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_SK },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_SK },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_SK,
@@ -36311,10 +35611,6 @@ struct retro_core_options_v2 options_sk = {
 #define CATEGORY_COMPATIBILITY_INFO_0_SR NULL
 #define CATEGORY_PATCHES_LABEL_SR NULL
 #define CATEGORY_PATCHES_INFO_0_SR NULL
-#define XENIA_GRAPHICS_API_LABEL_SR NULL
-#define XENIA_GRAPHICS_API_INFO_0_SR NULL
-#define OPTION_VAL_VULKAN_SR NULL
-#define OPTION_VAL_D3D12_SR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_SR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_SR NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_SR NULL
@@ -36570,22 +35866,6 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_SR,
-        XENIA_GRAPHICS_API_LABEL_SR,
-        XENIA_GRAPHICS_API_INFO_0_SR,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_SR },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_SR },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_SR,
@@ -37347,10 +36627,6 @@ struct retro_core_options_v2 options_sr = {
 #define CATEGORY_COMPATIBILITY_INFO_0_SV "Spelspecifika speciallösningar, minne, montering av cache- och temporära partitioner."
 #define CATEGORY_PATCHES_LABEL_SV "Patchhanterare"
 #define CATEGORY_PATCHES_INFO_0_SV "Spelets patchar från Xenia Edges game-patches för den här versionen. En ändring börjar gälla vid nästa start."
-#define XENIA_GRAPHICS_API_LABEL_SV "Grafik-API (omstart)"
-#define XENIA_GRAPHICS_API_INFO_0_SV "Den GPU-bakände som Xenia använder för att emulera Xbox 360-GPU:n och det sammanhang som kärnan begär från RetroArch. RetroArch byter videodrivrutin så att den stämmer när det är tillåtet (Inställningar > Video > Utdata). Gäller när innehållet läses in igen."
-#define OPTION_VAL_VULKAN_SV NULL
-#define OPTION_VAL_D3D12_SV NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_SV "Sökväg för renderingsmål (starta om)"
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_SV "RT-sökväg (starta om)"
 #define XENIA_RENDER_TARGET_PATH_INFO_0_SV "Välj emuleringsläge för renderingsmål.\nPrestanda: värdsystemets renderingsmål med blandning med fast funktion.\nNoggrannhet: pixelshaderlåsning eller rasteriserarordnade vyer."
@@ -37606,22 +36882,6 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_SV,
-        XENIA_GRAPHICS_API_LABEL_SV,
-        XENIA_GRAPHICS_API_INFO_0_SV,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_SV },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_SV },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_SV,
@@ -38383,10 +37643,6 @@ struct retro_core_options_v2 options_sv = {
 #define CATEGORY_COMPATIBILITY_INFO_0_TH NULL
 #define CATEGORY_PATCHES_LABEL_TH NULL
 #define CATEGORY_PATCHES_INFO_0_TH NULL
-#define XENIA_GRAPHICS_API_LABEL_TH NULL
-#define XENIA_GRAPHICS_API_INFO_0_TH NULL
-#define OPTION_VAL_VULKAN_TH NULL
-#define OPTION_VAL_D3D12_TH NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_TH NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_TH NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_TH NULL
@@ -38642,22 +37898,6 @@ struct retro_core_option_v2_definition option_defs_th[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_TH,
-        XENIA_GRAPHICS_API_LABEL_TH,
-        XENIA_GRAPHICS_API_INFO_0_TH,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_TH },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_TH },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_TH,
@@ -39419,10 +38659,6 @@ struct retro_core_options_v2 options_th = {
 #define CATEGORY_COMPATIBILITY_INFO_0_TR NULL
 #define CATEGORY_PATCHES_LABEL_TR NULL
 #define CATEGORY_PATCHES_INFO_0_TR NULL
-#define XENIA_GRAPHICS_API_LABEL_TR NULL
-#define XENIA_GRAPHICS_API_INFO_0_TR NULL
-#define OPTION_VAL_VULKAN_TR NULL
-#define OPTION_VAL_D3D12_TR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_TR NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_TR NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_TR NULL
@@ -39678,22 +38914,6 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_TR,
-        XENIA_GRAPHICS_API_LABEL_TR,
-        XENIA_GRAPHICS_API_INFO_0_TR,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_TR },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_TR },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_TR,
@@ -40455,10 +39675,6 @@ struct retro_core_options_v2 options_tr = {
 #define CATEGORY_COMPATIBILITY_INFO_0_TT NULL
 #define CATEGORY_PATCHES_LABEL_TT NULL
 #define CATEGORY_PATCHES_INFO_0_TT NULL
-#define XENIA_GRAPHICS_API_LABEL_TT NULL
-#define XENIA_GRAPHICS_API_INFO_0_TT NULL
-#define OPTION_VAL_VULKAN_TT NULL
-#define OPTION_VAL_D3D12_TT NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_TT NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_TT NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_TT NULL
@@ -40714,22 +39930,6 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_TT,
-        XENIA_GRAPHICS_API_LABEL_TT,
-        XENIA_GRAPHICS_API_INFO_0_TT,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_TT },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_TT },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_TT,
@@ -41491,10 +40691,6 @@ struct retro_core_options_v2 options_tt = {
 #define CATEGORY_COMPATIBILITY_INFO_0_UK NULL
 #define CATEGORY_PATCHES_LABEL_UK NULL
 #define CATEGORY_PATCHES_INFO_0_UK NULL
-#define XENIA_GRAPHICS_API_LABEL_UK NULL
-#define XENIA_GRAPHICS_API_INFO_0_UK NULL
-#define OPTION_VAL_VULKAN_UK NULL
-#define OPTION_VAL_D3D12_UK NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_UK NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_UK NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_UK NULL
@@ -41750,22 +40946,6 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_UK,
-        XENIA_GRAPHICS_API_LABEL_UK,
-        XENIA_GRAPHICS_API_INFO_0_UK,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_UK },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_UK },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_UK,
@@ -42527,10 +41707,6 @@ struct retro_core_options_v2 options_uk = {
 #define CATEGORY_COMPATIBILITY_INFO_0_VAL NULL
 #define CATEGORY_PATCHES_LABEL_VAL NULL
 #define CATEGORY_PATCHES_INFO_0_VAL NULL
-#define XENIA_GRAPHICS_API_LABEL_VAL NULL
-#define XENIA_GRAPHICS_API_INFO_0_VAL NULL
-#define OPTION_VAL_VULKAN_VAL NULL
-#define OPTION_VAL_D3D12_VAL NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_VAL NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_VAL NULL
 #define XENIA_RENDER_TARGET_PATH_INFO_0_VAL NULL
@@ -42786,22 +41962,6 @@ struct retro_core_option_v2_definition option_defs_val[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_VAL,
-        XENIA_GRAPHICS_API_LABEL_VAL,
-        XENIA_GRAPHICS_API_INFO_0_VAL,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_VAL },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_VAL },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_VAL,
@@ -43563,10 +42723,6 @@ struct retro_core_options_v2 options_val = {
 #define CATEGORY_COMPATIBILITY_INFO_0_VN "Các chỉnh sửa riêng cho từng trò chơi, bộ nhớ, các vùng gắn bộ nhớ đệm/bộ nhớ tạm."
 #define CATEGORY_PATCHES_LABEL_VN "Trình quản lý bản vá"
 #define CATEGORY_PATCHES_INFO_0_VN "Các bản vá của trò chơi lấy từ bộ bản vá trò chơi của Xenia Edge, dành cho phiên bản này. Thay đổi sẽ có hiệu lực ở lần khởi động tiếp theo."
-#define XENIA_GRAPHICS_API_LABEL_VN "Giao diện lập trình đồ họa (cần khởi động lại)"
-#define XENIA_GRAPHICS_API_INFO_0_VN "Bộ xử lý đồ họa mà Xenia dùng để mô phỏng bộ xử lý đồ họa của Xbox 360 và ngữ cảnh mà lõi yêu cầu RetroArch cung cấp: RetroArch sẽ đổi trình điều khiển đồ họa để phù hợp khi được phép (Cài đặt > Hình ảnh > Đầu ra). Có hiệu lực khi nạp lại nội dung."
-#define OPTION_VAL_VULKAN_VN NULL
-#define OPTION_VAL_D3D12_VN NULL
 #define XENIA_RENDER_TARGET_PATH_LABEL_VN "Đường dẫn đích Dựng hình (Cần khởi động lại)"
 #define XENIA_RENDER_TARGET_PATH_LABEL_CAT_VN "Đường dẫn Dựng hình (Cần khởi động lại)"
 #define XENIA_RENDER_TARGET_PATH_INFO_0_VN "Chọn chế độ mô phỏng vùng đích Dựng hình.\nHiệu năng: sử dụng vùng đích Dựng hình của máy chủ với chức năng trộn màu cố định.\nĐộ chính xác: đồng bộ loại trừ lẫn nhau trong bộ đổ bóng điểm ảnh / khung nhìn được sắp thứ tự theo bộ raster hóa."
@@ -43822,22 +42978,6 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        XENIA_GRAPHICS_API_LABEL_VN,
-        XENIA_GRAPHICS_API_LABEL_VN,
-        XENIA_GRAPHICS_API_INFO_0_VN,
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", OPTION_VAL_VULKAN_VN },
-#ifdef _WIN32
-            { "d3d12",  OPTION_VAL_D3D12_VN },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         XENIA_RENDER_TARGET_PATH_LABEL_VN,

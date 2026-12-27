@@ -24,14 +24,14 @@ namespace vfs {
 class SvodContainerDevice : public XContentContainerDevice {
  public:
   SvodContainerDevice(const std::string_view mount_path,
-                      const std::filesystem::path& host_path);
+                      const std::filesystem::path& host_path,
+                      std::unique_ptr<XContentContainerHeader> header,
+                      size_t files_size);
   ~SvodContainerDevice() override;
 
   bool is_read_only() const override { return true; }
 
   bool supports_concurrent_io() const override { return true; }
-
-  bool is_gdfx() const override { return true; }
 
   uint32_t component_name_max_length() const override { return 255; }
 
@@ -54,7 +54,9 @@ class SvodContainerDevice : public XContentContainerDevice {
   Result LoadHostFiles() override;
 
   Result Read() override;
-  Result ReadEntry(uint32_t sector, uint32_t ordinal,
+  Result ReadDirectory(uint32_t block, size_t length,
+                       SvodContainerEntry* parent);
+  Result ReadEntry(const GdfxDirectoryEntry& dir_entry,
                    SvodContainerEntry* parent);
   // Null when the read fails.
   const uint8_t* ReadDirectoryBlock(size_t block);

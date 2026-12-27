@@ -24,6 +24,7 @@ namespace xenos {
 // 32-bit words).
 
 constexpr fourcc_t kSwapSignature = make_fourcc("SWAP");
+constexpr fourcc_t kScalerSignature = make_fourcc("SCAL");
 
 enum class ShaderType : uint32_t {
   kVertex = 0,
@@ -480,15 +481,19 @@ constexpr uint32_t kRenderTargetFormatBits =
 
 constexpr uint32_t kEdramTileWidthSamples = 80;
 constexpr uint32_t kEdramTileHeightSamples = 16;
+constexpr uint32_t kEdramTileSizeBytes =
+    kEdramTileHeightSamples * kEdramTileWidthSamples * sizeof(uint32_t);
+// The Xenos has 2048 tiles with periodic 11-bit addressing. The extended
+// edram_tile_count emulates four times that for patches that render past 10 MB,
+// RB_COLOR_INFO::color_base and RB_DEPTH_INFO::depth_base have room for 13-bit
+// bases. Everything sized at runtime takes the count from the render target
+// cache.
 constexpr uint32_t kEdramTileCount = 2048;
-constexpr uint32_t kEdramSizeBytes = kEdramTileCount * kEdramTileHeightSamples *
-                                     kEdramTileWidthSamples * sizeof(uint32_t);
+constexpr uint32_t kEdramBaseTilesBits = 13;
+constexpr uint32_t kEdramTileCountMax = uint32_t(1) << kEdramBaseTilesBits;
 
 // RB_SURFACE_INFO::surface_pitch width.
 constexpr uint32_t kEdramPitchPixelsBits = 14;
-// The part of RB_COLOR_INFO::color_base and RB_DEPTH_INFO::depth_base width
-// usable on the Xenos, which has periodic 11-bit EDRAM tile addressing.
-constexpr uint32_t kEdramBaseTilesBits = 11;
 
 constexpr uint32_t GetSurfacePitchTiles(uint32_t pitch_pixels,
                                         MsaaSamples msaa_samples,
@@ -1103,6 +1108,10 @@ typedef enum {
   XE_GPU_TEXTURE_SWIZZLE_RRRR = XE_GPU_MAKE_TEXTURE_SWIZZLE(R, R, R, R),
   XE_GPU_TEXTURE_SWIZZLE_RGGG = XE_GPU_MAKE_TEXTURE_SWIZZLE(R, G, G, G),
   XE_GPU_TEXTURE_SWIZZLE_RGBB = XE_GPU_MAKE_TEXTURE_SWIZZLE(R, G, B, B),
+  // 2- and 3-component formats fill the components they lack by repeating
+  // their own.
+  XE_GPU_TEXTURE_SWIZZLE_RGRG = XE_GPU_MAKE_TEXTURE_SWIZZLE(R, G, R, G),
+  XE_GPU_TEXTURE_SWIZZLE_RGBR = XE_GPU_MAKE_TEXTURE_SWIZZLE(R, G, B, R),
   XE_GPU_TEXTURE_SWIZZLE_RGBA = XE_GPU_MAKE_TEXTURE_SWIZZLE(R, G, B, A),
   XE_GPU_TEXTURE_SWIZZLE_0000 = XE_GPU_MAKE_TEXTURE_SWIZZLE(0, 0, 0, 0),
 } XE_GPU_TEXTURE_SWIZZLE;
@@ -1707,6 +1716,7 @@ enum Type3Opcode {
   PM4_INTERRUPT             = 0x54,   // generate interrupt from the command stream
 
   PM4_XE_SWAP               = 0x64,   // Xenia only: VdSwap uses this to trigger a swap.
+  PM4_XE_SET_SCALER         = 0x65,   // Xenia only: the scaler source rect from VdInitializeScalerCommandBuffer.
 
   PM4_IM_STORE              = 0x2c,   // copy sequencer instruction memory to system memory
 

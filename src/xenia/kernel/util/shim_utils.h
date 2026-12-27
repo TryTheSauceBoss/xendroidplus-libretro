@@ -166,11 +166,11 @@ class Param {
 template <>
 inline void Param::LoadValue<float>(Param::Init& init, float* out_value) {
   *out_value =
-      static_cast<float>(init.ppc_context->f[1 + ++init.float_ordinal]);
+      static_cast<float>(init.ppc_context->f[1 + init.float_ordinal++]);
 }
 template <>
 inline void Param::LoadValue<double>(Param::Init& init, double* out_value) {
-  *out_value = init.ppc_context->f[1 + ++init.float_ordinal];
+  *out_value = init.ppc_context->f[1 + init.float_ordinal++];
 }
 template <typename T>
 class ParamBase : public Param {
@@ -457,7 +457,7 @@ inline void AppendParam(StringBuffer* string_buffer, lpstring_t param) {
 inline void AppendParam(StringBuffer* string_buffer, lpu16string_t param) {
   string_buffer->AppendHexUInt32(param.guest_address());
   if (param) {
-    string_buffer->AppendFormat("({})", xe::to_utf8(param.value()));
+    string_buffer->AppendFormat("({})", xe::to_utf8_lossy(param.value()));
   }
 }
 inline void AppendParam(StringBuffer* string_buffer,
@@ -654,6 +654,10 @@ using xe::cpu::ExportTag;
 #define DECLARE_XAM_EXPORT2(name, category, tag1, tag2) \
   DECLARE_EXPORT(xam, name, category,                   \
                  xe::cpu::ExportTag::tag1 | xe::cpu::ExportTag::tag2)
+#define DECLARE_XAM_EXPORT3(name, category, tag1, tag2, tag3)          \
+  DECLARE_EXPORT(xam, name, category,                                  \
+                 xe::cpu::ExportTag::tag1 | xe::cpu::ExportTag::tag2 | \
+                     xe::cpu::ExportTag::tag3)
 
 #define DECLARE_XAM_EMPTY_REGISTER_EXPORTS(group_name) \
   DECLARE_EMPTY_REGISTER_EXPORTS(xam, group_name)

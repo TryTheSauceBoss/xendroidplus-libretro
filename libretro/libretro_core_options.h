@@ -21,7 +21,6 @@
 struct xenia_core_state;
 
 // Core option keys ??? Graphics
-#define XENIA_OPT_GRAPHICS_API          "xenia_graphics_api"
 #define XENIA_OPT_DRAW_RESOLUTION_SCALE "xenia_draw_resolution_scale"
 #define XENIA_OPT_ANISOTROPIC_FILTERING "xenia_anisotropic_filtering"
 #define XENIA_OPT_ASYNC_SHADERS         "xenia_async_shader_compilation"
@@ -80,7 +79,6 @@ struct xenia_core_state;
 #define XENIA_OPT_LOG_LEVEL             "xenia_log_level"
 
 // Core option value constants
-#define XENIA_GRAPHICS_D3D12   "d3d12"
 #define XENIA_GRAPHICS_VULKAN  "vulkan"
 
 #define XENIA_LOG_LEVEL_NONE   "none"
@@ -135,22 +133,6 @@ struct retro_core_option_v2_definition option_defs_us[] = {
     /* ================================================================ */
     /* --- Graphics ---                                                  */
     /* ================================================================ */
-    {
-        "xenia_graphics_api",
-        "Graphics API (Restart)",
-        "Graphics API (Restart)",
-        "The GPU backend Xenia emulates the Xbox 360 GPU with, and the context the core asks RetroArch for: RetroArch changes its video driver to match when it is allowed to (Settings > Video > Output). Applies when the content is loaded again.",
-        NULL,
-        "Graphics",
-        {
-            { "vulkan", "Vulkan" },
-#ifdef _WIN32
-            { "d3d12",  "Direct3D 12" },
-#endif
-            { NULL, NULL }
-        },
-        "vulkan"
-    },
     {
         "xenia_render_target_path",
         "Render Target Path (Restart)",
@@ -937,20 +919,6 @@ struct retro_core_option_v2_definition option_defs_us[] = {
         "disabled"
     },
     {
-        "xenia_xd_texture_signs",
-        "Texture Sign Specialization (Restart)",
-        "Texture Sign Specialization (Restart)",
-        "The signs (plain, gamma) and scaling of the first 8 textures a pixel shader reads are baked into its pipeline, so the GPU skips the per-pixel handling. From Xendroid+. Applies when the game is started again.",
-        NULL,
-        "xendroid",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_xd_no_alpha_shaders",
         "Shaders Without Alpha Test (Restart)",
         "Shaders Without Alpha Test (Restart)",
@@ -993,20 +961,6 @@ struct retro_core_option_v2_definition option_defs_us[] = {
         "disabled"
     },
     {
-        "xenia_xd_pixel_vertex_buffers",
-        "Pixel Shader Vertex Buffers (Restart)",
-        "Pixel Shader Vertex Buffers (Restart)",
-        "The buffers pixel shaders read with vertex fetch are uploaded before the draw (Rise of the Tomb Raider's clothes). From Xendroid+. Applies when the game is started again.",
-        NULL,
-        "xendroid",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
         "xenia_xd_no_geometry_shaders",
         "Avoid Geometry Shaders (Restart)",
         "Avoid Geometry Shaders (Restart)",
@@ -1036,23 +990,9 @@ struct retro_core_option_v2_definition option_defs_us[] = {
     },
     {
         "xenia_xd_bulk_registers",
-        "Bulk Register Writes (Restart)",
-        "Bulk Register Writes (Restart)",
-        "GPU register ranges written in bulk, and unchanged fetch constant writes skipped. From Xendroid+. Applies when the game is started again.",
-        NULL,
-        "xendroid",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_xd_hoist_uploads",
-        "Hoisted Memory Uploads (Restart)",
-        "Hoisted Memory Uploads (Restart)",
-        "Guest memory uploads moved ahead of the frame's command buffer instead of breaking the render pass. From Xendroid+. Applies when the game is started again.",
+        "Skip Repeated Fetch Constants",
+        "Skip Repeated Fetch Constants",
+        "When the game writes a texture or vertex fetch constant with the value it already has, the textures, samplers and fetch constants aren't worked out again. Upstream Xenia Edge now writes register ranges in bulk itself. From Xendroid+.",
         NULL,
         "xendroid",
         {
@@ -1263,20 +1203,6 @@ struct retro_core_option_v2_definition option_defs_us[] = {
         "Skip Repeated Shader Constants",
         "Skip Repeated Shader Constants",
         "When the game writes a shader constant with the value it already has, the constant buffer isn't uploaded to the GPU again. From Xendroid+.",
-        NULL,
-        "xendroid",
-        {
-            { "enabled", NULL },
-            { "disabled", NULL },
-            { NULL, NULL }
-        },
-        "disabled"
-    },
-    {
-        "xenia_xd_writewatch_blocks",
-        "Smaller Memory Watch Blocks",
-        "Smaller Memory Watch Blocks",
-        "When the game writes to memory the GPU uses, the 64 KB around the write is uploaded again instead of up to 256 KB. Less copying, but more write faults: it depends on the game. From Xendroid+.",
         NULL,
         "xendroid",
         {

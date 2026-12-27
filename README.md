@@ -8,20 +8,20 @@ The speed-ups and fixes ported from Xendroid+ each have a switch in the core opt
 
 RetroArch takes a core's name from its `.info` file, so a core installed from a file shows up under its file name until `xenia_edge_xendroid_libretro.info` (in the same download as the core) is in RetroArch's Core Info folder. On Android that folder is not reachable by default: set Settings > Directory > Core Info to a folder you can write to, run Online Updater > Update Core Info Files to fill it again, copy the `.info` file into it and restart RetroArch.
 
-The emulator is upstream's: this repository follows xenia-edge and adds the libretro frontend in `libretro/`. It holds the core only; upstream's standalone UI, packaging and CI are not part of it (the paths are listed in `.upstream-excluded`). The version the core reports is upstream's, with the upstream commit it is merged to (`upstream.version`). The core is currently on xenia-edge commit 0b9bcb5 of 9 November 2026.
+The emulator is upstream's: this repository follows xenia-edge and adds the libretro frontend in `libretro/`. It holds the core only; upstream's standalone UI, packaging and CI are not part of it (the paths are listed in `.upstream-excluded`). The version the core reports is upstream's, with the upstream commit it is merged to (`upstream.version`). The core is currently on xenia-edge commit 5f0a3a6 of 27 December 2026.
 
 ## Downloads
 
 This core is not on libretro's buildbot (the plain Xenia Edge core is, in RetroArch's Online Updater > Core Downloader); install it from a build's artifact with Load Core > Install or Restore a Core. Every push to the `libretro` branch is built in [Actions](https://github.com/TryTheSauceBoss/xenia-libretro/actions/workflows/libretro.yml), macOS (Apple Silicon) included, and every push to `xendroid-port` for Android; the builds are the artifacts of a run, and downloading them needs a GitHub login.
 
-- **Windows:** `xenia_edge_xendroid_libretro.dll`, which needs the Visual C++ 2015-2022 runtime. It carries `dxil.dll`, Direct3D 12's shader validator, inside and writes it to `system/Xenia-Edge-Xendroid/D3D12/` on start.
+- **Windows:** `xenia_edge_xendroid_libretro.dll`, which needs the Visual C++ 2015-2022 runtime.
 - **Linux:** `xenia_edge_xendroid_libretro.so`, glibc 2.35 or newer; besides the C/C++ runtime it uses only lz4 and fontconfig; no X11 or Wayland libraries. ARM64 uses the a64 CPU backend.
 - **macOS:** `xenia_edge_xendroid_libretro.dylib`, Apple Silicon only. The x64 CPU backend needs the address space below 4 GB, which a core loaded into RetroArch cannot free, so there is no Intel build.
 - **Android:** `xenia_edge_xendroid_libretro_android.so`.
 
 ## Video
 
-The core option Graphics API picks Xenia's GPU backend: Vulkan, or on Windows Direct3D 12. The core asks RetroArch for that kind of context, and RetroArch switches its video driver to match when it is allowed to (Settings > Video > Output). Direct3D 12 runs on the system's Direct3D 12 runtime: the Agility SDK runtime that standalone Xenia uses can only be loaded by an executable that exports it, which RetroArch does not.
+Xenia's GPU backend is Vulkan, upstream's only one, on every platform. The core asks RetroArch for a Vulkan context, and RetroArch switches its video driver to vulkan when it is allowed to (Settings > Video > Output).
 
 ## Content
 
