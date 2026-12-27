@@ -17,10 +17,8 @@
 #include "xenia/cpu/compiler/passes/cross_block_context_analysis.h"
 #include "xenia/cpu/ppc/ppc_context.h"
 
-DECLARE_bool(debug);
 DECLARE_bool(disable_context_promotion);
 DECLARE_bool(store_all_context_values);
-DECLARE_bool(full_optimization_even_with_debug);
 DECLARE_bool(context_promote_vec128);
 
 DEFINE_bool(
@@ -74,8 +72,7 @@ bool DeadContextStoreEliminationPass::Run(HIRBuilder* builder) {
 
   // Runs after DeadCRStoreEliminationPass, only for what it adds.
   if (!cvars::dse_cross_block_context || cvars::disable_context_promotion ||
-      !(cvars::full_optimization_even_with_debug ||
-        (!cvars::debug && !cvars::store_all_context_values)) ||
+      cvars::store_all_context_values ||
       (builder->attributes() & FUNCTION_ATTRIB_KEEP_CONTEXT_STORES)) {
     return true;
   }
