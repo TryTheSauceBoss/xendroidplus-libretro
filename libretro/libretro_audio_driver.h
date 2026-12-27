@@ -59,8 +59,9 @@ class LibretroAudioDriver : public AudioDriver {
   void Shutdown() override;
 
   void SubmitFrame(float* samples) override;
-  void Pause() override;
-  void Resume() override;
+  // Upstream's AudioDriver has no pause anymore: the core keeps its own.
+  void Pause();
+  void Resume();
   void SetVolume(float volume) override;
 
   // Adds up to `samples` interleaved output samples of this driver's ring to

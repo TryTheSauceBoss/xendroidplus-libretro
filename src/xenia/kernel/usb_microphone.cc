@@ -20,7 +20,11 @@
 #include "xenia/base/math.h"
 #include "xenia/base/profiling.h"
 #include "xenia/cpu/processor.h"
+#ifdef XENIA_LIBRETRO
+#include "xenia/kernel/voice_no_host_audio.h"
+#else
 #include "xenia/helper/sdl/sdl_microphone.h"
+#endif
 #include "xenia/kernel/kernel_state.h"
 
 DEFINE_string(microphone, "",

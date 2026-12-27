@@ -18,14 +18,11 @@ if(XE_TARGET_X86_64)
 endif()
 target_link_libraries(xenia-kernel PUBLIC
   asio fmt mbedtls zlib-ng pugixml xenia-apu xenia-base xenia-cpu
-  xenia-helper-sdl xenia-hid xenia-net xenia-vfs
+  xenia-hid xenia-net xenia-vfs
 )
 if(WIN32)
   target_link_libraries(xenia-kernel PUBLIC winhttp)
 endif()
-# The picture of a profile without one is the app icon xenia-ui embeds.
-target_include_directories(xenia-kernel PRIVATE
-  $<TARGET_PROPERTY:xenia-ui,BINARY_DIR>)
 xe_target_defaults(xenia-kernel)
 
 # What files titles kept on Live and where to download them.

@@ -24,7 +24,8 @@ LibretroCommandProcessor::~LibretroCommandProcessor() = default;
 void LibretroCommandProcessor::TracePlaybackWroteMemory(uint32_t base_ptr,
                                                          uint32_t length) {}
 
-void LibretroCommandProcessor::RestoreEdramSnapshot(const void* snapshot) {}
+void LibretroCommandProcessor::RestoreEdramSnapshot(const void* snapshot,
+                                                    size_t size_bytes) {}
 
 bool LibretroCommandProcessor::SetupContext() {
   return CommandProcessor::SetupContext();

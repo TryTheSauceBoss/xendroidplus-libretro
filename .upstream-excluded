@@ -116,3 +116,5 @@ tools/xdb-index.py
 .github/workflows/sessions-page.yml
 src/xenia/ui/app_update_wx.cc
 src/xenia/ui/app_update_wx.h
+src/xenia/ui/title_update_dialog_wx.cc
+src/xenia/ui/title_update_dialog_wx.h

@@ -20,8 +20,12 @@
 #include "xenia/base/cvar.h"
 #include "xenia/base/memory.h"
 #include "xenia/base/profiling.h"
+#ifdef XENIA_LIBRETRO
+#include "xenia/kernel/voice_no_host_audio.h"
+#else
 #include "xenia/helper/sdl/sdl_microphone.h"
 #include "xenia/helper/sdl/sdl_speaker.h"
+#endif
 #include "xenia/kernel/kernel_state.h"
 
 DEFINE_string(headset_microphone, "",
