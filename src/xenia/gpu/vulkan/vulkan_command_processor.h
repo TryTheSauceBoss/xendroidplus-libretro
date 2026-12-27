@@ -1096,6 +1096,9 @@ class VulkanCommandProcessor final : public CommandProcessor {
   // Draws recorded into the currently open submission, for
   // vulkan_mid_frame_submission_draws.
   uint32_t draws_since_submission_ = 0;
+  // On Arm Mali and PanVK, at most 30 draw-count submissions a second (from
+  // Xendroid+): each costs more there than it gains.
+  uint64_t last_mid_frame_submit_ns_ = 0;
   // The first submission after the GPU was last awaited until it had nothing
   // left to do (vulkan_drained_submission_draws).
   uint64_t drained_submission_ = 0;

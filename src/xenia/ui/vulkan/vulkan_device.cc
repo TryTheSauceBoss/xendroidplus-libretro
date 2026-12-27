@@ -8,6 +8,7 @@
  */
 
 #include "xenia/ui/vulkan/vulkan_device.h"
+#include "xenia/ui/vulkan/vulkan_driver_quirks.h"
 
 #include "xenia/base/assert.h"
 #include "xenia/base/logging.h"
@@ -830,6 +831,51 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
            properties_1_2_KHR_driver_properties.conformanceVersion.patch);
   }
 
+  // From Xendroid+: which driver this is, and the Arm Mali errata to work
+  // around (PanVK on kbase wrappers may report driverID 0, and isn't the
+  // proprietary driver).
+  const DriverClassification driver_classification = ClassifyVulkanDriver(
+      properties.vendorID, uint32_t(device->properties_.driverID),
+      ext_1_2_KHR_driver_properties
+          ? properties_1_2_KHR_driver_properties.driverName
+          : nullptr,
+      ext_1_2_KHR_driver_properties
+          ? properties_1_2_KHR_driver_properties.driverInfo
+          : nullptr);
+  device->properties_.isPanvk = driver_classification.is_panvk;
+  device->properties_.isArmMaliProprietary =
+      driver_classification.is_arm_proprietary;
+  device->properties_.maliDriverMajor = driver_classification.mali_driver_major;
+  device->properties_.maliDriverMinor = driver_classification.mali_driver_minor;
+  const MaliDriverQuirks mali_quirks = ComputeMaliQuirks(
+      driver_classification.is_arm_proprietary, driver_classification.is_panvk,
+      driver_classification.mali_driver_major,
+      driver_classification.mali_driver_minor,
+      properties.limits.maxDrawIndirectCount <= 1);
+  if (driver_classification.is_panvk) {
+    XELOGI("* Mesa PanVK driver (malisx2: {})",
+           driver_classification.is_malisx2);
+  } else if (driver_classification.is_arm_proprietary) {
+    XELOGI("* Arm Mali driver r{}p{}{}",
+           driver_classification.mali_driver_major,
+           driver_classification.mali_driver_minor,
+           driver_classification.mali_driver_major ? "" : " (version unknown)");
+  }
+  if (with_gpu_emulation) {
+    device->properties_.maliCapSpirv13 = mali_quirks.cap_spirv_13;
+    if (mali_quirks.cap_spirv_13) {
+      XELOGI("* Mali errata: SPIR-V 1.3 at most");
+    }
+    if (!mali_quirks.allow_dynamic_rendering) {
+      XELOGI("* Mali errata: no dynamic rendering, classic render passes");
+    }
+    if (!mali_quirks.allow_extended_dynamic_state) {
+      XELOGI("* Mali errata: no extended dynamic state");
+    }
+  }
+  const bool mali_allow_dynamic_rendering =
+      !with_gpu_emulation || mali_quirks.allow_dynamic_rendering;
+
   XE_UI_VULKAN_LIMIT(maxImageDimension2D)
   XE_UI_VULKAN_LIMIT(maxImageDimension3D)
   XE_UI_VULKAN_LIMIT(maxImageDimensionCube)
@@ -925,7 +971,9 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
   if (properties.apiVersion >= VK_MAKE_API_VERSION(0, 1, 3, 0)) {
     if (with_gpu_emulation) {
       XE_UI_VULKAN_FEATURE_2(features_1_3, shaderDemoteToHelperInvocation);
-      XE_UI_VULKAN_FEATURE_2(features_1_3, dynamicRendering);
+      if (mali_allow_dynamic_rendering) {
+        XE_UI_VULKAN_FEATURE_2(features_1_3, dynamicRendering);
+      }
     }
   } else {
     if (ext_1_3_EXT_shader_demote_to_helper_invocation) {
@@ -936,7 +984,7 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
       }
     }
     if (ext_1_3_KHR_dynamic_rendering) {
-      if (with_gpu_emulation) {
+      if (with_gpu_emulation && mali_allow_dynamic_rendering) {
         XE_UI_VULKAN_FEATURE_2(features_1_3_KHR_dynamic_rendering,
                                dynamicRendering);
       }
@@ -978,6 +1026,14 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
                             shaderRoundingModeRTEFloat32);
     XE_UI_VULKAN_PROPERTY_2(properties_1_2_KHR_shader_float_controls,
                             shaderRoundingModeRTZFloat32);
+    // Older proprietary Mali drivers may miscompile pixel shaders with the
+    // round-toward-zero execution mode (from Xendroid+): rounded in the
+    // shader code instead.
+    if (with_gpu_emulation && !mali_quirks.allow_ps_hw_rtz &&
+        device->properties_.shaderRoundingModeRTZFloat32) {
+      device->properties_.shaderRoundingModeRTZFloat32 = false;
+      XELOGI("* Mali errata: no hardware round-toward-zero");
+    }
   }
 
   if (ext_EXT_fragment_shader_interlock) {
@@ -1172,7 +1228,8 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
 #include "xenia/ui/vulkan/functions/device_1_3_khr_dynamic_rendering.inc"
 #include "xenia/ui/vulkan/functions/device_1_3_khr_maintenance4.inc"
 #include "xenia/ui/vulkan/functions/device_1_3_ext_extended_dynamic_state.inc"
-    device->properties_.extendedDynamicState = true;
+    device->properties_.extendedDynamicState =
+        !with_gpu_emulation || mali_quirks.allow_extended_dynamic_state;
   }
 #undef XE_UI_VULKAN_FUNCTION_PROMOTED
 
@@ -1226,6 +1283,17 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
     if (!device->vkGetDeviceFaultInfoEXT_) {
       device->extensions_.ext_EXT_device_fault = false;
     }
+  }
+
+  // Guest RAM import hangs at the first frame on PanVK (from Xendroid+).
+  if (device->extensions_.ext_EXT_external_memory_host && with_gpu_emulation &&
+      !mali_quirks.allow_external_memory_host) {
+    device->extensions_.ext_EXT_external_memory_host = false;
+    XELOGI("* PanVK: no guest RAM import through host pointers");
+  }
+  // Extended dynamic state 3 isn't used without extended dynamic state.
+  if (!device->properties_.extendedDynamicState) {
+    device->extensions_.ext_EXT_extended_dynamic_state3 = false;
   }
 
   // Optional host-pointer import function - failing to load disables zero-copy.
@@ -1302,6 +1370,25 @@ std::unique_ptr<VulkanDevice> VulkanDevice::CreateIfSupported(
             "too small ({} MB < 256 MB), not using as ReBAR",
             memory_type_index, heap_index, heap_size >> 20);
       }
+    }
+  }
+
+  // On Arm Mali (proprietary and PanVK, #168 of Xendroid+),
+  // vkInvalidateMappedMemoryRanges is DC CIVAC (clean and invalidate), which
+  // can overwrite bytes the GPU has just written to a cache line the CPU
+  // dirtied. Host-visible memory only from HOST_COHERENT types there.
+  if (mali_quirks.enforce_host_coherent_readback &&
+      (device->memory_types_.host_visible &
+       device->memory_types_.host_coherent) != 0) {
+    const uint32_t non_coherent = device->memory_types_.host_visible &
+                                  ~device->memory_types_.host_coherent;
+    if (non_coherent) {
+      device->memory_types_.host_visible &= device->memory_types_.host_coherent;
+      device->memory_types_.host_cached &= device->memory_types_.host_coherent;
+      device->memory_types_.device_local_host_visible &=
+          device->memory_types_.host_coherent;
+      XELOGI("* Mali: only HOST_COHERENT host-visible memory (not 0x{:X})",
+             non_coherent);
     }
   }
 

@@ -8,7 +8,9 @@
  */
 
 #include "xenia/gpu/vulkan/vulkan_command_processor.h"
+#include "xenia/ui/vulkan/vulkan_driver_quirks.h"
 
+#include <chrono>
 #include <cstdarg>
 #include <cstdint>
 #include <cstring>
@@ -111,6 +113,14 @@ DEFINE_bool(
     "Shrink each render pass's render area to the scissors of its draws, so "
     "a mobile (tiled) GPU bins and loads and stores only the part drawn to. "
     "Not on Mesa Turnip. From Xendroid+.",
+    "Vulkan");
+
+DEFINE_int32(
+    vulkan_submission_max_resolves, -1,
+    "End the submission once it has this many resolves, outside a render "
+    "pass. Prevents the kgsl GPU timeout (VK_ERROR_DEVICE_LOST) in resolve "
+    "bursts, such as Forza Horizon 2's on an Adreno 830 under Turnip. -1: 24 "
+    "on Adreno 8xx under Turnip, 0 (no limit) elsewhere. From Xendroid+.",
     "Vulkan");
 
 DEFINE_bool(
@@ -4915,7 +4925,25 @@ bool VulkanCommandProcessor::IssueDraw(xenos::PrimitiveType prim_type,
   }
   if (submission_draws && draws_since_submission_ >= submission_draws &&
       submission_open_ && !scratch_buffer_used_) {
-    EndSubmission(false);
+    const ui::vulkan::VulkanDevice::Properties& device_properties =
+        GetVulkanDevice()->properties();
+    bool rate_capped = false;
+    if (device_properties.isArmMaliProprietary || device_properties.isPanvk) {
+      constexpr uint64_t kMaliMinSubmitIntervalNs = 1'000'000'000ull / 30;
+      const uint64_t now_ns = uint64_t(
+          std::chrono::duration_cast<std::chrono::nanoseconds>(
+              std::chrono::steady_clock::now().time_since_epoch())
+              .count());
+      rate_capped = last_mid_frame_submit_ns_ &&
+                    now_ns - last_mid_frame_submit_ns_ <
+                        kMaliMinSubmitIntervalNs;
+      if (!rate_capped) {
+        last_mid_frame_submit_ns_ = now_ns;
+      }
+    }
+    if (!rate_capped) {
+      EndSubmission(false);
+    }
   }
 
   return true;
@@ -5429,6 +5457,18 @@ bool VulkanCommandProcessor::IssueCopy() {
   }
 
   SubmitRequestedResolve();
+
+  // vulkan_submission_max_resolves (from Xendroid+).
+  const ui::vulkan::VulkanDevice::Properties& device_properties =
+      GetVulkanDevice()->properties();
+  const uint32_t max_resolves = ui::vulkan::EffectiveSubmissionMaxResolves(
+      uint32_t(device_properties.driverID), device_properties.deviceName,
+      cvars::vulkan_submission_max_resolves);
+  if (max_resolves && !in_render_pass_ && submission_open_ &&
+      !scratch_buffer_used_ &&
+      submission_in_progress_.resolve_count >= max_resolves) {
+    EndSubmission(false);
+  }
 
   return true;
 }

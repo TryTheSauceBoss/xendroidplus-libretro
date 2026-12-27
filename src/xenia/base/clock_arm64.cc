@@ -30,7 +30,12 @@ namespace xe {
 XE_NOINLINE
 uint64_t Clock::host_tick_frequency_raw() { return xe_cpu_mrs(CNTFRQ_EL0); }
 XE_NOINLINE
-uint64_t Clock::host_tick_count_raw() { return xe_cpu_mrs(CNTVCT_EL0); }
+uint64_t Clock::host_tick_count_raw() {
+  // The counter may be read ahead of earlier instructions, a previous read of
+  // it included, without the barrier (from Xendroid+).
+  __isb(0xF);
+  return xe_cpu_mrs(CNTVCT_EL0);
+}
 
 }  // namespace xe
 

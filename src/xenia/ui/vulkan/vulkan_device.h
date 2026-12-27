@@ -168,6 +168,16 @@ class VulkanDevice {
 
     VkDriverId driverID = VkDriverId(0);
 
+    // From Xendroid+: Arm Mali drivers, whose workarounds are applied here
+    // (vulkan_driver_quirks.h). The version is r<Major>p<Minor> of the
+    // proprietary driver, 0 if unknown.
+    bool isPanvk = false;
+    bool isArmMaliProprietary = false;
+    uint32_t maliDriverMajor = 0;
+    uint32_t maliDriverMinor = 0;
+    // SPIR-V above 1.3 is broken on the proprietary Mali drivers below r47.
+    bool maliCapSpirv13 = false;
+
     // VK_KHR_shader_float_controls (#198, promoted to 1.2)
 
     bool shaderSignedZeroInfNanPreserveFloat32 = false;

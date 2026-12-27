@@ -4,6 +4,9 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## Unreleased
 
+- Arm Mali GPUs, from Xendroid+: the core recognizes the proprietary Mali driver (and its r<M>p<N> version) and Mesa PanVK, and works around their known bugs. Below r47: SPIR-V 1.3 at most and no hardware round-toward-zero in pixel shaders. Below r52: classic render passes instead of dynamic rendering. Extended dynamic state off on the versions where it breaks. On Mali and PanVK, host-visible memory only from coherent types (stale GPU readback otherwise), and at most 30 draw-count submissions a second. On PanVK, no guest RAM import, which hangs at the first frame. The log names the driver and each workaround used.
+- On Adreno 8xx GPUs under Turnip, a submission ends after 24 resolves, so a burst of them no longer runs into the GPU timeout (device lost), from Xendroid+.
+- The guest clock no longer drifts slower as games read it more often, and reading it takes no lock, from Xendroid+.
 - Two more Xendroid+ speed-ups under Core Options > Xendroid+ Fixes, both off: Skip Repeated Shader Constants and Smaller Memory Watch Blocks (28 switches).
 - Fixed settings a game saves to the profile being lost, from Xendroid+ (#231): profile-wide settings go to the profile itself whatever title the game names, and a game's own settings are kept even before its entry in the profile exists.
 - A game that asks to start its own default executable again (an empty launch path, as Red Dead Redemption does) now restarts instead of quitting to the dashboard, from Xendroid+.

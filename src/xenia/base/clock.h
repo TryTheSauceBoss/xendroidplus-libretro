@@ -10,8 +10,10 @@
 #ifndef XENIA_BASE_CLOCK_H_
 #define XENIA_BASE_CLOCK_H_
 
+#include <atomic>
 #include <chrono>
 #include <cstdint>
+#include <thread>
 
 #include "xenia/base/cvar.h"
 #include "xenia/base/platform.h"
@@ -24,6 +26,118 @@ DECLARE_bool(clock_no_scaling);
 DECLARE_bool(clock_source_raw);
 
 namespace xe {
+
+// value * num / den, rounded down, without the overflow of the product (exact
+// as long as num * den fits in 64 bits, as with the reduced clock ratios).
+inline uint64_t ClockMulDiv64(uint64_t value, uint64_t num, uint64_t den) {
+  if (num == den) {
+    return value;
+  }
+  return (value / den) * num + (value % den) * num / den;
+}
+
+// From Xendroid+: the guest tick count as a line over the host tick count,
+// which every guest thread reads without a lock:
+//
+//   guest = anchor.guest + (host - anchor.host) * numerator / denominator
+//
+// Only a change of the line itself (rate, pause) moves the anchor. Advancing
+// it at every read drops the remainder of every conversion, which slows the
+// guest clock down as reads get more frequent, and counts an interval twice
+// when a thread is preempted between sampling the host clock and storing it.
+class GuestTickLine {
+ public:
+  struct Anchor {
+    uint64_t host = 0;
+    uint64_t guest = 0;
+    uint64_t numerator = 1;
+    uint64_t denominator = 1;
+    bool held = false;
+
+    uint64_t GuestTicksAt(uint64_t host_now) const {
+      // A sample older than the anchor comes from a read that raced with its
+      // change.
+      if (held || host_now <= host) {
+        return guest;
+      }
+      return guest + ClockMulDiv64(host_now - host, numerator, denominator);
+    }
+
+    void MoveTo(uint64_t host_now) {
+      guest = GuestTicksAt(host_now);
+      host = host_now;
+    }
+  };
+
+  explicit GuestTickLine(const Anchor& anchor) { StoreFields(anchor); }
+
+  // The host clock must be sampled before this call. With a sample taken after
+  // it, a thread could compute a time past the one another thread has paused
+  // the clock at in between, and then see it go back.
+  Anchor Load() const {
+    while (true) {
+      const uint32_t sequence = sequence_.load(std::memory_order_acquire);
+      if (!(sequence & 1)) {
+        const Anchor anchor = LoadFields();
+        std::atomic_thread_fence(std::memory_order_acquire);
+        if (sequence_.load(std::memory_order_relaxed) == sequence) {
+          return anchor;
+        }
+      }
+      std::this_thread::yield();
+    }
+  }
+
+  // Exclusive access to the anchor, published at destruction. The caller
+  // serializes writers, and samples the host clock while this is alive.
+  class Writer {
+   public:
+    explicit Writer(GuestTickLine& line)
+        : anchor(line.LoadFields()), line_(line) {
+      line_.sequence_.fetch_add(1, std::memory_order_relaxed);
+      std::atomic_thread_fence(std::memory_order_seq_cst);
+    }
+    ~Writer() {
+      line_.StoreFields(anchor);
+      line_.sequence_.fetch_add(1, std::memory_order_release);
+    }
+    Writer(const Writer&) = delete;
+    Writer& operator=(const Writer&) = delete;
+
+    Anchor anchor;
+
+   private:
+    GuestTickLine& line_;
+  };
+
+ private:
+  Anchor LoadFields() const {
+    Anchor anchor;
+    anchor.host = host_.load(std::memory_order_relaxed);
+    anchor.guest = guest_.load(std::memory_order_relaxed);
+    anchor.numerator = numerator_.load(std::memory_order_relaxed);
+    anchor.denominator = denominator_.load(std::memory_order_relaxed);
+    anchor.held = held_.load(std::memory_order_relaxed);
+    return anchor;
+  }
+
+  void StoreFields(const Anchor& anchor) {
+    host_.store(anchor.host, std::memory_order_relaxed);
+    guest_.store(anchor.guest, std::memory_order_relaxed);
+    numerator_.store(anchor.numerator, std::memory_order_relaxed);
+    denominator_.store(anchor.denominator, std::memory_order_relaxed);
+    held_.store(anchor.held, std::memory_order_relaxed);
+  }
+
+  // On a cache line of its own: written a few times a session, read by every
+  // core on every guest time base read.
+  alignas(64) std::atomic<uint32_t> sequence_{0};
+  std::atomic<bool> held_{false};
+  std::atomic<uint64_t> host_{0};
+  std::atomic<uint64_t> guest_{0};
+  std::atomic<uint64_t> numerator_{1};
+  std::atomic<uint64_t> denominator_{1};
+};
 
 // chrono APIs in xenia/base/chrono.h are preferred
 

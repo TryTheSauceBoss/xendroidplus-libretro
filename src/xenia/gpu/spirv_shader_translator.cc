@@ -274,7 +274,11 @@ SpirvShaderTranslator::Features::Features(
   } else {
     // Auto-detect based on actual driver support testing.
     // Use cached result if already detected.
-    if (g_cached_spirv_version.has_value()) {
+    if (vulkan_device->properties().maliCapSpirv13) {
+      // Arm Mali proprietary below r47 (from Xendroid+).
+      spirv_version = spv::Spv_1_3;
+      XELOGI("SPIR-V 1.3 (Mali driver below r47)");
+    } else if (g_cached_spirv_version.has_value()) {
       spirv_version = g_cached_spirv_version.value();
     } else {
       // Test SPIR-V 1.5, fall back to 1.0 if it fails.
