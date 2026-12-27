@@ -912,7 +912,7 @@ class SpirvShaderTranslator : public ShaderTranslator {
   bool IsAlphaTestAndCoverageDisabled() const {
     return IsExecutionModeEarlyFragmentTests() ||
            (is_pixel_shader() &&
-            GetHostRtShaderModification().pixel.depth_stencil_mode ==
+            GetSpirvShaderModification().pixel.depth_stencil_mode ==
                 Modification::DepthStencilMode::kNoAlphaTests);
   }
 
