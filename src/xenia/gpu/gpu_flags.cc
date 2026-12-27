@@ -162,30 +162,6 @@ bool IsGpuDebugMarkersEnabled() {
   return result;
 }
 
-// TODO(Triang3l): Make accuracy (ROV/FSI) the default when it's optimized
-// better (for instance, using static shader modifications to pass render
-// target parameters).
-DEFINE_string(
-    render_target_path, "performance",
-    "Render target emulation path to use across all GPU backends.\n"
-    "Use: [performance, accuracy]\n"
-    " performance:\n"
-    "  Host render targets and fixed-function blending and depth/stencil "
-    "testing, copying between render targets when needed.\n"
-    "  Lower accuracy (limited pixel format support).\n"
-    "  Performance limited primarily by render target layout changes requiring "
-    "copying, but generally higher.\n"
-    "  Maps to 'fbo' on Vulkan and 'rtv' on D3D12.\n"
-    " accuracy:\n"
-    "  Manual pixel packing, blending and depth/stencil testing, with free "
-    "render target layout changes.\n"
-    "  Requires GPU supporting fragment shader interlock (Vulkan) or "
-    "rasterizer-ordered views (D3D12).\n"
-    "  Highest accuracy (all pixel formats handled in software).\n"
-    "  Performance limited primarily by overdraw.\n"
-    "  Maps to 'fsi' on Vulkan and 'rov' on D3D12.",
-    "GPU");
-
 DEFINE_bool(submit_on_primary_buffer_end, true,
             "Submit the command buffer when a PM4 primary buffer ends if it's "
             "possible to submit immediately to try to reduce frame latency.",
@@ -239,17 +215,13 @@ DEFINE_bool(
     "GPU");
 
 DEFINE_bool(
-    readback_resolve_half_pixel_offset, false,
-    "When resolution scaling is active, sample from the center of each scaled "
-    "pixel block during readback resolve instead of the top-left corner. May "
-    "improve image quality in some cases but can break games that rely on "
-    "reading back specific pixel values (e.g., for gamma detection).",
+    readback_resolve_half_pixel_offset, true,
+    "When resolution scaling is active, read back the first sample past the "
+    "center of each scaled pixel block instead of the top-left one. It is the "
+    "closest to the 1x pixel center that guest code rounding pixel positions "
+    "down still places in that pixel.",
     "GPU");
-
-DEFINE_bool(gpu_3d_to_2d_texture, true,
-            "Handle shaders that sample 3D textures as 2D by creating a 2D "
-            "texture from slice 0 of the guest memory.",
-            "GPU");
+UPDATE_from_bool(readback_resolve_half_pixel_offset, 2026, 12, 6, 14, false);
 
 DEFINE_int32(anisotropic_override, -1,
              "Forces anisotropic filtering (AF) for eligible textures.\n"
@@ -271,37 +243,23 @@ DEFINE_bool(use_fuzzy_alpha_epsilon, false,
             "GPU");
 
 DEFINE_bool(
-    force_depth_clamp, false,
-    "Use host depth clamping instead of near and far plane clipping when "
-    "guest clipping is enabled. X/Y/W clipping is unaffected. On Vulkan, "
-    "this requires depthClamp support.",
-    "GPU");
-
-DEFINE_bool(
     alu_round_toward_zero, true,
-    "Round vertex shader ALU sums and products toward zero, with unfused "
+    "Round shader ALU sums and products toward zero, with unfused "
     "multiply-adds and overflow saturating, instead of rounding to nearest "
     "even. This is what the Xenos does and fixes bad geometry in several "
-    "Volition Engine titles. Pixel shaders keep rounding to nearest, the "
-    "extra instructions per operation are too slow there. Unless the host "
-    "GPU supports the rounding mode, vertex shaders only round results that "
-    "may reach a vertex fetch index, the address register, a memory export "
-    "or a floor, trunc or frc this way.",
+    "Volition Engine titles. Pixel shaders do this only when the host GPU "
+    "supports the rounding mode, the extra instructions per operation are "
+    "too slow there. Without it, vertex shaders only round results that may "
+    "reach a vertex fetch index, the address register, a memory export, a "
+    "floor, trunc or frc, or the position's Z or W this way.",
     "GPU");
-
-DEFINE_bool(xenos_sample_positions, false,
-            "Rasterize 2x and 4x MSAA render targets at the Xenos sample "
-            "positions, like real hardware, if the GPU and driver support it.\n"
-            "Only applies to RTV/FBO - ROV/FSI render targets always use Xenos "
-            "positions since they safely map coverage and calculate depth "
-            "in-shader.",
-            "GPU");
 
 DEFINE_bool(texture_point_snap, false,
             "Snap normalized point sampled 2D texture coordinates to texel "
-            "centers, and pick the guest texel when the resolution is scaled. "
-            "Fixes texture seams in titles that use virtual textures, e.g. "
-            "idTech 5, but may cause rendering issues in other titles.",
+            "centers and pick the texel the guest pixel center samples when "
+            "the resolution is scaled. Fixes exploding characters in Dragon's "
+            "Dogma at 3x and 4x resolution scaling but may cause rendering "
+            "issues in other titles.",
             "GPU");
 
 DEFINE_bool(texture_border_color_frac, true,
@@ -310,3 +268,9 @@ DEFINE_bool(texture_border_color_frac, true,
             "uses it to apply border colors. Disabling it returns 0 and "
             "texture borders come out black in original Xbox titles.",
             "GPU");
+
+DEFINE_bool(texture_float16_byte_filter, true,
+            "Filter 16-bit float textures like the Xbox 360, which blends the "
+            "high and low bytes of each value separately. Disabling it uses "
+            "host filtering. Vulkan only.",
+            "GPU.Debug");

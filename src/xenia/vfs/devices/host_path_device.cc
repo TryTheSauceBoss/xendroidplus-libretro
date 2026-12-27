@@ -68,8 +68,8 @@ Entry* HostPathDevice::ResolvePath(const std::string_view path) {
 
 namespace {
 
-// Content-type folders are named with an 8-digit hex value (e.g. 00000001).
-bool IsContentTypeName(const std::string& name) {
+// Title and content-type folders are named with an 8-digit hex value.
+bool IsHexIdName(const std::string& name) {
   if (name.size() != 8) {
     return false;
   }
@@ -81,6 +81,13 @@ bool IsContentTypeName(const std::string& name) {
     }
   }
   return true;
+}
+
+// Whether |entry| is a content-type folder (e.g. 00000001), which only a
+// title's folder holds.
+bool IsContentTypeFolder(const Entry* entry) {
+  return IsHexIdName(entry->name()) && entry->parent() &&
+         IsHexIdName(entry->parent()->name());
 }
 
 // A single-file content package is a directory holding one payload file. The
@@ -160,6 +167,13 @@ uint32_t HostPathDevice::available_allocation_units() const {
   return BytesToUnits(QueryHostSpace(host_path_).available, *this);
 }
 
+Entry* HostPathDevice::AddEntry(HostPathEntry* parent,
+                                std::unique_ptr<HostPathEntry> entry) {
+  auto global_lock = global_critical_region_.Acquire();
+  parent->children_.push_back(std::move(entry));
+  return parent->children_.back().get();
+}
+
 void HostPathDevice::PopulateEntry(HostPathEntry* parent_entry) {
   std::vector<std::filesystem::path> ancestors;
   PopulateEntry(parent_entry, ancestors);
@@ -198,7 +212,7 @@ void HostPathDevice::PopulateEntry(
     // sees the save instead of an empty directory.
     if (collapse_content_packages_ &&
         child_info.type == xe::filesystem::FileInfo::Type::kDirectory &&
-        IsContentTypeName(parent_entry->name())) {
+        IsContentTypeFolder(parent_entry)) {
       const auto package_dir = parent_entry->host_path() / child_info.name;
       xe::filesystem::FileInfo payload;
       if (ResolveSinglePackagePayload(package_dir, payload)) {

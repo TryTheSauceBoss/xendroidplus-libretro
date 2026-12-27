@@ -32,24 +32,6 @@ endforeach()
 file(WRITE "${_xe_data_cc}.tmp" "${_xe_data_text}")
 file(COPY_FILE "${_xe_data_cc}.tmp" "${_xe_data_cc}" ONLY_IF_DIFFERENT)
 target_sources(xenia-libretro PRIVATE "${_xe_data_cc}")
-if(WIN32)
-  target_sources(xenia-libretro PRIVATE libretro_d3d12_presenter.cc)
-  # dxil.dll, D3D12's shader validator, carried inside the core as a resource
-  # the core writes out to its system folder, so the core is one file
-  set(XENIA_LIBRETRO_DXIL "$ENV{XENIA_LIBRETRO_DXIL}" CACHE FILEPATH
-      "dxil.dll to embed in the core")
-  if(XENIA_LIBRETRO_DXIL)
-    if(NOT EXISTS "${XENIA_LIBRETRO_DXIL}")
-      message(FATAL_ERROR "XENIA_LIBRETRO_DXIL: no ${XENIA_LIBRETRO_DXIL}")
-    endif()
-    file(TO_CMAKE_PATH "${XENIA_LIBRETRO_DXIL}" _xe_dxil)
-    file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/dxil.rc"
-         "XENIA_DXIL RCDATA \"${_xe_dxil}\"\n")
-    target_sources(xenia-libretro PRIVATE
-                   "${CMAKE_CURRENT_BINARY_DIR}/dxil.rc")
-    target_compile_definitions(xenia-libretro PRIVATE XENIA_LIBRETRO_DXIL)
-  endif()
-endif()
 
 # RetroArch's names: xenia_edge_libretro.so / .dll / .dylib, and
 # xenia_edge_libretro_android.so on Android
@@ -132,17 +114,12 @@ if(XE_TARGET_X86_64)
 elseif(XE_TARGET_AARCH64)
   list(APPEND _xe_libretro_libs xenia-cpu-backend-a64)
 endif()
-if(WIN32)
-  list(APPEND _xe_libretro_libs xenia-gpu-d3d12 xenia-ui-d3d12)
-endif()
 
 # On Linux the static libraries' circular references are resolved by the
 # link group the top-level CMakeLists.txt wraps every link in
 target_link_libraries(xenia-libretro PRIVATE ${_xe_libretro_libs})
 
-if(WIN32)
-  target_link_libraries(xenia-libretro PRIVATE d3d12 dxgi)
-elseif(ANDROID)
+if(ANDROID)
   target_link_libraries(xenia-libretro PRIVATE android log)
   # FFmpeg's assembly reaches its tables PC-relative, which a shared object
   # allows only for symbols bound inside it

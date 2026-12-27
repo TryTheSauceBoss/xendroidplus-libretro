@@ -4,6 +4,8 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## Unreleased
 
+- Merged upstream Xenia Edge 5f0a3a6 (from 0b9bcb5), 785 commits: render target fixes (7e3 and unorm formats, raw resolves, EQUAL depth tests after float24 depth writes, partial clears near the end of EDRAM), resolution scaling fixes (seams in 2D drawing and at texture page boundaries, unwritten edges, half-resolution passes, vertex fetch addresses moved to the pixel center), texture rounding and sampling fixes, guest threads always on fibers, faster waits, title update matching by encryption key, and more.
+- Upstream dropped its Direct3D 12 backend, and so does the core: Vulkan is the GPU backend on every platform, and the Graphics API option is gone. The Windows core no longer carries dxil.dll; system/Xenia-Edge/D3D12/ can be deleted.
 - Merged upstream Xenia Edge 0b9bcb5 (from 074d3f0): many XMA audio fixes (stalls after loop jumps, one-shot sounds looping, output running late, split frames), kernel fixes and PPC float accuracy fixes.
 - Install Content as in standalone Xenia Edge: packages (DLC, title updates and others) put in system/Xenia-Edge/install, in its root or in subfolders, are installed into content at the next start of the core, with any game, and removed from install. A file that cannot be installed stays there and RetroArch shows its name (NNshi).
 - Log Level has None, the new default: no xenia.log, and RetroArch's log gets only what the core says when a game starts (its version, the title ID, the Graphics API) and errors that stop it, without Xenia's run-time messages or the core's run stats (NNshi).

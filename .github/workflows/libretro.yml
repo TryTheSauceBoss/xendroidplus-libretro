@@ -85,25 +85,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Mesa's spirv_to_dxil, D3D12's shader backend, is built by meson
       - name: Setup
         run: |
           git submodule update --init --depth=1 -j $env:NUMBER_OF_PROCESSORS (Select-String -CaseSensitive '(?<=path = )(?!third_party/(MoltenVK|SPIRV-Cross)$).+' .gitmodules).Matches.Value
-          python -m pip install --upgrade meson mako pyyaml packaging
           python xenia-build.py slang
           python xenia-build.py fetchdata
-
-      # Direct3D 12's shader validator, which the D3D12 backend needs and
-      # standalone downloads at run time; the core carries it inside instead
-      # and writes it to system/Xenia-Edge/D3D12/. From a pinned
-      # DirectXShaderCompiler release (MIT).
-      - name: dxil.dll
-        shell: bash
-        run: |
-          curl -sSL -o dxc.zip https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.9.2609/dxc_2026_09_29.zip
-          mkdir -p dxc
-          python -c "import zipfile; open('dxc/dxil.dll','wb').write(zipfile.ZipFile('dxc.zip').read('bin/x64/dxil.dll'))"
-          echo "XENIA_LIBRETRO_DXIL=$GITHUB_WORKSPACE/dxc/dxil.dll" >> $GITHUB_ENV
 
       - name: Build
         run: python xenia-build.py build --config=Release --target=xenia-libretro -- -- -k 0

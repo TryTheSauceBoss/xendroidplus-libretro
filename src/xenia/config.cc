@@ -205,15 +205,16 @@ void MigrateLegacyCvars(const toml::table& config) {
           auto new_cvar = (*cvar::ConfigVars).find(alias.new_name);
           if (new_cvar != (*cvar::ConfigVars).end()) {
             auto config_var = static_cast<cvar::IConfigVar*>(new_cvar->second);
-            // If new_value is "*", copy the original value as-is
-            std::string final_value =
-                (alias.new_value == "*") ? var_value : alias.new_value;
-            // A bool doesn't load from a string node.
-            if (dynamic_cast<cvar::ConfigVar<bool>*>(config_var)) {
-              toml::value new_value(final_value == "true");
+            // A new value of "*" copies the old one as it is, whatever its
+            // type.
+            if (alias.new_value == "*") {
+              config_var->LoadConfigValue(&value);
+            } else if (dynamic_cast<cvar::ConfigVar<bool>*>(config_var)) {
+              // A bool doesn't load from a string node.
+              toml::value new_value(alias.new_value == "true");
               config_var->LoadConfigValue(&new_value);
             } else {
-              toml::value new_value(final_value);
+              toml::value new_value(alias.new_value);
               config_var->LoadConfigValue(&new_value);
             }
             // Loading the old value under the same name, now of another type,
@@ -392,7 +393,18 @@ uint32_t LoadGameConfigForFile(const std::filesystem::path& game_path) {
       toml::path config_key =
           toml::path(config_var->category() + "." + config_var->name());
 
-      const auto config_key_node = config.at_path(config_key);
+      auto config_key_node = config.at_path(config_key);
+      // A renamed cvar also loads from its old name.
+      for (const auto& alias : xe::ui::GetCvarAliases()) {
+        if (config_key_node) {
+          break;
+        }
+        if (alias.new_name == config_var->name() &&
+            alias.old_name != alias.new_name && alias.old_value == "*") {
+          config_key_node = config.at_path(
+              toml::path(config_var->category() + "." + alias.old_name));
+        }
+      }
       if (config_key_node) {
         if (!LoadAliasedGameConfigValue(config_var, *config_key_node.node())) {
           config_var->LoadGameConfigValue(config_key_node.node());
@@ -431,7 +443,11 @@ void SaveGameConfig(uint32_t title_id, const toml::table& config_table) {
 
     file << "# Game-specific config overrides\n";
     file << "# Title ID: " << fmt::format("{:08X}", title_id) << "\n\n";
-    file << config_table << "\n";
+    // Double quotes, like the main config.
+    file << toml::toml_formatter(config_table,
+                                 toml::toml_formatter::default_flags &
+                                     ~toml::format_flags::allow_literal_strings)
+         << "\n";
     file.close();
 
     XELOGI("Saved game config for title {:08X}", title_id);
@@ -627,7 +643,9 @@ void SaveConfig() {
       }
       last_category = config_var->category();
       last_multiline_description = false;
-      sb.AppendFormat("[{}]\n", last_category);
+      // TOML needs quotes around names with spaces.
+      const bool quoted = last_category.find(' ') != std::string::npos;
+      sb.AppendFormat(quoted ? "[\"{}\"]\n" : "[{}]\n", last_category);
     } else if (last_multiline_description) {
       last_multiline_description = false;
       sb.Append('\n');

@@ -12,11 +12,13 @@
 
 #include <array>
 #include <memory>
+#include <mutex>
 #include <optional>
 
 #include "xenia/kernel/xam/achievement_manager.h"
 #include "xenia/kernel/xam/app_manager.h"
 #include "xenia/kernel/xam/content_manager.h"
+#include "xenia/kernel/xam/dash_mouse.h"
 #include "xenia/kernel/xam/profile_manager.h"
 #include "xenia/kernel/xam/user_tracker.h"
 #include "xenia/kernel/xam/xam.h"
@@ -48,6 +50,7 @@ class XamState {
   ProfileManager* profile_manager() const { return profile_manager_.get(); }
 
   UserTracker* user_tracker() const { return user_tracker_.get(); }
+  DashMouse* dash_mouse() const { return dash_mouse_.get(); }
   SpaInfo* spa_info() const { return spa_info_.get(); }
 
   UserProfile* GetUserProfile(uint32_t user_index) const;
@@ -86,6 +89,15 @@ class XamState {
   // 0 when it can't be loaded.
   std::optional<uint32_t> common_string_table_;
 
+  // Set between XCustomRegisterDynamicActions and its unregister call.
+  std::atomic<bool> dynamic_actions_registered_ = false;
+
+  // XAuth's state from the title's XampXAuthStartup calls. The count goes
+  // negative on a shutdown without a matching startup.
+  std::mutex xauth_mutex_;
+  int32_t xauth_start_count_ = 0;
+  uint32_t xauth_title_buffer_ = 0;
+
  private:
   void LoadLanguageLocaleFallback();
   void LoadLanguageTypefacePatch();
@@ -98,6 +110,7 @@ class XamState {
   std::unique_ptr<UserTracker> user_tracker_;
   std::unique_ptr<AchievementManager> achievement_manager_;
   std::unique_ptr<ProfileManager> profile_manager_;
+  std::unique_ptr<DashMouse> dash_mouse_;
 
   std::unique_ptr<SpaInfo> spa_info_;
 

@@ -25,9 +25,6 @@
 
 #include "libretro.h"
 #include "libretro_vulkan.h"
-#ifdef _WIN32
-#include "libretro_d3d12.h"
-#endif
 #include "libretro_core_options.h"
 
 // Xenia headers
@@ -47,9 +44,6 @@
 
 // CVars declared in .cc files - DECLARE for direct assignment.
 DECLARE_bool(use_50Hz_mode);
-#ifdef _WIN32
-DECLARE_path(d3d12_runtime_path);
-#endif
 #ifndef __ANDROID__
 DECLARE_path(log_file);  // not on Android, where Xenia logs to logcat
 #endif
@@ -92,15 +86,9 @@ DECLARE_bool(break_on_unimplemented_instructions);
 DECLARE_bool(scribble_heap);
 DECLARE_int32(scribble_heap_value);
 DECLARE_bool(disable_context_promotion);
-#ifdef _WIN32
-#include "xenia/gpu/d3d12/d3d12_graphics_system.h"
-#endif
 #include "xenia/gpu/vulkan/vulkan_graphics_system.h"
 #include "xenia/ui/presenter.h"
 #include "libretro_vk_presenter.h"
-#ifdef _WIN32
-#include "libretro_d3d12_presenter.h"
-#endif
 #include "xenia/vfs/virtual_file_system.h"
 #include "xenia/kernel/kernel_state.h"
 #include "xenia/kernel/xam/xam_ui.h"
@@ -334,32 +322,6 @@ static bool xenia_vk_create_device(
 static void xenia_vk_destroy_device(void) {
     libretro_vk_destroy_shared_device();
 }
-
-#ifdef _WIN32
-/* ================================================================== */
-/*  D3D12 HW render state                                              */
-/* ================================================================== */
-struct D3D12FrameResources {
-    ID3D12Resource *texture;
-    ID3D12Resource *upload_buffer;
-    void *upload_mapped;
-    ID3D12CommandAllocator *cmd_alloc;
-    ID3D12GraphicsCommandList *cmd_list;
-    ID3D12Fence *fence;
-    HANDLE fence_event;
-    UINT64 fence_value;
-    uint32_t width;
-    uint32_t height;
-};
-
-static const struct retro_hw_render_interface_d3d12 *d3d12_hw = nullptr;
-static constexpr int D3D12_NUM_FRAMES = 2;
-static D3D12FrameResources d3d12_frames[D3D12_NUM_FRAMES] = {};
-static int d3d12_frame_idx = 0;
-static bool d3d12_hw_render_active = false;
-#else
-static bool d3d12_hw_render_active = false;
-#endif
 
 /* ================================================================== */
 /*  Logging                                                            */
@@ -599,134 +561,6 @@ static void vulkan_context_destroy(void) {
     memset(&vk_current_image, 0, sizeof(vk_current_image));
 }
 
-#ifdef _WIN32
-/* ================================================================== */
-/*  D3D12 HW render helpers                                            */
-/* ================================================================== */
-static void d3d12_destroy_frame(D3D12FrameResources &f) {
-    if (f.upload_mapped && f.upload_buffer) {
-        f.upload_buffer->Unmap(0, nullptr);
-        f.upload_mapped = nullptr;
-    }
-    if (f.cmd_list)   { f.cmd_list->Release();   f.cmd_list = nullptr; }
-    if (f.cmd_alloc)  { f.cmd_alloc->Release();  f.cmd_alloc = nullptr; }
-    if (f.fence)      { f.fence->Release();      f.fence = nullptr; }
-    if (f.fence_event){ CloseHandle(f.fence_event); f.fence_event = nullptr; }
-    if (f.upload_buffer) { f.upload_buffer->Release(); f.upload_buffer = nullptr; }
-    if (f.texture)    { f.texture->Release();    f.texture = nullptr; }
-    f.fence_value = 0;
-    f.width = f.height = 0;
-}
-
-static bool d3d12_create_frame(D3D12FrameResources &f,
-                                ID3D12Device *device,
-                                uint32_t w, uint32_t h) {
-    HRESULT hr;
-
-    // Command allocator + list
-    hr = device->CreateCommandAllocator(
-        D3D12_COMMAND_LIST_TYPE_DIRECT,
-        IID_PPV_ARGS(&f.cmd_alloc));
-    if (FAILED(hr)) return false;
-
-    hr = device->CreateCommandList(
-        0, D3D12_COMMAND_LIST_TYPE_DIRECT,
-        f.cmd_alloc, nullptr,
-        IID_PPV_ARGS(&f.cmd_list));
-    if (FAILED(hr)) return false;
-    f.cmd_list->Close();
-
-    // Fence
-    hr = device->CreateFence(0, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&f.fence));
-    if (FAILED(hr)) return false;
-    f.fence_event = CreateEvent(nullptr, FALSE, FALSE, nullptr);
-    f.fence_value = 0;
-
-    // Texture: DEFAULT heap, COPY_DEST ??? COPY_SOURCE
-    D3D12_RESOURCE_DESC tex_desc = {};
-    tex_desc.Dimension = D3D12_RESOURCE_DIMENSION_TEXTURE2D;
-    tex_desc.Width = w;
-    tex_desc.Height = h;
-    tex_desc.DepthOrArraySize = 1;
-    tex_desc.MipLevels = 1;
-    tex_desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-    tex_desc.SampleDesc.Count = 1;
-    tex_desc.Layout = D3D12_TEXTURE_LAYOUT_UNKNOWN;
-    tex_desc.Flags = D3D12_RESOURCE_FLAG_NONE;
-
-    D3D12_HEAP_PROPERTIES default_heap = {};
-    default_heap.Type = D3D12_HEAP_TYPE_DEFAULT;
-    hr = device->CreateCommittedResource(
-        &default_heap, D3D12_HEAP_FLAG_NONE,
-        &tex_desc, D3D12_RESOURCE_STATE_COPY_DEST,
-        nullptr, IID_PPV_ARGS(&f.texture));
-    if (FAILED(hr)) return false;
-
-    // Upload buffer (row-pitch aligned)
-    UINT64 upload_size = 0;
-    D3D12_PLACED_SUBRESOURCE_FOOTPRINT layout = {};
-    device->GetCopyableFootprints(&tex_desc, 0, 1, 0, &layout, nullptr, nullptr, &upload_size);
-
-    D3D12_RESOURCE_DESC buf_desc = {};
-    buf_desc.Dimension = D3D12_RESOURCE_DIMENSION_BUFFER;
-    buf_desc.Width = upload_size;
-    buf_desc.Height = 1;
-    buf_desc.DepthOrArraySize = 1;
-    buf_desc.MipLevels = 1;
-    buf_desc.SampleDesc.Count = 1;
-    buf_desc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
-
-    D3D12_HEAP_PROPERTIES upload_heap = {};
-    upload_heap.Type = D3D12_HEAP_TYPE_UPLOAD;
-    hr = device->CreateCommittedResource(
-        &upload_heap, D3D12_HEAP_FLAG_NONE,
-        &buf_desc, D3D12_RESOURCE_STATE_GENERIC_READ,
-        nullptr, IID_PPV_ARGS(&f.upload_buffer));
-    if (FAILED(hr)) return false;
-
-    // Persistently map
-    D3D12_RANGE read_range = {0, 0};
-    hr = f.upload_buffer->Map(0, &read_range, &f.upload_mapped);
-    if (FAILED(hr)) return false;
-
-    f.width = w;
-    f.height = h;
-    return true;
-}
-
-static void d3d12_context_reset(void) {
-    const struct retro_hw_render_interface *iface = nullptr;
-    if (!core_state.environ_cb(RETRO_ENVIRONMENT_GET_HW_RENDER_INTERFACE, &iface) ||
-        !iface ||
-        iface->interface_type != RETRO_HW_RENDER_INTERFACE_D3D12 ||
-        iface->interface_version < RETRO_HW_RENDER_INTERFACE_D3D12_VERSION) {
-        xenia_log(RETRO_LOG_ERROR,
-                  "Failed to get D3D12 HW render interface (type=%d ver=%u)\n",
-                  iface ? iface->interface_type : -1,
-                  iface ? iface->interface_version : 0);
-        d3d12_hw_render_active = false;
-        return;
-    }
-    d3d12_hw = (const struct retro_hw_render_interface_d3d12 *)iface;
-    d3d12_hw_render_active = true;
-    xenia_log_detail(RETRO_LOG_INFO,
-              "D3D12 HW render interface acquired (ver %u, device %p)\n",
-              d3d12_hw->interface_version, (void *)d3d12_hw->device);
-}
-
-static void d3d12_destroy_all_frames(void) {
-    for (int i = 0; i < D3D12_NUM_FRAMES; i++)
-        d3d12_destroy_frame(d3d12_frames[i]);
-    d3d12_frame_idx = 0;
-}
-
-static void d3d12_context_destroy(void) {
-    d3d12_destroy_all_frames();
-    d3d12_hw = nullptr;
-    d3d12_hw_render_active = false;
-}
-#endif /* _WIN32 */
-
 /* ================================================================== */
 /*  Core options helper (operates on xenia_core_state)                 */
 /* ================================================================== */
@@ -749,10 +583,6 @@ static std::atomic<bool> s_dialog_notices{true};
 static std::filesystem::path xenia_root_dir(void) {
     return std::filesystem::path(core_state.system_dir) / "Xenia-Edge";
 }
-
-// No D3D12 device on this Windows machine: the Graphics API option is hidden
-// (retro_set_environment), at every publish
-static bool s_hide_graphics_api = false;
 
 // The core options, and with a game whose patches the core has the Patch
 // Manager category after them: one option per patch, published again once
@@ -784,11 +614,6 @@ static void publish_core_options(void) {
     options_us.definitions = defs.data();
     bool categories_supported = false;
     libretro_set_core_options(core_state.environ_cb, &categories_supported);
-    if (s_hide_graphics_api) {
-        struct retro_core_option_display display = {
-            XENIA_OPT_GRAPHICS_API, false};
-        core_state.environ_cb(RETRO_ENVIRONMENT_SET_CORE_OPTIONS_DISPLAY, &display);
-    }
 }
 
 // Each patch file of the game, as bundled, with is_enabled from its option,
@@ -1306,128 +1131,6 @@ static void update_video_vulkan(void) {
     vk_hand_over(f, w, h);
 }
 
-#ifdef _WIN32
-static void update_video_d3d12(void) {
-    if (!d3d12_hw_render_active || !d3d12_hw) {
-        update_video();
-        return;
-    }
-
-    // Step 1: Capture with persistent resources (no per-frame alloc)
-    const void* blit_data = nullptr;
-    uint32_t w = 0, h = 0;
-    if (!lr_graphics || !lr_graphics->presenter() ||
-        !libretro_d3d12_capture_gpu_blit(lr_graphics->presenter(),
-                                          blit_data, w, h) ||
-        !blit_data || w == 0 || h == 0) {
-        core_state.video_cb(RETRO_HW_FRAME_BUFFER_VALID, 0, 0, 0);
-        return;
-    }
-
-    // Step 2: Upload to frontend D3D12 texture
-    ID3D12Device *device = d3d12_hw->device;
-
-    // Pick next frame slot (double-buffered, avoid CPU-GPU stalls)
-    D3D12FrameResources &f = d3d12_frames[d3d12_frame_idx];
-    d3d12_frame_idx = (d3d12_frame_idx + 1) % D3D12_NUM_FRAMES;
-
-    // Recreate resources if dimensions changed
-    if (f.width != w || f.height != h) {
-        // Wait for slot's prior work before destroying
-        if (f.fence && f.fence_value > 0) {
-            if (f.fence->GetCompletedValue() < f.fence_value) {
-                f.fence->SetEventOnCompletion(f.fence_value, f.fence_event);
-                WaitForSingleObject(f.fence_event, INFINITE);
-            }
-        }
-        d3d12_destroy_frame(f);
-        if (!d3d12_create_frame(f, device, w, h)) {
-            xenia_log(RETRO_LOG_ERROR,
-                      "Failed to create D3D12 frame resources %ux%u\n", w, h);
-            d3d12_hw_render_active = false;
-            update_video();
-            return;
-        }
-    }
-
-    // Wait for slot's prior GPU work (2 frames ago, usually done)
-    if (f.fence_value > 0) {
-        if (f.fence->GetCompletedValue() < f.fence_value) {
-            f.fence->SetEventOnCompletion(f.fence_value, f.fence_event);
-            WaitForSingleObject(f.fence_event, INFINITE);
-        }
-    }
-
-    // Copy pixels to upload buffer (row-pitch aligned)
-    D3D12_RESOURCE_DESC tex_desc = f.texture->GetDesc();
-    D3D12_PLACED_SUBRESOURCE_FOOTPRINT layout = {};
-    device->GetCopyableFootprints(&tex_desc, 0, 1, 0, &layout, nullptr, nullptr, nullptr);
-
-    uint8_t *dst = (uint8_t *)f.upload_mapped + layout.Offset;
-    const uint8_t *src = (const uint8_t *)blit_data;
-    uint32_t src_pitch = w * 4;
-    uint32_t dst_pitch = layout.Footprint.RowPitch;
-    for (uint32_t row = 0; row < h; row++) {
-        memcpy(dst + row * dst_pitch, src + row * src_pitch, src_pitch);
-    }
-
-    // Record commands
-    f.cmd_alloc->Reset();
-    f.cmd_list->Reset(f.cmd_alloc, nullptr);
-
-    // Transition: COPY_SOURCE ??? COPY_DEST (after first frame)
-    if (f.fence_value > 0) {
-        D3D12_RESOURCE_BARRIER barrier = {};
-        barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
-        barrier.Transition.pResource = f.texture;
-        barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_COPY_SOURCE;
-        barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_COPY_DEST;
-        barrier.Transition.Subresource = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES;
-        f.cmd_list->ResourceBarrier(1, &barrier);
-    }
-
-    // Copy upload buffer ??? texture
-    D3D12_TEXTURE_COPY_LOCATION dst_loc = {};
-    dst_loc.pResource = f.texture;
-    dst_loc.Type = D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX;
-    dst_loc.SubresourceIndex = 0;
-
-    D3D12_TEXTURE_COPY_LOCATION src_loc = {};
-    src_loc.pResource = f.upload_buffer;
-    src_loc.Type = D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT;
-    src_loc.PlacedFootprint = layout;
-
-    f.cmd_list->CopyTextureRegion(&dst_loc, 0, 0, 0, &src_loc, nullptr);
-
-    // Transition: COPY_DEST ??? COPY_SOURCE (required)
-    {
-        D3D12_RESOURCE_BARRIER barrier = {};
-        barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
-        barrier.Transition.pResource = f.texture;
-        barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_COPY_DEST;
-        barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_COPY_SOURCE;
-        barrier.Transition.Subresource = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES;
-        f.cmd_list->ResourceBarrier(1, &barrier);
-    }
-
-    f.cmd_list->Close();
-
-    // Execute on the frontend's command queue
-    ID3D12CommandList *lists[] = { f.cmd_list };
-    d3d12_hw->queue->ExecuteCommandLists(1, lists);
-
-    // Signal fence
-    f.fence_value++;
-    d3d12_hw->queue->Signal(f.fence, f.fence_value);
-
-    // Pass the texture to the frontend
-    d3d12_hw->set_texture(d3d12_hw->handle, f.texture, DXGI_FORMAT_R8G8B8A8_UNORM);
-
-    // Signal to RetroArch that a HW frame is ready
-    core_state.video_cb(RETRO_HW_FRAME_BUFFER_VALID, w, h, 0);
-}
-#endif /* _WIN32 */
-
 /* ================================================================== */
 /*  Xenia lifecycle (C++ internal)                                     */
 /* ================================================================== */
@@ -1450,35 +1153,6 @@ static xe::X_STATUS xenia_launch_path_seh(const std::filesystem::path &p) {
 #else
 static xe::X_STATUS xenia_launch_path_seh(const std::filesystem::path &p) {
     return xenia_emulator->LaunchPath(p);
-}
-#endif
-
-#if defined(_WIN32) && defined(XENIA_LIBRETRO_DXIL)
-// Writes the dxil.dll the core carries (libretro/CMakeLists.txt) to dir,
-// unless the one there is already it
-static void write_embedded_dxil(const std::filesystem::path &dir) {
-    HMODULE module = nullptr;
-    if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
-                                GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-                            reinterpret_cast<LPCWSTR>(&write_embedded_dxil),
-                            &module))
-        return;
-    HRSRC res = FindResourceW(module, L"XENIA_DXIL", MAKEINTRESOURCEW(10));
-    HGLOBAL data = res ? LoadResource(module, res) : nullptr;
-    const void *bytes = data ? LockResource(data) : nullptr;
-    const DWORD size = res ? SizeofResource(module, res) : 0;
-    if (!bytes || !size)
-        return;
-    const auto path = dir / "dxil.dll";
-    std::error_code ec;
-    if (std::filesystem::file_size(path, ec) == size && !ec)
-        return;
-    std::filesystem::create_directories(dir, ec);
-    std::ofstream out(path, std::ios::binary | std::ios::trunc);
-    out.write(static_cast<const char *>(bytes), size);
-    if (!out)
-        xenia_log(RETRO_LOG_WARN, "Could not write %s\n",
-                  path.string().c_str());
 }
 #endif
 
@@ -1651,15 +1325,6 @@ static bool xenia_setup_and_launch(const char *path) {
         static bool s_logging_initialized = false;
         if (!s_logging_initialized)
             xe::SetExtraLogSink(std::make_unique<RetroLogSink>());
-#ifdef _WIN32
-        // Direct3D 12's shader validator, dxil.dll, from the core's folder in
-        // the system directory rather than beside the frontend's executable
-        if (cvars::d3d12_runtime_path.empty())
-            cvars::d3d12_runtime_path = root / "D3D12";
-#ifdef XENIA_LIBRETRO_DXIL
-        write_embedded_dxil(cvars::d3d12_runtime_path);
-#endif
-#endif
         if (!s_logging_initialized) {
 #ifdef _WIN32
             xe::InitializeWin32App("xenia_libretro");
@@ -1687,19 +1352,8 @@ static bool xenia_setup_and_launch(const char *path) {
             },
             /*graphics_system_factory=*/
             []() -> std::unique_ptr<xe::gpu::GraphicsSystem> {
-                std::unique_ptr<xe::gpu::GraphicsSystem> gs;
-                if (strcmp(core_state.graphics_backend, "vulkan") == 0) {
-                    gs = std::make_unique<xe::gpu::vulkan::VulkanGraphicsSystem>();
-                }
-#ifdef _WIN32
-                else {
-                    gs = std::make_unique<xe::gpu::d3d12::D3D12GraphicsSystem>();
-                }
-#endif
-                if (!gs) {
-                    // Fallback to Vulkan if D3D12 unavailable
-                    gs = std::make_unique<xe::gpu::vulkan::VulkanGraphicsSystem>();
-                }
+                std::unique_ptr<xe::gpu::GraphicsSystem> gs =
+                    std::make_unique<xe::gpu::vulkan::VulkanGraphicsSystem>();
                 lr_graphics = gs.get();
                 return gs;
             },
@@ -1896,13 +1550,6 @@ static void xenia_shutdown(void) {
     vk_hw = nullptr;
     vulkan_hw_render_active = false;
     memset(&vk_current_image, 0, sizeof(vk_current_image));
-
-    // Clean up D3D12 HW render resources
-#ifdef _WIN32
-    d3d12_destroy_all_frames();
-    d3d12_hw = nullptr;
-#endif
-    d3d12_hw_render_active = false;
 }
 
 /* ================================================================== */
@@ -1914,33 +1561,6 @@ RETRO_API unsigned retro_api_version(void) {
     return RETRO_API_VERSION;
 }
 
-#ifdef _WIN32
-// Whether a Direct3D 12 device can be made on the default adapter: the
-// Graphics API option is offered, and D3D12 used, only then
-// Not just Direct3D 12: edge's D3D12 renderer needs Shader Model 6.6, which
-// the runtime of Windows 10 lacks. Standalone edge ships a newer runtime (the
-// Agility SDK), which only an executable can load for itself, so the core runs
-// on the system's. Where it falls short, the Graphics API option is hidden and
-// the core runs on Vulkan, instead of failing at the start (Akrido).
-static bool d3d12_available(void) {
-    static const bool available = [] {
-        ID3D12Device *device = nullptr;
-        if (FAILED(D3D12CreateDevice(nullptr, D3D_FEATURE_LEVEL_11_0,
-                                     IID_PPV_ARGS(&device))))
-            return false;
-        D3D12_FEATURE_DATA_SHADER_MODEL shader_model = {D3D_SHADER_MODEL_6_6};
-        const bool ok =
-            SUCCEEDED(device->CheckFeatureSupport(D3D12_FEATURE_SHADER_MODEL,
-                                                  &shader_model,
-                                                  sizeof(shader_model))) &&
-            shader_model.HighestShaderModel >= D3D_SHADER_MODEL_6_6;
-        device->Release();
-        return ok;
-    }();
-    return available;
-}
-#endif
-
 RETRO_API void retro_set_environment(retro_environment_t cb) {
     core_state.environ_cb = cb;
     disc::set_environment(cb);
@@ -1951,9 +1571,6 @@ RETRO_API void retro_set_environment(retro_environment_t cb) {
     }
 
     // Publish core options v2
-#ifdef _WIN32
-    s_hide_graphics_api = !d3d12_available();
-#endif
     publish_core_options();
 
     // Publish input descriptors for 4 Xbox 360 controllers
@@ -2090,22 +1707,12 @@ RETRO_API bool retro_load_game(const struct retro_game_info *info) {
         xenia_log_detail(RETRO_LOG_INFO, "core options:%s\n", dump.c_str());
     }
 
-    // The backend is the Graphics API option's (NNshi), not whatever video
-    // driver the frontend happens to run: the core asks for that context, and
-    // RetroArch switches its driver to it. Following the frontend's driver
-    // took D3D12 for anything not Vulkan - d3d11 or gl included - without a
-    // context of that kind behind it.
+    // Vulkan, the only GPU backend upstream has: the core asks for a Vulkan
+    // context whatever video driver the frontend runs, and RetroArch switches
+    // its driver to it.
     unsigned preferred_hw = RETRO_HW_CONTEXT_VULKAN;
     strncpy(core_state.graphics_backend, XENIA_GRAPHICS_VULKAN,
             sizeof(core_state.graphics_backend) - 1);
-#ifdef _WIN32
-    if (const char *api = opt_get(XENIA_OPT_GRAPHICS_API);
-        api && strcmp(api, XENIA_GRAPHICS_D3D12) == 0 && d3d12_available()) {
-        preferred_hw = RETRO_HW_CONTEXT_D3D12;
-        strncpy(core_state.graphics_backend, XENIA_GRAPHICS_D3D12,
-                sizeof(core_state.graphics_backend) - 1);
-    }
-#endif
     // Also update the gpu cvar so internal Xenia code stays consistent
     cvars::gpu = core_state.graphics_backend;
     xenia_log(RETRO_LOG_INFO, "Graphics API: %s\n", core_state.graphics_backend);
@@ -2142,24 +1749,8 @@ RETRO_API bool retro_load_game(const struct retro_game_info *info) {
             s_launch_on_context_reset = true;
         }
     }
-#ifdef _WIN32
-    else if (preferred_hw == RETRO_HW_CONTEXT_D3D12) {
-        hw_render_cb.context_type = RETRO_HW_CONTEXT_D3D12;
-        hw_render_cb.context_reset = d3d12_context_reset;
-        hw_render_cb.context_destroy = d3d12_context_destroy;
 
-        if (!core_state.environ_cb(RETRO_ENVIRONMENT_SET_HW_RENDER, &hw_render_cb)) {
-            // Off "Allow Cores to Switch the Video Driver" with another driver:
-            // the core does not start (NNshi)
-            xenia_log(RETRO_LOG_ERROR,
-                      "RetroArch gave no D3D12 context: set Video Driver to d3d12 or turn on Allow Cores to Switch the Video Driver\n");
-            d3d12_hw_render_active = false;
-            return false;
-        }
-    }
-#endif
-
-    // Set pixel format (needed for software fallback and D3D12).
+    // Set pixel format (needed for the software fallback).
     enum retro_pixel_format fmt = RETRO_PIXEL_FORMAT_XRGB8888;
     if (!core_state.environ_cb(RETRO_ENVIRONMENT_SET_PIXEL_FORMAT, &fmt)) {
         xenia_log(RETRO_LOG_ERROR, "XRGB8888 not supported\n");
@@ -2367,10 +1958,6 @@ RETRO_API void retro_run(void) {
     const auto video_start = std::chrono::steady_clock::now();
     if (vulkan_hw_render_active)
         update_video_vulkan();
-#ifdef _WIN32
-    else if (d3d12_hw_render_active)
-        update_video_d3d12();
-#endif
     else
         update_video();
     const double video_ms = ms_since(video_start);

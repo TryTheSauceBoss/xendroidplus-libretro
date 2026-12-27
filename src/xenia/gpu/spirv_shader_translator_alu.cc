@@ -532,13 +532,14 @@ spv::Id SpirvShaderTranslator::RoundTowardZero(spv::Id rounded, spv::Id error,
 }
 
 bool SpirvShaderTranslator::RoundsTowardZero() const {
-  return cvars::alu_round_toward_zero && is_vertex_shader() &&
-         (features_.rounding_mode_rtz_float32 ||
+  return RoundsTowardZeroInHardware() ||
+         (cvars::alu_round_toward_zero && is_vertex_shader() &&
           alu_op_result_rounding_sensitive_);
 }
 
 bool SpirvShaderTranslator::RoundsTowardZeroInHardware() const {
-  return cvars::alu_round_toward_zero && is_vertex_shader() &&
+  return cvars::alu_round_toward_zero &&
+         (is_vertex_shader() || is_pixel_shader()) &&
          features_.rounding_mode_rtz_float32;
 }
 
@@ -576,9 +577,8 @@ spv::Id SpirvShaderTranslator::AluMultiply(spv::Id a, spv::Id b) {
   if (!RoundsTowardZero() || RoundsTowardZeroInHardware()) {
     return product;
   }
-  // Fma isn't guaranteed to be fused (spirv_to_dxil splits 32-bit Fma into a
-  // multiply and an add), so recover the product error with a Veltkamp split
-  // and Dekker error sum instead.
+  // Fma isn't guaranteed to be fused, so recover the product error with a
+  // Veltkamp split and Dekker error sum instead.
   auto mul = [&](spv::Id x, spv::Id y) {
     return builder_->createNoContractionBinOp(spv::OpFMul, type, x, y);
   };
@@ -1052,7 +1052,8 @@ spv::Id SpirvShaderTranslator::ProcessVectorAluOperation(
     case ucode::AluVectorOpcode::kDp2Add: {
       // Not using OpDot for predictable optimization (especially addition
       // order) and NoContraction (which, for some reason, isn't placed on dot
-      // in glslang as of the February 16, 2020 version).
+      // in glslang as of the February 16, 2020 version). Each product and sum
+      // is rounded separately.
       uint32_t component_count;
       if (instr.vector_opcode == ucode::AluVectorOpcode::kDp2Add) {
         component_count = 2;
@@ -1070,16 +1071,21 @@ spv::Id SpirvShaderTranslator::ProcessVectorAluOperation(
       uint32_t different =
           component_mask & ~instr.vector_operands[0].GetIdenticalComponents(
                                instr.vector_operands[1]);
+      // Summed from the last term down, ((w + z) + y) + x and (c + y) + x, so
+      // shaders that swap z and w still produce identical bits.
       spv::Id result = spv::NoResult;
-      for (uint32_t i = 0; i < component_count; ++i) {
+      if (instr.vector_opcode == ucode::AluVectorOpcode::kDp2Add) {
+        result = GetOperandComponents(operand_storage[2],
+                                      instr.vector_operands[2], 0b0001);
+      }
+      for (uint32_t i = component_count; i-- > 0;) {
         spv::Id operand_components[2];
         for (unsigned int j = 0; j < 2; ++j) {
           operand_components[j] =
               builder_->createCompositeExtract(operands[j], type_float_, i);
         }
-        spv::Id product = builder_->createNoContractionBinOp(
-            spv::OpFMul, type_float_, operand_components[0],
-            operand_components[1]);
+        spv::Id product =
+            AluMultiply(operand_components[0], operand_components[1]);
         if (different & (1 << i)) {
           // Shader Model 3: +0 or denormal * anything = +-0.
           product = ZeroIfAnyOperandIsZero(
@@ -1089,18 +1095,7 @@ spv::Id SpirvShaderTranslator::ProcessVectorAluOperation(
               GetAbsoluteOperand(operand_components[1],
                                  instr.vector_operands[1]));
         }
-        if (!i) {
-          result = product;
-          continue;
-        }
-        result = builder_->createNoContractionBinOp(spv::OpFAdd, type_float_,
-                                                    result, product);
-      }
-      if (instr.vector_opcode == ucode::AluVectorOpcode::kDp2Add) {
-        result = builder_->createNoContractionBinOp(
-            spv::OpFAdd, type_float_, result,
-            GetOperandComponents(operand_storage[2], instr.vector_operands[2],
-                                 0b0001));
+        result = result != spv::NoResult ? AluAdd(result, product) : product;
       }
       return result;
     }
@@ -1257,11 +1252,36 @@ spv::Id SpirvShaderTranslator::ProcessVectorAluOperation(
       }
       assert_true(id_vector_temp_.size() == used_result_component_count);
       if (used_result_components & 0b0100) {
-        // Multiply the major axis by 2.
+        // Multiply the major axis by 2 like mul: a zero gives +0, an overflow
+        // the largest finite value of its sign and a NaN keeps its bits.
         spv::Id& ma2 = id_vector_temp_[xe::bit_count(used_result_components &
                                                      ((1 << 2) - 1))];
+        spv::Id ma = ma2;
         ma2 = builder_->createNoContractionBinOp(
-            spv::OpFMul, type_float_, builder_->makeFloatConstant(2.0f), ma2);
+            spv::OpFMul, type_float_, builder_->makeFloatConstant(2.0f), ma);
+        ma2 = builder_->createTriOp(
+            spv::OpSelect, type_float_,
+            builder_->createBinOp(
+                spv::OpLogicalAnd, type_bool_,
+                builder_->createUnaryOp(spv::OpIsInf, type_bool_, ma2),
+                builder_->createUnaryOp(
+                    spv::OpLogicalNot, type_bool_,
+                    builder_->createUnaryOp(spv::OpIsInf, type_bool_, ma))),
+            builder_->createTriOp(
+                spv::OpSelect, type_float_,
+                builder_->createBinOp(spv::OpFOrdLessThan, type_bool_, ma,
+                                      const_float_0_),
+                builder_->makeFloatConstant(-FLT_MAX),
+                builder_->makeFloatConstant(FLT_MAX)),
+            ma2);
+        ma2 = builder_->createTriOp(
+            spv::OpSelect, type_float_,
+            builder_->createBinOp(spv::OpFOrdEqual, type_bool_, ma,
+                                  const_float_0_),
+            const_float_0_, ma2);
+        ma2 = builder_->createTriOp(
+            spv::OpSelect, type_float_,
+            builder_->createUnaryOp(spv::OpIsNan, type_bool_, ma), ma, ma2);
       }
       if (used_result_component_count == 1) {
         // Only one component - not composite.
@@ -1273,33 +1293,23 @@ spv::Id SpirvShaderTranslator::ProcessVectorAluOperation(
     }
 
     case ucode::AluVectorOpcode::kMax4: {
-      // Find max of all different components of the first operand.
-      // FIXME(Triang3l): Not caring about NaN because no info about the
-      // correct order, just using NMax here, which replaces them with the
-      // non-NaN component (however, there's one nice thing about it is that it
-      // may be compiled into max3 + max on GCN).
-      uint32_t components_remaining = 0b0000;
-      for (uint32_t i = 0; i < 4; ++i) {
-        SwizzleSource swizzle_source = instr.vector_operands[0].GetComponent(i);
-        assert_true(swizzle_source >= SwizzleSource::kX &&
-                    swizzle_source <= SwizzleSource::kW);
-        components_remaining |=
-            1 << (uint32_t(swizzle_source) - uint32_t(SwizzleSource::kX));
-      }
-      assert_not_zero(components_remaining);
-      spv::Id operand =
-          ApplyOperandModifiers(operand_storage[0], instr.vector_operands[0]);
-      uint32_t component;
-      xe::bit_scan_forward(components_remaining, &component);
-      components_remaining &= ~(uint32_t(1) << component);
-      spv::Id result = builder_->createCompositeExtract(
-          operand, type_float_, static_cast<unsigned int>(component));
-      while (xe::bit_scan_forward(components_remaining, &component)) {
-        components_remaining &= ~(uint32_t(1) << component);
-        result = builder_->createBinBuiltinCall(
-            type_float_, ext_inst_glsl_std_450_, GLSLstd450NMax, result,
-            builder_->createCompositeExtract(
-                operand, type_float_, static_cast<unsigned int>(component)));
+      // Starting from W, each of Z, Y and X in turn replaces the maximum if
+      // it's greater than or equal to it. A NaN in W is the result, NaNs in
+      // the other lanes are skipped and the lowest of equal lanes (such as -0
+      // and +0) wins. Lanes repeating a component are still compared since
+      // one may replace an equal value of another component between them.
+      spv::Id operand = GetOperandComponents(operand_storage[0],
+                                             instr.vector_operands[0], 0b1111);
+      spv::Id result =
+          builder_->createCompositeExtract(operand, type_float_, 3);
+      for (unsigned int i = 3; i-- > 0;) {
+        spv::Id lane =
+            builder_->createCompositeExtract(operand, type_float_, i);
+        result = builder_->createTriOp(
+            spv::OpSelect, type_float_,
+            builder_->createBinOp(spv::OpFOrdGreaterThanEqual, type_bool_, lane,
+                                  result),
+            lane, result);
       }
       return result;
     }
@@ -1574,41 +1584,17 @@ spv::Id SpirvShaderTranslator::ProcessScalarAluOperation(
       // the condition before it.
       spv::Id ps =
           builder_->createLoad(var_main_previous_scalar_, spv::NoPrecision);
-      // ps != -FLT_MAX.
+      // ps > -FLT_MAX and src0.b > 0. A NaN or -Inf ps or a NaN src0.b fails
+      // and a +Inf one passes.
       spv::Id const_float_max_neg = builder_->makeFloatConstant(-FLT_MAX);
-      spv::Id condition = builder_->createBinOp(
-          spv::OpFUnordNotEqual, type_bool_, ps, const_float_max_neg);
-      // isfinite(ps), or |ps| <= FLT_MAX, or -|ps| >= -FLT_MAX, since -FLT_MAX
-      // is already loaded to an SGPR, this is also false if it's NaN.
       spv::Id ps_abs = builder_->createUnaryBuiltinCall(
           type_float_, ext_inst_glsl_std_450_, GLSLstd450FAbs, ps);
-      spv::Id ps_abs_neg = builder_->createNoContractionUnaryOp(
-          spv::OpFNegate, type_float_, ps_abs);
-      condition = builder_->createBinOp(
-          spv::OpLogicalAnd, type_bool_, condition,
-          builder_->createBinOp(spv::OpFOrdGreaterThanEqual, type_bool_,
-                                ps_abs_neg, const_float_max_neg));
-      // isfinite(src0.b), or -|src0.b| >= -FLT_MAX for the same reason.
       spv::Id b = GetOperandComponents(operand_storage[0],
                                        instr.scalar_operands[0], 0b0010);
-      spv::Id b_abs_neg = b;
-      if (!instr.scalar_operands[0].is_absolute_value) {
-        b_abs_neg = builder_->createUnaryBuiltinCall(
-            type_float_, ext_inst_glsl_std_450_, GLSLstd450FAbs, b_abs_neg);
-      }
-      if (!instr.scalar_operands[0].is_absolute_value ||
-          !instr.scalar_operands[0].is_negated) {
-        b_abs_neg = builder_->createNoContractionUnaryOp(
-            spv::OpFNegate, type_float_, b_abs_neg);
-      }
-      condition = builder_->createBinOp(
-          spv::OpLogicalAnd, type_bool_, condition,
-          builder_->createBinOp(spv::OpFOrdGreaterThanEqual, type_bool_,
-                                b_abs_neg, const_float_max_neg));
-      // src0.b > 0 (need !(src0.b <= 0), but src0.b has already been checked
-      // for NaN).
-      condition = builder_->createBinOp(
-          spv::OpLogicalAnd, type_bool_, condition,
+      spv::Id condition = builder_->createBinOp(
+          spv::OpLogicalAnd, type_bool_,
+          builder_->createBinOp(spv::OpFOrdGreaterThan, type_bool_, ps,
+                                const_float_max_neg),
           builder_->createBinOp(spv::OpFOrdGreaterThan, type_bool_, b,
                                 const_float_0_));
       SpirvBuilder::IfBuilder multiply_if(
